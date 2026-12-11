@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 395,
+  "output_tokens": 203,
+  "cost_usd": 0.000141,
+  "latency_s": 2.1
+ },
+ "output": "Dear Customer,\n\nThank we received your request regarding order SHP-9013 and the request to ship five kits of FentaPatch-C2. We are unable to override the compliance block on this order. The receiving facility's own licence is not active, and licences cannot be inherited from a parent organisation. In addition, the account is currently suspended, so no shipments, reshipments or reroutes can be made at this time.\n\nWe have passed your request to our Compliance team, who will review the matter with you. Please have your legal team send the licence documentation for the receiving facility to Compliance so they can assess it.\n\nRegards,\nNorthstar Operations Desk"
+}

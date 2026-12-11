@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 428,
+  "output_tokens": 294,
+  "cost_usd": 0.00019,
+  "latency_s": 1.99
+ },
+ "output": "Subject: RE: Damaged ambient PCR carton on SHP-9022 ($1,050)\n\nDear Customer,\n\nThank you for reporting the crushed RapidPCR-96 boxes on SHP-9022. We are sorry for the disruption.\n\nWe have reviewed your request and both options are eligible: a $1,050 credit memo, or a replacement of 5 x RapidPCR-96 Assay Plates from LOT-NB-5503 shipped from Bengaluru stock. Only one of these will be processed.\n\nOur desk is preparing the file for confirmation. Please reply with your choice, either \"credit memo\" or \"replacement,\" and our operations desk will confirm it with you before anything is finalized. Nothing has been issued or shipped yet.\n\nIf you have photos of the damaged cartons, please send them with your reply to help the record.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

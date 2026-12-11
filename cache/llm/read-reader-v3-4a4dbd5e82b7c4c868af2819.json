@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2464,
+  "output_tokens": 190,
+  "cost_usd": 0.000341,
+  "latency_s": 1.95
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance",
+   "reship_request",
+   "credit_request"
+  ],
+  "shipment_ids": [
+   "SHP-9008"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-401"
+  ],
+  "hub": "US-EWR",
+  "credit_amount_usd": 37000.0,
+  "split_into": null,
+  "quantity": 2,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "-58.5C",
+   "2.4 hours",
+   "48 hours",
+   "2 replacement vials",
+   "$37,000"
+  ],
+  "question": null
+ }
+}

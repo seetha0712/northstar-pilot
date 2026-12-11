@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 406,
+  "output_tokens": 267,
+  "cost_usd": 0.000174,
+  "latency_s": 2.15
+ },
+ "output": "Subject: Re: SHP-9021 excursion - ImmunoVex-250 batch not cleared\n\nDear Customer,\n\nThank you for your message about shipment SHP-9021. We understand why the older SOP-01 (v2.4) figure matters to you, but we cannot confirm that this batch can be kept or used.\n\nBased on our review, the shipment's cumulative excursion is 9.5 hours against an 8.0-hour stability budget under the current SOP-01 requirements, so the batch is not cleared. Please keep the units quarantined and do not administer them. Final disposition is a Quality Assurance decision.\n\nYour message has been passed to our Quality Assurance team and our support desk, who will contact you with next steps. Please hold the units until you hear from them.\n\nRegards,\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 285,
+  "output_tokens": 144,
+  "cost_usd": 0.000101,
+  "latency_s": 1.43
+ },
+ "output": "Dear Customer,\n\nThank you for your question. Under EU Good Distribution Practice (2013/C 343/01), cold-chain temperature and distribution records for EU shipments must be retained for 10 years.\n\nIf you need the record set for a specific shipment or lot, please reply with the shipment reference and the period you require, and our operations desk will arrange retrieval and confirm what is available.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

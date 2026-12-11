@@ -1,0 +1,37 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2526,
+  "output_tokens": 172,
+  "cost_usd": 0.000339,
+  "latency_s": 1.48
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance",
+   "credit_request",
+   "reship_request"
+  ],
+  "shipment_ids": [
+   "SHP-9020"
+  ],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": 7800.0,
+  "split_into": null,
+  "quantity": 15,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "-9.5C",
+   "7.2 hours",
+   "$7,800",
+   "15 trays"
+  ],
+  "question": null
+ }
+}

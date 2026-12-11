@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2454,
+  "output_tokens": 156,
+  "cost_usd": 0.000323,
+  "latency_s": 1.77
+ },
+ "output": {
+  "intents": [
+   "release_hold"
+  ],
+  "shipment_ids": [
+   "SHP-9010"
+  ],
+  "lot_ids": [
+   "LOT-NB-5104"
+  ],
+  "product_ids": [
+   "PRD-201"
+  ],
+  "hub": "IN-HYD",
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

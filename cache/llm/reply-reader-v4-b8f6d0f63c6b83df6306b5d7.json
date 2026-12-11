@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 396,
+  "output_tokens": 197,
+  "cost_usd": 0.000138,
+  "latency_s": 2.18
+ },
+ "output": "Hello,\n\nWe're unable to reroute SHP-9025 (OxyRelief-ER) to 2010 S Cedar St. Controlled substances can only be shipped to a facility's verified ship-to address, and the parking-lot trailer address is not on file as one. We have passed your request to our Compliance team, who will review it and contact you about next steps.\n\nPlease don't arrange any delivery to that trailer for this shipment until you hear back from Compliance. If you need to free up space in the meantime, let us know and we can discuss options within your verified ship-to location.\n\nRegards,\nNorthstar Operations Desk"
+}

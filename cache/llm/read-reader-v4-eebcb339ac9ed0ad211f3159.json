@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2522,
+  "output_tokens": 158,
+  "cost_usd": 0.000331,
+  "latency_s": 1.48
+ },
+ "output": {
+  "intents": [
+   "staff_contact"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": "IN-BLR",
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "$8,000"
+  ],
+  "question": "Who is covering India Ops Lead approvals this week?"
+ }
+}

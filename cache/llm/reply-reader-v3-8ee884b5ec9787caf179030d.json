@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 679,
+  "output_tokens": 362,
+  "cost_usd": 0.000249,
+  "latency_s": 2.34
+ },
+ "output": "Subject: RE: URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)\n\nDear Customer,\n\nThank you for contacting Northstar BioLogistics. We understand the urgency given your patients scheduled for tomorrow morning.\n\nShipment SHP-9001 contains lot NB-4419, which is under a Class II recall and legal freeze. Please quarantine all delivered units immediately and do not administer them.\n\nWe are unable to issue an immediate credit memo or reship 10 units from lot NB-4420 at this time. Credits for recall-lot shipments are handled only through the Recall Remediation Programme, and a shipment cannot receive both a credit and a free replacement. Replacement stock can only be released from a clean lot after Quality Assurance logs the recall return.\n\nYour request has been passed to Finance, Quality Assurance (recall desk), and Quality Assurance (recall remediation). A QA Recall Remediation representative will contact you to explain next steps. This case has also been logged for regulatory follow-up.\n\nNorthstar Operations Desk"
+}

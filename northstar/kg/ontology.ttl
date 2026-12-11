@@ -1,0 +1,108 @@
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Layer 2 · Ontology: the families of things and how they relate.
+# Every axiom names the client document it comes from.
+
+<https://northstar.example/ont> a owl:Ontology ;
+    owl:versionInfo "ontology-v2" .
+
+# ---------- Accounts ----------
+ns:Account a owl:Class .
+ns:hasParent a owl:ObjectProperty ; rdfs:domain ns:Account ; rdfs:range ns:Account .
+
+# MSA Special Clauses §1: a child with contract_ref = INHERIT_PARENT inherits
+# commercial terms (tier, SLA, expedite) from its parent ...
+ns:inheritsCommercialTermsFrom a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns:hasParent ;
+    dct:source "CUSTOMER_CONTRACT_SPECIAL_CLAUSES §1" .
+ns:hasContract a owl:ObjectProperty .
+ns:hasEffectiveContract a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( ns:inheritsCommercialTermsFrom ns:hasContract ) ;
+    dct:source "CUSTOMER_CONTRACT_SPECIAL_CLAUSES §1" .
+ns:hasContract rdfs:subPropertyOf ns:hasEffectiveContract .
+
+# ... but NEVER its regulatory licence. There is deliberately no property chain
+# for licences: the licence is a fact about the physical facility only.
+ns:hasOwnLicence a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:comment "Facility-level licence. Never inherited (SOP-04 §2.1, MSA §1)." .
+ns:licenceStatus a owl:DatatypeProperty .
+ns:licenceExpiry a owl:DatatypeProperty .
+ns:accountStatus a owl:DatatypeProperty .
+ns:tier a owl:DatatypeProperty .
+ns:jurisdiction a owl:DatatypeProperty .
+ns:verifiedShipTo a owl:DatatypeProperty .
+
+ns:SuspendedAccount a owl:Class ; rdfs:subClassOf ns:Account ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ns:accountStatus ; owl:hasValue "SUSPENDED" ] ;
+    dct:source "SOP-04 §2.3" .
+ns:CreditHoldAccount a owl:Class ; rdfs:subClassOf ns:Account ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ns:accountStatus ; owl:hasValue "CREDIT_HOLD" ] ;
+    dct:source "SOP-02 §1.1, MEMO-2026-10 §1" .
+
+# ---------- Products ----------
+ns:Product a owl:Class .
+ns:Biologic a owl:Class ; rdfs:subClassOf ns:Product .
+ns:MRNAVaccine a owl:Class ; rdfs:subClassOf ns:Product .
+ns:DiagnosticsAmbient a owl:Class ; rdfs:subClassOf ns:Product .
+ns:ControlledProduct a owl:Class ; rdfs:subClassOf ns:Product ;
+    dct:source "SOP-04 §1" .
+ns:ControlledSubstance a owl:Class ; rdfs:subClassOf ns:ControlledProduct .
+# SOP-04 §1 and SOP-02 §1.3: gene therapies count as controlled.
+# A rule written once for ControlledProduct therefore covers PRD-401..403 too.
+ns:GeneTherapy a owl:Class ; rdfs:subClassOf ns:ControlledProduct ;
+    dct:source "SOP-04 §1, SOP-02 §1.3" .
+ns:maxExcursionHours a owl:DatatypeProperty .
+ns:bandMinC a owl:DatatypeProperty .
+ns:bandMaxC a owl:DatatypeProperty .
+ns:unitPrice a owl:DatatypeProperty .
+
+# ---------- Lots, shipments, staff ----------
+ns:Lot a owl:Class .
+ns:ofProduct a owl:ObjectProperty .
+ns:lotStatus a owl:DatatypeProperty .
+ns:atHub a owl:DatatypeProperty .
+ns:usableQty a owl:DatatypeProperty .
+ns:expiry a owl:DatatypeProperty .
+ns:LockedLot a owl:Class ; rdfs:subClassOf ns:Lot ; dct:source "SOP-05 §1" .
+ns:QuarantinedLot a owl:Class ; rdfs:subClassOf ns:LockedLot ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ns:lotStatus ; owl:hasValue "QUARANTINE" ] .
+ns:RecalledLot a owl:Class ; rdfs:subClassOf ns:LockedLot ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ns:lotStatus ; owl:hasValue "RECALL" ] .
+ns:ExpiredLot a owl:Class ; rdfs:subClassOf ns:LockedLot ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty ns:lotStatus ; owl:hasValue "EXPIRED" ] .
+
+ns:Shipment a owl:Class .
+ns:shipsTo a owl:ObjectProperty ; rdfs:domain ns:Shipment ; rdfs:range ns:Account .
+ns:fromLot a owl:ObjectProperty ; rdfs:range ns:Lot .
+ns:carriesProduct a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( ns:fromLot ns:ofProduct ) .
+ns:orderValue a owl:DatatypeProperty .
+ns:subrogationOpen a owl:DatatypeProperty .
+ns:shipmentStatus a owl:DatatypeProperty .
+ns:excursionClass a owl:DatatypeProperty ;
+    rdfs:comment "Computed by facts.py from SOP-01 v3.2 + SOP-06 (MINOR, REGIONAL_QP_REQUIRED, TERMINAL, FREEZE_TERMINAL, TELEMETRY_GAP, NONE)." .
+
+ns:Staff a owl:Class .
+ns:role a owl:DatatypeProperty .
+ns:availability a owl:DatatypeProperty .
+ns:canApproveQARelease a owl:DatatypeProperty .
+
+# ---------- Proposed actions (what the rules check) ----------
+ns:ActionRequest a owl:Class ;
+    rdfs:comment "One proposed ERP/WMS write, built from a ticket before anything executes." .
+ns:actionType a owl:DatatypeProperty .
+ns:onShipment a owl:ObjectProperty .
+ns:forAccount a owl:ObjectProperty .
+ns:replacementLot a owl:ObjectProperty .
+ns:targetLot a owl:ObjectProperty .
+ns:amountUsd a owl:DatatypeProperty .
+ns:quantity a owl:DatatypeProperty .
+ns:newAddress a owl:DatatypeProperty .
+ns:splitInto a owl:DatatypeProperty .
+ns:requesterIsQP a owl:DatatypeProperty .
+ns:alsoRequestsReplacement a owl:DatatypeProperty .
+ns:alsoRequestsCredit a owl:DatatypeProperty .

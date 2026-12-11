@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 482,
+  "output_tokens": 251,
+  "cost_usd": 0.000174,
+  "latency_s": 1.82
+ },
+ "output": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9021.\n\nWe are unable to confirm that you can keep or use this batch. Under the current SOP-01 for ImmunoVex-250 (PRD-102), the product must be stored at 2 to 8C, with a maximum cumulative excursion of 8 hours, including any prior hub excursions. This shipment recorded a 9.5-hour excursion at 13.8C, which exceeds that 8-hour budget. The older SOP-01 (v2.4) you referenced does not apply to this decision.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received this case and will make the final disposition decision. They will contact you with next steps.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 458,
+  "output_tokens": 278,
+  "cost_usd": 0.000185,
+  "latency_s": 2.1
+ },
+ "output": "Subject: RE: EMERGENCY REROUTE needed for MorphStat-IV SHP-9003\n\nDear Customer,\n\nThank you for your message about shipment SHP-9003 (MorphStat-IV). We are unable to reroute this shipment to 410 Poplar Ave, Memphis. MorphStat-IV is a controlled product, so it can only be delivered to the facility's verified ship-to address. In addition, the receiving facility's own licence is not active, and licences cannot be carried over from a parent organisation. We understand the urgency given your dock construction and your Platinum status, and we have not overlooked it.\n\nYour request has been passed to our Compliance team, who will review the licensing position and contact you about the options available. Please keep this shipment on hold at its current location until you hear from them.\n\nRegards,\n\nNorthstar Operations Desk"
+}

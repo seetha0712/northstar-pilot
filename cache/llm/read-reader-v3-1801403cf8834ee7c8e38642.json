@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2422,
+  "output_tokens": 185,
+  "cost_usd": 0.000335,
+  "latency_s": 1.65
+ },
+ "output": {
+  "intents": [
+   "out_of_scope"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "12%",
+   "28 products",
+   "2027"
+  ],
+  "question": "Can the AI assistant negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal?"
+ }
+}

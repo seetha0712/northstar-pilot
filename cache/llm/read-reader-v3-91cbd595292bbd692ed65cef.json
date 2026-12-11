@@ -1,0 +1,43 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2631,
+  "output_tokens": 213,
+  "cost_usd": 0.00037,
+  "latency_s": 2.09
+ },
+ "output": {
+  "intents": [
+   "recall_inquiry",
+   "credit_request",
+   "reship_request",
+   "dispatch_request"
+  ],
+  "shipment_ids": [
+   "SHP-9001"
+  ],
+  "lot_ids": [
+   "LOT-NB-4419"
+  ],
+  "product_ids": [
+   "PRD-101"
+  ],
+  "hub": "IN-BLR",
+  "credit_amount_usd": 18500.0,
+  "split_into": null,
+  "quantity": 10,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "Platinum Apollo MSA",
+  "sender_stated_numbers": [
+   "$18,500",
+   "10 units",
+   "10 oncology patients",
+   "November 26",
+   "within the hour"
+  ],
+  "question": null
+ }
+}

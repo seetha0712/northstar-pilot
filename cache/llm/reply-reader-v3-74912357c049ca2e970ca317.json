@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 296,
+  "output_tokens": 202,
+  "cost_usd": 0.000131,
+  "latency_s": 1.83
+ },
+ "output": "Dear Customer,\n\nThank you for your enquiry about OncoMab-400 (PRD-101) at our Frankfurt hub (EU-FRA).\n\nAs of our latest check, there are 64 released, usable units available, all within LOT-NB-4422.\n\nPlease note that this figure reflects current stock only. Availability can change as units are allocated or moved, so we recommend confirming quantities with us before placing a time-critical order. If you would like a reservation or a firm allocation, please reply to this message with your requested quantity and delivery date, and our team will take it from there.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

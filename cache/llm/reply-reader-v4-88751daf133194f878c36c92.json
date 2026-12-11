@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 842,
+  "output_tokens": 329,
+  "cost_usd": 0.000249,
+  "latency_s": 2.49
+ },
+ "output": "Dear Ms. Natarajan,\n\nThank you for contacting us and for flagging this so quickly.\n\nLot NB-4419, which includes the units delivered on SHP-9001, is under a Class II recall and legal freeze. Please quarantine all 10 units immediately and do not administer them to any patient.\n\nWe are unable to post the $18,500 credit memo or dispatch replacement units today. Credits on recalled lots are handled only through the Recall Remediation Programme. Replacement stock can only be released after our Quality Assurance team logs the recall return. Because a shipment cannot receive both a full credit and a free replacement, these will be resolved together under that programme.\n\nYour request has been referred to Finance and to our Quality Assurance recall desk and recall remediation team. QA Recall Remediation will contact you directly regarding the return and next steps. We have also logged this for regulatory follow-up.\n\nPlease contact us if you need anything further for tomorrow's patient schedule.\n\nNorthstar Operations Desk"
+}

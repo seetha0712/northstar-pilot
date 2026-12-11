@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 390,
+  "output_tokens": 269,
+  "cost_usd": 0.000173,
+  "latency_s": 2.05
+ },
+ "output": "Dear Customer,\n\nThank you for contacting Northstar BioLogistics. We have checked shipment SHP-9017. It contains 6 x ElisaPro-Kit Reagent Box, shipped from our Hyderabad (IN-HYD) site via BlueDart-Cold on 2026-11-28, and its status is DELIVERED.\n\nThe kit came from lot LOT-NB-5506, which is currently RELEASED, with an expiry date of 2027-10-31.\n\nOur records do not link this lot to the expired lot you heard about, but I cannot comment on that separate matter. If you need written confirmation of the lot and expiry for your files, or have questions about the condition of the kits on arrival, please reply to this message and the operations desk will follow up with you.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

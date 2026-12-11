@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 607,
+  "output_tokens": 306,
+  "cost_usd": 0.000214,
+  "latency_s": 2.09
+ },
+ "output": "Hello Marcus,\n\nThank you for your message about SHP-9006.\n\nThe order is on a finance (credit) hold linked to your account. It is not a quality hold. Our Finance team has been asked to review it, so we cannot release it from the operations desk. Finance is the authorised approver for this hold and will confirm next steps with you directly.\n\nOn your write-off question: how we handle it depends on the case. If a carrier ruined a shipment worth over $5,000, we open a carrier subrogation claim. Finance then holds standard credit memos until our Carrier Claims specialist reconciles the insurer settlement against your credit. For shipments at or below that value, a standard credit memo applies under our SOP-03 approval tiers. Recalled lots are handled through our Recall Remediation programme.\n\nYour $4,200 credit memo request is already being handled under the open ticket, and Finance will update you there.\n\nRegards,\nNorthstar Operations Desk"
+}

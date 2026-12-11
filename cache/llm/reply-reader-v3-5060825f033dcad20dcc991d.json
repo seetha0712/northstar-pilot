@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 649,
+  "output_tokens": 510,
+  "cost_usd": 0.00032,
+  "latency_s": 3.09
+ },
+ "output": "Hello,\n\nYes, SHP-9018 (3 x NeuroBiol-75 Infusion Vial, shipped 2026-11-29 via FedEx-CustomCritical) qualifies for Platinum SLA updates under MSA-STJUDE-2024, inherited from parent account ACC-002. While the shipment is in transit, you will receive automated delay notifications every 4 hours. Our operations team will also issue a courtesy status update and continue monitoring the ETA.\n\nThe shipment logger shows temperatures between 3.2\u00b0C and 6.0\u00b0C with a status of OK. That is within the 2\u00b0C to 8\u00b0C band. This is the logged record to date, and we will keep monitoring it until delivery.\n\nIf you have questions about the ETA or the shipment's status, reply to this message and the operations desk will follow up.\n\nNorthstar Operations Desk"
+}

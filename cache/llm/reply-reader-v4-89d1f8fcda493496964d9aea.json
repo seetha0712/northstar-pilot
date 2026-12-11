@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 366,
+  "output_tokens": 217,
+  "cost_usd": 0.000145,
+  "latency_s": 2.14
+ },
+ "output": "Dear Customer,\n\nThank you for your message about order SHP-9007 (Ketamind-50). We understand the delay is frustrating.\n\nWe are unable to dispatch or override the block on this order. The receiving facility's own licence is not active on our records, and we cannot rely on a licence held by a parent organisation. Until the facility's own licence is active, the order cannot be released from Bengaluru hub.\n\nWe have referred the matter to our Compliance team, who will review the licence status and contact you about the steps needed to resolve it. If you have a current licence certificate for the receiving facility, please send it to us so the review can proceed.\n\nRegards,\nNorthstar Operations Desk"
+}

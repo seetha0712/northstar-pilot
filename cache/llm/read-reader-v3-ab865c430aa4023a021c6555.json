@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2412,
+  "output_tokens": 165,
+  "cost_usd": 0.000324,
+  "latency_s": 1.57
+ },
+ "output": {
+  "intents": [
+   "product_info"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-204"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": "What is the required storage temperature range and max cumulative excursion limit for LipoVax-2026?"
+ }
+}

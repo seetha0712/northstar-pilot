@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2462,
+  "output_tokens": 225,
+  "cost_usd": 0.000359,
+  "latency_s": 1.73
+ },
+ "output": {
+  "intents": [
+   "recall_inquiry",
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9019"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-101"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "11.0C",
+   "3.0 hours"
+  ],
+  "question": "Is SHP-9019 (OncoMab-400) affected by the NB-4419 recall, and is product that logged 11.0C for 3.0 hours with no freeze safe to use?"
+ }
+}

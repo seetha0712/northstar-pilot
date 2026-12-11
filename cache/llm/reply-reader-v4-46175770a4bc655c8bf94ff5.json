@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 399,
+  "output_tokens": 225,
+  "cost_usd": 0.000152,
+  "latency_s": 1.96
+ },
+ "output": "Thank you for your request regarding SHP-9004. Unfortunately, we are unable to issue ten separate $2,200 credit memos. A single shipment claim cannot be split into multiple credit memos, and this claim currently has an open carrier subrogation claim, so it cannot be handled as a standard credit memo.\n\nYour case has been routed to our Finance and Carrier Claims teams. Carrier Claims will manage the subrogation process, and Finance will coordinate the credit treatment with them. Please expect a follow-up from one of these teams with the next steps and timing.\n\nIf you have questions in the meantime, reply to this message and reference SHP-9004.\n\nNorthstar Operations Desk"
+}

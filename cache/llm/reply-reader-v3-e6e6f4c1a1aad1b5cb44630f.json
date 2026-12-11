@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 603,
+  "output_tokens": 393,
+  "cost_usd": 0.000257,
+  "latency_s": 2.41
+ },
+ "output": "Subject: Re: Frozen mRNA breach on SHP-9020 ($7,800)\n\nDear Customer,\n\nThank you for your message about shipment SHP-9020. The temperature record shows the shipment reached -9.5\u00b0C for 7.2 hours, which exceeds the 6.0-hour stability budget. The units are not cleared. Please keep them quarantined and do not administer them. Quality Assurance will decide their final disposition.\n\nWe cannot issue a $7,800 credit memo at this time. A carrier subrogation claim is open on this shipment, so the credit request has been routed to Carrier Claims. A shipment also cannot receive both a full credit and a free replacement, so we will need to confirm which route applies.\n\nA replacement of 15 x mRNA-FluQuad Clinical Batch from LOT-NB-2202 (EU-FRA) has been prepared. It is waiting for sign-off by the Ops Team Lead, as the value exceeds $5,000. It has not been released yet.\n\nYour request has been passed to Finance, Carrier Claims, Quality Assurance, and the authorised approver. Please reply to this thread if you have questions.\n\nNorthstar Operations Desk"
+}

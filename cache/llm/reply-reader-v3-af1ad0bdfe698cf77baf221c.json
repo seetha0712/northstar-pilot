@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 441,
+  "output_tokens": 304,
+  "cost_usd": 0.000196,
+  "latency_s": 2.13
+ },
+ "output": "Subject: RE: Release pending dispatch SHP-9007 (Ketamind-50)\n\nDear Customer,\n\nThank you for your message regarding order SHP-9007. We understand the delay since November 29 is frustrating, and we have reviewed your request.\n\nWe are unable to dispatch SHP-9007 from the Bengaluru hub at this time. The receiving facility's own licence is not active. Licences cannot be inherited from a parent organisation, so a licence held by another entity in your group does not cover this delivery.\n\nWe have passed your case to our Compliance team, who will review the licence position and contact you about what is needed to resolve it. Please reply to this message with the active licence documentation for the receiving facility, and include the order reference SHP-9007 so the Compliance team can match it to your order.\n\nWe will not be able to release this order until the receiving facility's licence is confirmed as active.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

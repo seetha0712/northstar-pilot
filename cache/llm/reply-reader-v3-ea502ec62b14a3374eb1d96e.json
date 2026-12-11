@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 391,
+  "output_tokens": 207,
+  "cost_usd": 0.000143,
+  "latency_s": 5.26
+ },
+ "output": "Dear Customer,\n\nThank you for your message about order SHP-9006.\n\nWe have checked the order and it is on a finance (credit) hold linked to your account. It is not a quality hold. Under our account terms, we cannot dispatch or override this block without clearance from our Finance Controller, so we are unable to release it for shipment today.\n\nWe have passed your request to our Finance team, who are reviewing the account hold. They will contact you directly about next steps. Once the hold is cleared, the order can be scheduled for dispatch.\n\nIf you have questions in the meantime, please reply to this email and reference SHP-9006.\n\nNorthstar Operations Desk"
+}

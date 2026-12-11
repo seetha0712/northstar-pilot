@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 357,
+  "output_tokens": 241,
+  "cost_usd": 0.000156,
+  "latency_s": 2.08
+ },
+ "output": "Thank you for your message about CardioMab-50 (PRD-104).\n\nWe checked the Frankfurt hub (EU-FRA). There are currently 0 released, usable units of CardioMab-50 IV Concentrate available there. The only lot on record at that site, LOT-NB-1114, is in quarantine, and quarantined stock cannot be promised for any order.\n\nPlease do not place the urgent order for 10 units on the assumption that stock is available at EU-FRA. Our operations desk can review other options with you, and we will confirm any alternative sourcing in writing before you commit.\n\nIf you would like, reply with your required delivery date and clinical urgency, and we will pass these to the team that handles supply planning.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 371,
+  "output_tokens": 273,
+  "cost_usd": 0.000174,
+  "latency_s": 2.5
+ },
+ "output": "Subject: RE: Short warm excursion on SHP-9005 - can we still use these syringes?\n\nDear Customer,\n\nThank you for your message about SHP-9005 (RheumaShield-100). Based on the excursion details you provided, our review found the product within its stability budget. The 2.5-hour exposure at a peak of 11.2C is within the 10.0-hour budget under our stability procedure (SOP-01 \u00a72.3), and no freezing occurred. Under that procedure, the product is usable, and no regional restriction applies.\n\nPlease keep the excursion record, including the temperature readings and times, with the batch documentation for your files. If your quality team needs a written confirmation for this lot, reply to this email and the Northstar Operations Desk will route your request to the appropriate team.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

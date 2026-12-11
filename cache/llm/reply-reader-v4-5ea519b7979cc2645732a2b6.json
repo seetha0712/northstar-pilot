@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 296,
+  "output_tokens": 177,
+  "cost_usd": 0.000118,
+  "latency_s": 1.53
+ },
+ "output": "Dear Customer,\n\nThank you for your enquiry. As of our latest check, EU-FRA (Frankfurt hub) holds 64 released, usable units of OncoMab-400 (PRD-101) under LOT-NB-4422.\n\nPlease note this figure reflects the current position at the time of the check and may change as stock is allocated or moved. If you need units reserved or a specific delivery date confirmed, please reply to this message with your requirements and the operations team will follow up with you directly.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 447,
+  "output_tokens": 252,
+  "cost_usd": 0.000171,
+  "latency_s": 2.21
+ },
+ "output": "Dear Customer,\n\nThank you for your message about delivery SHP-9002. We understand the concern, and we know you need a clear answer.\n\nWe cannot confirm that these 20 vials are safe to administer. Our review shows that the cumulative time above -60C is 4.6 hours. This includes 2.8 hours from earlier in the route and the 1.8 hours from the final truck leg. That total exceeds the 4.0-hour budget, so the shipment is not cleared for use.\n\nPlease keep the vials quarantined and do not administer them. We have passed this delivery to our Quality Assurance team, who will decide the final disposition. They will contact you with next steps.\n\nIf you have questions in the meantime, reply to this message and we will route them to the team.\n\nNorthstar Operations Desk"
+}

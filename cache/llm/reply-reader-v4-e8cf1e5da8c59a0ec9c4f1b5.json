@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 342,
+  "output_tokens": 219,
+  "cost_usd": 0.000144,
+  "latency_s": 1.78
+ },
+ "output": "Dear Customer,\n\nThank you for your enquiry about shipment SHP-9011. Our records confirm the following:\n\nLot ID: LOT-NB-3305 (EU-FRA)\nLot status: Released\nExpiry date: 30 September 2027\n\nTemperature compliance: The shipment's logger recorded temperatures between 3.4\u00b0C and 6.2\u00b0C against the 2\u00b0C to 8\u00b0C band, and the status is OK. The shipment stayed within its 2\u00b0C to 8\u00b0C band for the full transit.\n\nIf you need a copy of the logger record for your files, please reply to this message and our team will follow up with it.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

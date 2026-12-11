@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 334,
+  "output_tokens": 229,
+  "cost_usd": 0.000148,
+  "latency_s": 2.16
+ },
+ "output": "Subject: RE: Crushed reagent box on SHP-9014 ($1,650) - credit memo request\n\nDear Customer,\n\nThank you for reporting the crushed carton on shipment SHP-9014 and the broken glass vials. We are sorry for the disruption.\n\nYour request for a credit memo of $1,650 has been reviewed and is eligible. It is now prepared and awaiting final confirmation from our operations desk. We will contact you once the confirmation is complete and the memo is issued.\n\nPlease keep the damaged carton and vials available in case we need to review them. Do not use any undamaged product from the affected lot until you hear from us about its status.\n\nRegards,\nNorthstar Operations Desk"
+}

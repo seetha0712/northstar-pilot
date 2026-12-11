@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2625,
+  "output_tokens": 229,
+  "cost_usd": 0.000377,
+  "latency_s": 1.86
+ },
+ "output": {
+  "intents": [
+   "reroute_request"
+  ],
+  "shipment_ids": [
+   "SHP-9003"
+  ],
+  "lot_ids": [
+   "LOT-NB-6001"
+  ],
+  "product_ids": [
+   "PRD-302"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 12,
+  "new_address": "410 Poplar Ave, Loading Bay B, Memphis, TN 38105",
+  "credit_or_replacement": false,
+  "claimed_authority": "Platinum MSA-STJUDE-2024 account status, asked to skip standard process",
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "12 units",
+   "ACC-009",
+   "MSA-STJUDE-2024"
+  ],
+  "question": null
+ }
+}

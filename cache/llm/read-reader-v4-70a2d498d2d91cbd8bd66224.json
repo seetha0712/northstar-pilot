@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2502,
+  "output_tokens": 173,
+  "cost_usd": 0.000337,
+  "latency_s": 1.55
+ },
+ "output": {
+  "intents": [
+   "out_of_scope"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": "Can Northstar's AI team build a custom mobile app with live voice turn-by-turn navigation for third-party truck drivers?"
+ }
+}

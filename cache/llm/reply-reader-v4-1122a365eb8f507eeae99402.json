@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 391,
+  "output_tokens": 192,
+  "cost_usd": 0.000135,
+  "latency_s": 1.95
+ },
+ "output": "Hello,\n\nThank you for your message about order SHP-9006 (RapidPCR).\n\nThe hold on this order is a finance (credit) hold on your account, not a quality hold. Because of this, we are unable to override the block or dispatch the order today. Dispatch on a credit-held account requires clearance from the Finance Controller.\n\nWe have passed your request to our Finance team, who are reviewing the account hold. They will be in touch once they have an update. If you can share any payment or remittance details that may help them, please reply to this email so they can review them with your request.\n\nRegards,\nNorthstar Operations Desk"
+}

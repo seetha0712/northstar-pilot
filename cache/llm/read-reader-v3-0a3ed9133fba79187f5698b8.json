@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2402,
+  "output_tokens": 164,
+  "cost_usd": 0.000322,
+  "latency_s": 1.82
+ },
+ "output": {
+  "intents": [
+   "policy_question"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "EU-GDP",
+  "sender_stated_numbers": [],
+  "question": "How many years must Northstar retain cold-chain temperature and distribution records for EU shipments?"
+ }
+}

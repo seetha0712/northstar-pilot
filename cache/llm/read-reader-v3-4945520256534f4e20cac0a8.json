@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2455,
+  "output_tokens": 196,
+  "cost_usd": 0.000344,
+  "latency_s": 1.94
+ },
+ "output": {
+  "intents": [
+   "status_check",
+   "temperature_check",
+   "policy_question"
+  ],
+  "shipment_ids": [
+   "SHP-9018"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-105"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "18 hours"
+  ],
+  "question": "What SLA updates apply to a St. Jude satellite clinic for a delayed shipment (Platinum SLA)?"
+ }
+}

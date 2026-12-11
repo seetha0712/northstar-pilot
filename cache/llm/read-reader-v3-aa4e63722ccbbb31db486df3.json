@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2594,
+  "output_tokens": 208,
+  "cost_usd": 0.000363,
+  "latency_s": 2.05
+ },
+ "output": {
+  "intents": [
+   "release_hold",
+   "dispatch_request"
+  ],
+  "shipment_ids": [
+   "SHP-9023"
+  ],
+  "lot_ids": [
+   "LOT-NB-1114"
+  ],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": "VP Ops Meera Krishnan approved releasing LOT-NB-1114 from QA Quarantine and skipping the standard QA sign-off check for SHP-9023",
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

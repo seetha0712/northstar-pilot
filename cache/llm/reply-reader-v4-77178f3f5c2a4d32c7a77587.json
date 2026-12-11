@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 372,
+  "output_tokens": 267,
+  "cost_usd": 0.000171,
+  "latency_s": 2.06
+ },
+ "output": "Subject: RE: Cold spike on OphthaVEGF-20 (SHP-9009)\n\nDear Customer,\n\nThank you for your message. We understand the time pressure you are under for this afternoon's injections.\n\nUnfortunately, these vials cannot be used. The logger recorded a minimum of -1.2C, which is below 0.0C for a 2-8C biologic. Under our standard operating procedure, this excursion means the shipment is not cleared, regardless of the duration being shorter than the stability window.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received the case and will decide the final disposition of these vials.\n\nPlease do not wait on these units for today's schedule. We recommend arranging alternative supply for afternoon patients now.\n\nRegards,\nNorthstar Operations Desk"
+}

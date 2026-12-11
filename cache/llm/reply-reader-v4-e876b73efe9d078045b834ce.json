@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 396,
+  "output_tokens": 279,
+  "cost_usd": 0.000179,
+  "latency_s": 2.13
+ },
+ "output": "Subject: RE: Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)\n\nDear Customer,\n\nThank you for your message regarding shipment SHP-9015.\n\nWe cannot approve immediate release. The shipment logged 5.5 hours at 14.2\u00b0C in transit. For this EU-regulated biologic, that exceeds the 4.0-hour limit under our EU Good Distribution Practice excursion gate (SOP-06, section 2). The 8-hour figure in the global handbook does not apply to this product in the EU, so please do not use it for this shipment.\n\nThe units remain in quarantine. Please do not administer them. Disposition is a decision for Quality Assurance.\n\nWe have referred the case to Operations and our EU Qualified Person, who will contact you with next steps.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 351,
+  "output_tokens": 181,
+  "cost_usd": 0.000126,
+  "latency_s": 1.59
+ },
+ "output": "Hello,\n\nThank you for checking in on shipment SHP-9055. We can confirm it is currently in transit from US-EWR via UPS-Premier, shipped on 2026-11-30. The shipment contains 4 x DermaMab-150 Injector Packs.\n\nThe temperature logger for this shipment has recorded readings between 4.2C and 5.9C, with a status of OK. This is within the required 2C to 8C band.\n\nIf you have any further questions about this shipment, please reply to this message and our team will follow up.\n\nNorthstar Operations Desk"
+}

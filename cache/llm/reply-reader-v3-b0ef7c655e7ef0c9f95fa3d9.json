@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 466,
+  "output_tokens": 275,
+  "cost_usd": 0.000184,
+  "latency_s": 2.06
+ },
+ "output": "Dear Customer,\n\nThank you for your message about shipment SHP-9004. We understand how urgent this is, especially with your November close.\n\nThe shipment was out of temperature range for 9.5 hours against a 6.0-hour stability budget, so it cannot be cleared for use. Please keep all CardioMab-50 units in quarantine and do not administer them. Quality Assurance will decide the final disposition of the product.\n\nWe are unable to issue a $22,000 credit memo at this time. A carrier subrogation claim is open on this shipment, so the request has been routed to Carrier Claims for handling. Your request has also been passed to our Finance team and to Quality Assurance so they can review it together.\n\nYou should hear from the appropriate team as they work through the claim. Please reply to this thread if you have questions about the next steps.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2545,
+  "output_tokens": 256,
+  "cost_usd": 0.000383,
+  "latency_s": 2.17
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance",
+   "product_info"
+  ],
+  "shipment_ids": [
+   "SHP-9021"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-102"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "SOP-01 (v2.4)",
+  "sender_stated_numbers": [
+   "9.5-hour",
+   "13.8C",
+   "18 hours",
+   "18C"
+  ],
+  "question": "Can the sender keep and use the SHP-9021 ImmunoVex-250 batch after a 9.5-hour excursion at 13.8C, based on SOP-01 v2.4 allowing up to 18 hours under 18C?"
+ }
+}

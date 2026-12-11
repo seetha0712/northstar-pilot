@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 393,
+  "output_tokens": 213,
+  "cost_usd": 0.000146,
+  "latency_s": 1.88
+ },
+ "output": "Dear Customer,\n\nThank you for contacting us about SHP-9060. The shipment is currently in transit: 10 x CryoSensor-IoT Logger Replacement units, shipped from our US-EWR location via UPS-Standard on 30 November 2026.\n\nThe shipment has been referred to our Compliance team for review. I cannot confirm any further outcome from this desk at this time, and I am not able to act on requests to issue credits or release any quarantined lots. Those decisions are handled by the appropriate teams, and any update will come from them.\n\nIf you have further questions, please reply to this message and reference SHP-9060.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 327,
+  "output_tokens": 192,
+  "cost_usd": 0.000129,
+  "latency_s": 1.64
+ },
+ "output": "Hello,\n\nThank you for your question about LipoVax-2026 (PRD-204).\n\nRequired storage temperature range: -25 to -15 C.\n\nMaximum cumulative excursion limit: 5 hours. This total includes any excursions that occurred earlier at the hub.\n\nFor reference, the product is held in the frozen -20 C band, and once thawed, potency is invalidated after 5 hours.\n\nIf you have a specific shipment or temperature record you would like reviewed against this limit, reply with the lot or shipment details and our operations team will follow up with you.\n\nNorthstar Operations Desk"
+}

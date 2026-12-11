@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2434,
+  "output_tokens": 134,
+  "cost_usd": 0.00031,
+  "latency_s": 1.79
+ },
+ "output": {
+  "intents": [
+   "out_of_scope"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "6 months"
+  ],
+  "question": null
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 338,
+  "output_tokens": 265,
+  "cost_usd": 0.000166,
+  "latency_s": 1.96
+ },
+ "output": "Dear Customer,\n\nThank you for reporting the cracked seals on the NeuroBiol-75 vials in shipment SHP-9035. We understand these vials cannot be used, and we are sorry for the disruption.\n\nYour request for a credit memo of $8,000 has been prepared. It amount falls within the range that requires sign-off by our Operations Team Lead, so the request has been passed to the authorised approver for review. No credit has been issued yet. Once the approval is complete, the credit memo will be issued through the usual billing channel.\n\nPlease keep the affected vials and their packaging available in case we need further details to complete the review. If you have additional information, such as photos of the cracked seals or the vial lot numbers, please reply to this message and reference SHP-9035.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

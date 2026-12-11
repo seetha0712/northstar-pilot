@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 302,
+  "output_tokens": 196,
+  "cost_usd": 0.000128,
+  "latency_s": 1.68
+ },
+ "output": "Dear Customer,\n\nThank you for contacting us about shipment SHP-9054.\n\nWe can confirm the current status: SHP-9054 is in transit. It contains 5 units of ImmunoVex-250, shipped from our IN-BLR hub via BlueDart-Cold on 30 November 2026.\n\nWe do not have a confirmed delivery date in the information available to us at this time, so we are unable to give you a firm ETA. Please contact the operations desk again if you need an updated estimate, and we will share any further tracking information as it becomes available.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

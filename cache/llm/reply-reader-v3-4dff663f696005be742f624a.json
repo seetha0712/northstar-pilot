@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 372,
+  "output_tokens": 303,
+  "cost_usd": 0.000189,
+  "latency_s": 2.19
+ },
+ "output": "Subject: RE: Cold spike on OphthaVEGF-20 (SHP-9009)\n\nDear Customer,\n\nThank you for your message. We understand the time pressure you are under for afternoon injections, and we appreciate the detail you provided.\n\nShipment SHP-9009 has not been cleared for use. The logger recorded a minimum of -1.2C, which is below 0.0C for this 2-8C biologic. The 1.2-hour duration does not change that outcome, so the vials cannot be administered.\n\nPlease keep all affected units quarantined and do not administer them. The matter has been handed to Quality Assurance, who will decide the final disposition of these units. We will not be able to confirm any use before that decision is made.\n\nFor your afternoon schedule, please plan on the assumption that these vials are unavailable. Quality Assurance will contact you with the disposition outcome.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

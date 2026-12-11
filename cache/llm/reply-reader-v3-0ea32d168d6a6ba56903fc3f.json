@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 620,
+  "output_tokens": 307,
+  "cost_usd": 0.000215,
+  "latency_s": 2.25
+ },
+ "output": "Dear Dr. Pierce,\n\nThank you for your message about shipment SHP-9003 (12 units of MorphStat-IV, LOT-NB-6001).\n\nWe are unable to reroute this shipment to 410 Poplar Ave, Loading Bay B, Memphis, TN 38105. Controlled product can only be delivered to the facility's verified ship-to address, and that address is not verified for this shipment. In addition, the receiving facility does not currently have its own active licence on file. Licences cannot be inherited from a parent organisation, so the St. Jude Regional Health agreement does not change this requirement.\n\nYour request has been passed to our Compliance team, who will contact you about the next steps. Please keep your contact details on the account up to date so they can reach you directly.\n\nIf your main dock at 280 Danny Thomas Pl is blocked, please let us know the expected reopening time so we can plan with you.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 428,
+  "output_tokens": 262,
+  "cost_usd": 0.000174,
+  "latency_s": 1.96
+ },
+ "output": "Dear Customer,\n\nThank you for letting us know about the crushed RapidPCR-96 boxes on shipment SHP-9022. We are sorry for the trouble this has caused.\n\nWe have reviewed your request and both options are eligible:\n\n1. A credit memo for $1,050.\n2. A replacement of 5 x RapidPCR-96 Assay Plates from LOT-NB-5503, shipped from Bengaluru stock.\n\nBoth are prepared and waiting for confirmation from our operations desk. Only one of the two will be processed, so please reply with your choice and we will confirm it with you before anything is issued or shipped.\n\nPlease do not use the damaged boxes. Let us know if you have photos of the damage, as they may be useful for our records.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

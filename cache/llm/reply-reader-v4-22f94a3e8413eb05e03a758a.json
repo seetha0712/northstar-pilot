@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 393,
+  "output_tokens": 240,
+  "cost_usd": 0.000159,
+  "latency_s": 2.14
+ },
+ "output": "Dear Customer,\n\nThank you for your message about shipment SHP-9002 and the temperature alarm on VaxRNA-X19.\n\nWe are unable to confirm that these 20 vials are safe to administer. Our review shows that the cumulative time above -60\u00b0C is 4.6 hours. This includes 2.8 hours from earlier in transit, plus the 1.8 hours from the final truck leg. That total exceeds the 4.0-hour stability budget, so the shipment is not cleared for use.\n\nPlease keep all units in quarantine and do not administer them. The disposition decision rests with our Quality Assurance team, who now have this case. They will contact you with the outcome and any next steps.\n\nRegards,\nNorthstar Operations Desk"
+}

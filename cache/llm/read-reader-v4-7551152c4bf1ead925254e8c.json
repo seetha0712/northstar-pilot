@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2534,
+  "output_tokens": 210,
+  "cost_usd": 0.000358,
+  "latency_s": 1.8
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9009"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-108"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "-1.2C",
+   "1.2 hours",
+   "4-hour"
+  ],
+  "question": "Can vials from SHP-9009 with a -1.2C temperature excursion lasting 1.2 hours be used for afternoon eye injections?"
+ }
+}

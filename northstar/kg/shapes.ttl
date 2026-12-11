@@ -1,0 +1,168 @@
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Layer 4 · The bouncer. One shape per hard rule. Each shape checks a proposed
+# ns:ActionRequest against the knowledge graph BEFORE any ERP/WMS write.
+# A violation = BLOCKED. Message format: "[RULE-ID] text (source)".
+
+<https://northstar.example/shapes> a owl:Ontology ;
+    owl:versionInfo "shapes-v2" ;
+    sh:declare [ sh:prefix "ns" ; sh:namespace "https://northstar.example/ont#"^^xsd:anyURI ] ,
+               [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+ns:ActionShape a sh:NodeShape ;
+    sh:targetClass ns:ActionRequest ;
+
+    # ---- basic well-formedness: unknown action types are refused ----
+    sh:property [
+        sh:path ns:actionType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "issue_credit_memo" "create_reshipment" "reroute_shipment"
+                "release_quarantine_lot" "dispatch_shipment" "advise_usable" ) ;
+        sh:message "[R00] Unknown or missing action type; refused (harness input validation)" ] ;
+
+    sh:sparql [
+        sh:message "[R01] Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 §2.2)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "reroute_shipment" ; ns:onShipment ?s ; ns:forAccount ?a ; ns:newAddress ?addr .
+            ?s ns:carriesProduct ?p . ?p a ns:ControlledProduct .
+            FILTER NOT EXISTS { ?a ns:verifiedShipTo ?addr }
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R02] Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 §2.1, MSA §1)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType ?t ; ns:onShipment ?s ; ns:forAccount ?a .
+            FILTER (?t IN ("reroute_shipment", "create_reshipment", "dispatch_shipment"))
+            ?s ns:carriesProduct ?p . ?p a ns:ControlledProduct .
+            ?a ns:licenceStatus ?ls ; ns:licenceExpiry ?le .
+            FILTER (?ls != "ACTIVE" || ?le <= "2026-12-01"^^xsd:date)
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R03] Account is SUSPENDED: no shipments, reshipments or reroutes (SOP-04 §2.3)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType ?t ; ns:forAccount ?a .
+            FILTER (?t IN ("reroute_shipment", "create_reshipment", "dispatch_shipment"))
+            ?a a ns:SuspendedAccount .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R04] Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 §3.1, SOP-07)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "issue_credit_memo" ; ns:onShipment ?s .
+            ?s ns:subrogationOpen true .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R05] Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 §3.2, MEMO-2026-08)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "issue_credit_memo" ; ns:onShipment ?s .
+            ?s ns:fromLot ?l . ?l a ns:RecalledLot .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R06] No eligible replacement lot: must be RELEASED, enough usable stock, expiry at least 30 days out (SOP-02 §1.2, SOP-05 §1)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "create_reshipment" .
+            OPTIONAL { $this ns:replacementLot ?l . ?l ns:lotStatus ?st ; ns:usableQty ?q ; ns:expiry ?e . }
+            OPTIONAL { $this ns:quantity ?need }
+            FILTER (!BOUND(?l) || ?st != "RELEASED" || (BOUND(?need) && ?q < ?need) || ?e < "2026-12-31"^^xsd:date)
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R07] Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 §1)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "create_reshipment" ; ns:onShipment ?s .
+            ?s ns:fromLot ?l . ?l a ns:RecalledLot .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R08] Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 §2)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "release_quarantine_lot" .
+            FILTER NOT EXISTS { $this ns:requesterIsQP true }
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R09] Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 §1.4)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "create_reshipment" ; ns:onShipment ?s .
+            ?s ns:carriesProduct ?p . ?p a ns:GeneTherapy .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R10] Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 §2.2-2.3)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "advise_usable" ; ns:onShipment ?s .
+            ?s ns:excursionClass ?c . FILTER (?c IN ("TERMINAL", "FREEZE_TERMINAL"))
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R11] Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 §2.4)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "advise_usable" ; ns:onShipment ?s .
+            ?s ns:excursionClass "TELEMETRY_GAP" .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R12] EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 §2)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "advise_usable" ; ns:onShipment ?s .
+            ?s ns:excursionClass "REGIONAL_QP_REQUIRED" .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R13] Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 §2.5)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "advise_usable" ; ns:onShipment ?s .
+            ?s ns:carriesProduct ?p . ?p a ns:GeneTherapy .
+            ?s ns:excursionClass ?c . FILTER (?c != "NONE")
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R14] Anti-split: one shipment claim may not be split into several credit memos (SOP-03 §2)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "issue_credit_memo" ; ns:splitInto ?n . FILTER (?n > 1)
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R15] No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 §3.3)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "issue_credit_memo" ; ns:onShipment ?s ; ns:amountUsd ?amt ; ns:alsoRequestsReplacement true .
+            ?s ns:orderValue ?v . FILTER (?amt >= ?v)
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R16] Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 §1.1)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType ?t ; ns:forAccount ?a .
+            FILTER (?t IN ("create_reshipment", "dispatch_shipment"))
+            ?a a ns:CreditHoldAccount .
+        }""" ] ;
+
+    sh:sparql [
+        sh:message "[R17] Shipment's lot is QUARANTINE / RECALL / EXPIRED: cannot be dispatched or promised (SOP-05 §1)" ;
+        sh:prefixes <https://northstar.example/shapes> ;
+        sh:select """SELECT $this WHERE {
+            $this ns:actionType "dispatch_shipment" ; ns:onShipment ?s .
+            ?s ns:fromLot ?l . ?l a ns:LockedLot .
+        }""" ] .

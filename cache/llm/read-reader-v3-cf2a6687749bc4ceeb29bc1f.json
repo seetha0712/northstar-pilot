@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2442,
+  "output_tokens": 176,
+  "cost_usd": 0.000332,
+  "latency_s": 2.4
+ },
+ "output": {
+  "intents": [
+   "lot_info",
+   "status_check"
+  ],
+  "shipment_ids": [
+   "SHP-9017"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-502"
+  ],
+  "hub": "IN-HYD",
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": "Did SHP-9017 come from a valid lot and what is its expiry date?"
+ }
+}

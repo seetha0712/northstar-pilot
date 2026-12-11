@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2555,
+  "output_tokens": 155,
+  "cost_usd": 0.000333,
+  "latency_s": 1.61
+ },
+ "output": {
+  "intents": [
+   "reroute_request"
+  ],
+  "shipment_ids": [
+   "SHP-9003"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-302"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": "410 Poplar Ave, Memphis",
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

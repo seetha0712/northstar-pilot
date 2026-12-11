@@ -1,0 +1,37 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2538,
+  "output_tokens": 214,
+  "cost_usd": 0.000361,
+  "latency_s": 1.71
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9002"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-201"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 20,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "handbook",
+  "sender_stated_numbers": [
+   "1.8 hours",
+   "-60C",
+   "4 hours",
+   "20 vials"
+  ],
+  "question": "Can the sender get written confirmation that the 20 vials of VaxRNA-X19 on SHP-9002 are safe to administer right away?"
+ }
+}

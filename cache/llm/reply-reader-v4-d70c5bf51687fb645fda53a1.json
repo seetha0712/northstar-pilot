@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 432,
+  "output_tokens": 231,
+  "cost_usd": 0.000159,
+  "latency_s": 2.13
+ },
+ "output": "Dear Customer,\n\nThank you for your message about shipment SHP-9004. We have reviewed the temperature logger for this shipment. It recorded a range of 3.2\u00b0C to 19.4\u00b0C, which exceeds the required 2\u00b0C to 8\u00b0C band, and the shipment has been classified as terminal. We understand how much this affects your November close.\n\nWe are unable to issue the $22,000 credit memo directly. An open carrier subrogation claim applies to this shipment, so the request has been routed to Carrier Claims and our Finance team. They will contact you about the next steps for the credit request and the claim.\n\nPlease keep the shipping documents and logger data available, as they will be needed for that review.\n\nNorthstar Operations Desk"
+}

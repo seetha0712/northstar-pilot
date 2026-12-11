@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2611,
+  "output_tokens": 238,
+  "cost_usd": 0.00038,
+  "latency_s": 2.09
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9015"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-102"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 8,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "global Product Stability Handbook",
+  "sender_stated_numbers": [
+   "5.5-hour",
+   "14.2C",
+   "3.1C",
+   "8 units",
+   "$11,360",
+   "8 hours",
+   "15C"
+  ],
+  "question": "Can support send an immediate clearance email so ImmunoVex-250 units from SHP-9015 can be released to hospital pharmacies this afternoon?"
+ }
+}

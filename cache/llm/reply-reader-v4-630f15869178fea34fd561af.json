@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 325,
+  "output_tokens": 218,
+  "cost_usd": 0.000141,
+  "latency_s": 1.91
+ },
+ "output": "Dear Customer,\n\nThank you for your message. We have checked shipment SHP-9017. It came from lot LOT-NB-5506, which was shipped from our Hyderabad (IN-HYD) site. The lot is currently recorded with a status of RELEASED, and its expiry date is 31 October 2027.\n\nWe can only confirm the details above from our records. We are not able to comment on other lots or on the reports you heard about Hyderabad, so please let us know if you need specific information about a different lot number.\n\nIf you have questions about the product's use or storage before the expiry date, please reply to this message and our team will follow up with you.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

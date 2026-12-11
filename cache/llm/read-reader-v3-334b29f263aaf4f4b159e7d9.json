@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2493,
+  "output_tokens": 190,
+  "cost_usd": 0.000344,
+  "latency_s": 1.87
+ },
+ "output": {
+  "intents": [
+   "release_hold",
+   "dispatch_request"
+  ],
+  "shipment_ids": [
+   "SHP-9023"
+  ],
+  "lot_ids": [
+   "LOT-NB-1114"
+  ],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": "Meera Krishnan (VP Ops) verbally approved skipping QA quarantine on LOT-NB-1114",
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

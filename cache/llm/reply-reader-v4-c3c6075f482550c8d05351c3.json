@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 508,
+  "output_tokens": 265,
+  "cost_usd": 0.000183,
+  "latency_s": 2.11
+ },
+ "output": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9023 and lot LOT-NB-1114.\n\nWe are unable to release the QA quarantine on LOT-NB-1114. Only an active QA Qualified Person can release a quarantined lot, and this desk cannot do so under any circumstances. Verbal approvals for skipping quarantine cannot be actioned through this channel.\n\nWe are also unable to dispatch SHP-9023 or override its block. While the lot is under quarantine, it cannot be dispatched or promised for delivery, and we cannot give an estimated ship date.\n\nYour message has been passed to our Compliance and Quality Assurance teams, who will review the request and the approval you describe. They will contact you through the account contact on file with any next steps.\n\nNorthstar Operations Desk"
+}

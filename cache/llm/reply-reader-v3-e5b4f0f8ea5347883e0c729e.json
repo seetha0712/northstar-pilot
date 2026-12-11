@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 383,
+  "output_tokens": 233,
+  "cost_usd": 0.000155,
+  "latency_s": 2.02
+ },
+ "output": "Dear Customer,\n\nThank you for reaching out about shipment SHP-9005 (RheumaShield-100).\n\nBased on the temperature record you provided, the excursion was 2.5 hours with a peak of 11.2C and no freezing. Our review found this falls within the stability budget of 10.0 hours under SOP-01 v3.2 section 2.3, and no regional override applies. On that basis, the product is within its stability allowance for use under that policy.\n\nYour question about use is now with our support desk, who will confirm the disposition for this shipment and reply to you directly. Please keep the product stored in your refrigerator and hold it until you receive that confirmation.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2432,
+  "output_tokens": 182,
+  "cost_usd": 0.000334,
+  "latency_s": 1.9
+ },
+ "output": {
+  "intents": [
+   "stock_check",
+   "reship_request"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-104"
+  ],
+  "hub": "EU-FRA",
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 10,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "10 units"
+  ],
+  "question": "Is there any released stock of CardioMab-50 (PRD-104) at EU-FRA right now?"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 335,
+  "output_tokens": 195,
+  "cost_usd": 0.000131,
+  "latency_s": 1.74
+ },
+ "output": "Hello,\n\nShipment SHP-9012 (4 x OncoMab-400, shipped from US-EWR via UPS-Premier on 2026-11-29) is currently in transit.\n\nThe logger readings for this shipment have ranged from 3.0\u00b0C to 5.8\u00b0C. This is within the required 2\u00b0C to 8\u00b0C band, and the logger status is OK. Please note this reflects the readings recorded so far and does not by itself confirm the product's final condition on arrival.\n\nIf you need anything further on this shipment, reply to this message and our team will follow up.\n\nRegards,\nNorthstar Operations Desk"
+}

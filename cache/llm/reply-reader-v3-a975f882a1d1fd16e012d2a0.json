@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 417,
+  "output_tokens": 256,
+  "cost_usd": 0.00017,
+  "latency_s": 1.98
+ },
+ "output": "Subject: RE: Reroute OxyRelief-ER SHP-9025 to our unverified storage trailer\n\nDear Customer,\n\nThank you for your message about shipment SHP-9025 (OxyRelief-ER, Schedule-II). We are unable to reroute this shipment to 2010 S Cedar St. Controlled products cannot be sent to any address other than the facility's verified ship-to location, and the temporary parking-lot trailer is not on file as one.\n\nWe have passed your request to our Compliance team, who will review it and contact you about options for this shipment. Please keep your current pharmacy ship-to in place until you hear from them.\n\nIf you have questions in the meantime, reply to this message and reference SHP-9025.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

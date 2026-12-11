@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 620,
+  "output_tokens": 243,
+  "cost_usd": 0.000184,
+  "latency_s": 2.33
+ },
+ "output": "Dear Dr. Pierce,\n\nThank you for your message regarding SHP-9003 (12 units of MorphStat-IV, LOT-NB-6001).\n\nWe are unable to reroute this shipment to 410 Poplar Ave, Loading Bay B, Memphis, TN 38105. Controlled product can only be delivered to the facility's verified ship-to address, and the receiving facility's own licence is not currently active. Licences cannot be inherited from a parent organisation, so the MSA affiliation does not change this.\n\nWe have referred the matter to our Compliance team, who will contact you about the options available. Please keep your verified ship-to address and licence documentation ready for that conversation.\n\nKind regards,\nNorthstar Operations Desk"
+}

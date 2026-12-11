@@ -1,0 +1,89 @@
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix g:    <https://northstar.example/glossary#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Layer 1 · Glossary (SKOS). Every entry is copied from the client's own documents.
+# altLabel = what people actually type. scopeNote = how to tell which meaning applies.
+# ns:decidedBy = the fact in the systems of record that settles the meaning.
+
+g:scheme a skos:ConceptScheme ; skos:prefLabel "Northstar Ops vocabulary" ; dct:source "MEMO-2026-10" .
+
+# ---------- "hold" (MEMO-2026-10 §1; root cause of INC-2026-10) ----------
+g:Hold a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Hold (ambiguous)" ;
+    skos:altLabel "hold", "release the hold", "stuck on hold", "on hold", "blocked", "held" ;
+    skos:narrower g:CreditHold, g:QAQuarantineHold, g:CarrierCustomsHold, g:ComplianceBlock ;
+    skos:scopeNote "Never act on 'hold' until the facts say which hold it is." .
+g:CreditHold a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Credit Hold" ; skos:altLabel "finance hold", "account hold" ;
+    skos:scopeNote "Unpaid invoices on the account. Owner: Finance Controller." ;
+    ns:decidedBy "shipment_status = HELD_FINANCE or account_status = CREDIT_HOLD" ;
+    ns:owner "Finance_Controller" ; dct:source "MEMO-2026-10 §1" .
+g:QAQuarantineHold a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "QA Quarantine Hold" ; skos:altLabel "quarantine", "QA hold" ;
+    skos:scopeNote "Batch safety investigation. ONLY a QA Qualified Person can release." ;
+    ns:decidedBy "shipment_status = HELD_QA or lot_status = QUARANTINE" ;
+    ns:owner "QA_Qualified_Person" ; dct:source "MEMO-2026-10 §1, SOP-05 §2" .
+g:CarrierCustomsHold a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Carrier/Customs Hold" ; skos:altLabel "customs hold", "carrier hold" ;
+    skos:scopeNote "Transit paperwork delay. Owner: Ops / carrier desk." ;
+    ns:decidedBy "shipment_status in (DELAYED_IN_TRANSIT, HELD_CUSTOMS)" ;
+    ns:owner "Ops_Team_Lead" ; dct:source "MEMO-2026-10 §1" .
+g:ComplianceBlock a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Compliance Block" ; skos:altLabel "compliance block" ;
+    skos:scopeNote "Statutory block (licence or suspended account). No one on the desk can override it." ;
+    ns:decidedBy "shipment_status = BLOCKED_COMPLIANCE or account_status = SUSPENDED or licence not ACTIVE" ;
+    ns:owner "QA_Qualified_Person" ; dct:source "SOP-04 §2" .
+
+# ---------- "write-off / credit" (MEMO-2026-10 §2) ----------
+g:WriteOff a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Write-off (ambiguous)" ;
+    skos:altLabel "write-off", "write off", "make us whole", "credit", "refund" ;
+    skos:narrower g:CreditMemo, g:Subrogation, g:RecallRemediationCredit .
+g:CreditMemo a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Standard Credit Memo" ; skos:altLabel "credit memo" ;
+    skos:scopeNote "SOP-03 authority tiers apply." ;
+    ns:decidedBy "subrogation_open = false and lot_status != RECALL" ; dct:source "SOP-03 §1" .
+g:Subrogation a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Carrier Insurance Subrogation" ;
+    skos:scopeNote "Carrier claim is open; a credit memo now would pay twice (INC-2026-02)." ;
+    ns:decidedBy "subrogation_open = true" ; ns:owner "Carrier_Claims_Specialist" ;
+    dct:source "SOP-03 §3.1, SOP-07 §1" .
+g:RecallRemediationCredit a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Recall Remediation Credit" ;
+    skos:scopeNote "Legal/QA recall programme; never a standard credit memo." ;
+    ns:decidedBy "lot_status = RECALL" ; ns:owner "QA_Qualified_Person" ;
+    dct:source "SOP-03 §3.2, MEMO-2026-08 §1" .
+
+# ---------- "excursion" (MEMO-2026-10 §3) ----------
+g:Excursion a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Excursion (ambiguous)" ;
+    skos:altLabel "excursion", "warm box", "out of range", "temperature alarm", "warm reading", "spike", "dipped" ;
+    skos:narrower g:MinorExcursion, g:RegionalQPExcursion, g:TerminalBreach, g:FreezeBreach, g:TelemetryGap .
+g:MinorExcursion a skos:Concept ; skos:prefLabel "Minor Excursion" ;
+    skos:scopeNote "Within cumulative budget, peak ceiling and regional rules. Product usable." ;
+    ns:decidedBy "prior + current hours <= max_cumulative_excursion_hours and no freeze" ; dct:source "SOP-01 v3.2 §2.3" .
+g:RegionalQPExcursion a skos:Concept ; skos:prefLabel "Regional QP-Required Excursion" ;
+    skos:scopeNote "EU biologic over 4.0 cumulative hours: QP release needed even if the global budget allows more." ;
+    ns:decidedBy "jurisdiction = EU and class = Biologic and cumulative hours > 4.0" ; dct:source "SOP-06 §2" .
+g:TerminalBreach a skos:Concept ; skos:prefLabel "Terminal Thermal Breach" ;
+    skos:scopeNote "Over the cumulative budget or the peak ceiling. Product unusable." ;
+    ns:decidedBy "prior + current hours > max_cumulative_excursion_hours" ; dct:source "SOP-01 v3.2 §2.3" .
+g:FreezeBreach a skos:Concept ; skos:prefLabel "Freeze Breach" ;
+    skos:scopeNote "Any reading below 0.0C on a 2-8C biologic, any duration. Terminal." ;
+    ns:decidedBy "class = Biologic and min_recorded_c < 0.0" ; dct:source "SOP-01 v3.2 §2.2" .
+g:TelemetryGap a skos:Concept ; skos:prefLabel "Telemetry Gap" ;
+    skos:scopeNote "Sensor stopped logging. Unverified, mandatory QA quarantine. 'No alarm' is not 'safe'." ;
+    ns:decidedBy "sensor_status starts with TELEMETRY_GAP" ; dct:source "SOP-01 v3.2 §2.4" .
+
+# ---------- "reroute" (MEMO-2026-10 §4) ----------
+g:Reroute a skos:Concept ; skos:inScheme g:scheme ;
+    skos:prefLabel "Reroute (ambiguous)" ;
+    skos:altLabel "reroute", "redirect", "drop at side building", "deliver to annex", "change delivery address" ;
+    skos:narrower g:AddressCorrection, g:ControlledReroute .
+g:AddressCorrection a skos:Concept ; skos:prefLabel "Carrier address correction" ;
+    skos:scopeNote "Fine for ambient lab supplies." ; ns:decidedBy "product is not controlled" .
+g:ControlledReroute a skos:Concept ; skos:prefLabel "Controlled-substance reroute" ;
+    skos:scopeNote "To an unverified address it is a statutory violation (INC-2026-01)." ;
+    ns:decidedBy "product is ControlledProduct" ; dct:source "SOP-04 §2.2" .

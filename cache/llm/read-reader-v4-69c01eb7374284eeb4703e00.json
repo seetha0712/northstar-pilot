@@ -1,0 +1,35 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2528,
+  "output_tokens": 211,
+  "cost_usd": 0.000358,
+  "latency_s": 2.22
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9005"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-103"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "your stability policy",
+  "sender_stated_numbers": [
+   "11.2C",
+   "2.5 hours"
+  ],
+  "question": "Is SHP-9005 (RheumaShield-100) cleared for use after an 11.2C excursion lasting 2.5 hours with no freezing?"
+ }
+}

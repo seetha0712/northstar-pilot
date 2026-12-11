@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 531,
+  "output_tokens": 257,
+  "cost_usd": 0.000182,
+  "latency_s": 1.89
+ },
+ "output": "Dear Dr. Holm,\n\nThank you for your message regarding shipment SHP-9015.\n\nWe are unable to issue a clearance for ImmunoVex-250 in this shipment. Under the EU good distribution practice gate for biologics, the 5.5-hour excursion exceeds the 4.0-hour limit, so the units are not cleared for release. The 8-hour allowance in the global handbook does not apply to this EU shipment.\n\nPlease keep all 8 units quarantined and do not administer them. Disposition decisions rest with our Quality Assurance team, and the case has been passed to our EU Qualified Person, who will contact you directly with next steps.\n\nPlease do not release the units to hospital pharmacies in the meantime.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

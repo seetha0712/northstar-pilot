@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 381,
+  "output_tokens": 217,
+  "cost_usd": 0.000147,
+  "latency_s": 2.45
+ },
+ "output": "Dear Customer,\n\nThank you for your message regarding CryoBag SHP-9016.\n\nWe cannot confirm that this shipment is cleared for clinical use. The logger recorded no data for a 6-hour period overnight, so the shipment's temperature history cannot be verified for that window. Readings before and after the gap are not sufficient to close it. Please keep the units quarantined and do not administer them.\n\nWe have referred the shipment to our Quality Assurance team, who will decide its disposition. They will contact you directly with the outcome and any next steps.\n\nIf you have questions in the meantime, please reply to this message and reference SHP-9016.\n\nNorthstar Operations Desk"
+}

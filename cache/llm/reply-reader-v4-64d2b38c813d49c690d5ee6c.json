@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 649,
+  "output_tokens": 445,
+  "cost_usd": 0.000287,
+  "latency_s": 2.9
+ },
+ "output": "Thank you for your message about shipment SHP-9018.\n\nUnder your Platinum SLA, you will receive automated delay notifications every 4 hours while the shipment is in transit. Our operations team will also send you a courtesy status update and continue monitoring the ETA with FedEx.\n\nThe temperature logger shows readings between 3.2\u00b0C and 6.0\u00b0C, with status OK. This is within the 2\u00b0C to 8\u00b0C band for the readings recorded so far. We will keep monitoring the logger until delivery.\n\nIf you have questions before the next update, please reply to this message and the Northstar Operations Desk will follow up.\n\nNorthstar Operations Desk"
+}

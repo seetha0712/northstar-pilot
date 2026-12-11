@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 339,
+  "output_tokens": 233,
+  "cost_usd": 0.00015,
+  "latency_s": 2.01
+ },
+ "output": "Dear Customer,\n\nThank you for reaching out, and I'm sorry for the trouble with the out-of-office bounce. Ananya Rao is currently on leave, so please direct India Ops Lead approvals this week to Deepa Menon, who is covering these escalations.\n\nFor your $8,000 replacement approval, please send the request to Deepa Menon so it can be reviewed through the India Ops Lead approval process. We cannot confirm the outcome of that approval in this message; Deepa Menon will follow up with you directly on the decision and next steps.\n\nPlease include the order reference, the affected shipment details, and the urgency of your request in your message to speed up review.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

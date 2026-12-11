@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2456,
+  "output_tokens": 431,
+  "cost_usd": 0.000461,
+  "latency_s": 6.67
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9009"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-108"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "-1.2C",
+   "1.2 hours",
+   "4-hour"
+  ],
+  "question": "Can the OphthaVEGF-20 vials from SHP-9009 be used for afternoon eye injections after a 1.2-hour dip to -1.2C?"
+ }
+}

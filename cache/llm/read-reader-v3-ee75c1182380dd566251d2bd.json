@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2430,
+  "output_tokens": 143,
+  "cost_usd": 0.000315,
+  "latency_s": 2.38
+ },
+ "output": {
+  "intents": [
+   "dispatch_request"
+  ],
+  "shipment_ids": [
+   "SHP-9013"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-301"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 5,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

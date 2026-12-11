@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 481,
+  "output_tokens": 291,
+  "cost_usd": 0.000194,
+  "latency_s": 1.9
+ },
+ "output": "Dear Customer,\n\nThank you for your message about SHP-9019 (OncoMab-400).\n\n1) Recall status: SHP-9019 comes from LOT-NB-4420, which has been released. It is not from the recalled lot, LOT-NB-4419.\n\n2) Temperature excursion: The logger recorded a peak of 11.0C for 3.0 hours with no freeze. This is within the 12.0-hour stability budget and below the peak ceiling under SOP-01 v3.2 section 2.3. Under that procedure the product is usable, and no regional override applies.\n\nYour question has been passed to our Quality Assurance (recall desk) team, who will review the record. The excursion has been logged for regulatory follow-up by 1 December 2026, 16:30 UTC. If you need anything further before then, reply to this message and the team will follow up with you.\n\nNorthstar Operations Desk"
+}

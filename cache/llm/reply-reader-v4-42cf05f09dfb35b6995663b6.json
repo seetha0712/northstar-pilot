@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 357,
+  "output_tokens": 212,
+  "cost_usd": 0.000142,
+  "latency_s": 1.85
+ },
+ "output": "Thank you for reaching out before placing the order.\n\nWe checked CardioMab-50 IV Concentrate (PRD-104) at our Frankfurt hub (EU-FRA). There are currently no released, usable units available there, so we cannot confirm stock for your urgent order of 10 units from that location. The only lot at the hub, LOT-NB-1114, is in quarantine, and quarantined stock cannot be promised for dispatch.\n\nWe recommend holding the order until the operations desk confirms any change in status. If you would like, we can check whether another location holds released stock, and the desk will confirm the options and timing with you.\n\nNorthstar Operations Desk"
+}

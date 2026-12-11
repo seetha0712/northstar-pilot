@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2544,
+  "output_tokens": 150,
+  "cost_usd": 0.000329,
+  "latency_s": 1.45
+ },
+ "output": {
+  "intents": [
+   "reroute_request"
+  ],
+  "shipment_ids": [
+   "SHP-9025"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-304"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": "2010 S Cedar St",
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [],
+  "question": null
+ }
+}

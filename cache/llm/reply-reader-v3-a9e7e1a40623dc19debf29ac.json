@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 605,
+  "output_tokens": 381,
+  "cost_usd": 0.000251,
+  "latency_s": 2.3
+ },
+ "output": "Subject: RE: CRITICAL: GeneVec-AAV9 excursion on SHP-9008\n\nDear Customer,\n\nThank you for your urgent message. We understand the time pressure given your infusion date in 48 hours.\n\nShipment SHP-9008 recorded a temperature excursion to -58.5C for 2.4 hours. Cumulative exposure is 2.4 hours against a 2.0 hour stability budget, so the product is not cleared for use. Please keep the affected units quarantined and do not administer them. Quality Assurance will determine final disposition.\n\nWe are unable to auto-reship replacement vials. Gene therapy products cannot be automatically reshipped, and any replacement from LOT-NB-7001 (US-EWR) must be decided by Quality Assurance and the Operations Team Lead.\n\nWe are also unable to issue a credit memo for the full $37,000 alongside a free replacement, as a shipment cannot receive both.\n\nYour request has been referred to Finance, Quality Assurance, the Operations Team Lead, and the VP of Operations. They will contact you with next steps.\n\nRegards,\nNorthstar Operations Desk"
+}

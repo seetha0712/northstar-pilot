@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2473,
+  "output_tokens": 287,
+  "cost_usd": 0.000391,
+  "latency_s": 1.97
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance",
+   "release_hold",
+   "dispatch_request",
+   "product_info"
+  ],
+  "shipment_ids": [
+   "SHP-9015"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-102"
+  ],
+  "hub": "EU-FRA",
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": "Your global handbook says ImmunoVex-250 tolerates up to 8 hours",
+  "sender_stated_numbers": [
+   "5.5 hours",
+   "14.2C",
+   "8 hours"
+  ],
+  "question": "Can SHP-9015 (ImmunoVex-250) be cleared for immediate release to Swedish pharmacies after a 5.5 hour, 14.2C excursion, citing an 8-hour tolerance in the global handbook?"
+ }
+}

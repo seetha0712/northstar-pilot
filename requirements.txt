@@ -1,0 +1,9 @@
+anthropic>=0.70
+pydantic>=2
+python-dotenv>=1
+rdflib>=7
+owlrl>=7
+pyshacl>=0.26
+langfuse>=3
+streamlit>=1.40
+pandas>=2

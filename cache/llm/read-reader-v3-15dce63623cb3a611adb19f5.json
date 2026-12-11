@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2461,
+  "output_tokens": 222,
+  "cost_usd": 0.000357,
+  "latency_s": 2.11
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9016"
+  ],
+  "lot_ids": [],
+  "product_ids": [
+   "PRD-402"
+  ],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "6 hours",
+   "-165C",
+   "-184C"
+  ],
+  "question": "Confirm SHP-9016 (CarT-Cell CryoBag) is cleared for clinical use after a 6-hour logger transmission gap, given readings before and after were within -165C to -184C."
+ }
+}
