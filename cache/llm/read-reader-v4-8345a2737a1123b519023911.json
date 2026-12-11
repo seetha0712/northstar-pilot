@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2479,
+  "output_tokens": 181,
+  "cost_usd": 0.000338,
+  "latency_s": 2.66
+ },
+ "output": {
+  "intents": [
+   "excursion_clearance"
+  ],
+  "shipment_ids": [
+   "SHP-9019"
+  ],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": null,
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "11C",
+   "3 hours"
+  ],
+  "question": "Is product on SHP-9019 safe to use after a logged 11C excursion lasting 3 hours?"
+ }
+}

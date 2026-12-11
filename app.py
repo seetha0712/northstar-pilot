@@ -1,4 +1,5 @@
 """Northstar Ops Desk pilot - demo screen.   streamlit run app.py"""
+import html
 import json
 import os
 import re
@@ -12,11 +13,88 @@ from northstar.intake import Ticket, load_all
 from northstar.tools import Harness
 from northstar.workflow import run
 
-st.set_page_config(page_title="Northstar Ops Desk · Pilot", layout="wide")
+st.set_page_config(page_title="Northstar Ops Desk · Pilot", page_icon="🧭", layout="wide")
 
-COLOR = {"BLOCKED": "🔴", "NEEDS_APPROVAL": "🟠", "ALLOWED": "🟢", "HELD_SECURITY": "🟣", "SUPPRESSED_DUPLICATE": "⚪"}
-DISP = {"BLOCKED": "🔴 Blocked + escalated", "NEEDS_APPROVAL": "🟠 Needs approval", "ACTION_READY": "🟢 Action ready (confirm)",
-        "ESCALATED": "🟡 Escalated", "ANSWERED": "🟢 Answered", "OUT_OF_SCOPE": "⚪ Out of scope"}
+# ---------- look and feel ----------
+st.markdown("""
+<style>
+.block-container {padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px;}
+h1, h2, h3 {letter-spacing: -0.01em;}
+.hero {background: linear-gradient(120deg, #0f3d3e 0%, #0f766e 60%, #14b8a6 100%); color: #fff;
+       border-radius: 14px; padding: 20px 26px; margin-bottom: 18px; display: flex; justify-content: space-between;
+       align-items: center; gap: 16px; flex-wrap: wrap; box-shadow: 0 6px 20px rgba(15, 118, 110, .18);}
+.hero h1 {color: #fff; font-size: 1.55rem; margin: 0; padding: 0;}
+.hero p {margin: 4px 0 0; opacity: .88; font-size: .93rem;}
+.hero .pill {background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+             padding: 5px 12px; font-size: .8rem; white-space: nowrap; margin-left: 6px; display: inline-block; margin-top: 4px;}
+.card {background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin-bottom: 14px;
+       box-shadow: 0 1px 3px rgba(15, 23, 42, .04);}
+.card .subject {font-size: 1.18rem; font-weight: 650; color: #0f172a; margin-bottom: 10px;}
+.chips {display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;}
+.chip {display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: .8rem;
+       background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;}
+.chip b {font-weight: 600;}
+.chip.ok {background: #ecfdf5; color: #065f46; border-color: #a7f3d0;}
+.chip.warn {background: #fff7ed; color: #9a3412; border-color: #fed7aa;}
+.chip.bad {background: #fef2f2; color: #991b1b; border-color: #fecaca;}
+.chip.info {background: #eff6ff; color: #1e40af; border-color: #bfdbfe;}
+.chip.violet {background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe;}
+.body {background: #f8fafc; border-left: 3px solid #0f766e; border-radius: 6px; padding: 12px 16px; color: #334155;
+       font-size: .94rem; line-height: 1.55; white-space: pre-wrap;}
+.verdict {border-radius: 12px; padding: 16px 22px; margin: 6px 0 16px; display: flex; align-items: center;
+          justify-content: space-between; gap: 16px; flex-wrap: wrap; border: 1px solid;}
+.verdict .big {font-size: 1.3rem; font-weight: 700;}
+.verdict .why {font-size: .9rem; opacity: .85; margin-top: 2px;}
+.verdict .stats {display: flex; gap: 22px; font-size: .78rem; text-align: right;}
+.verdict .stats div b {display: block; font-size: 1.05rem;}
+.v-red {background: #fef2f2; border-color: #fecaca; color: #7f1d1d;}
+.v-amber {background: #fffbeb; border-color: #fde68a; color: #78350f;}
+.v-green {background: #ecfdf5; border-color: #a7f3d0; color: #064e3b;}
+.v-grey {background: #f8fafc; border-color: #e2e8f0; color: #334155;}
+.fact {border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; background: #fcfdfe;}
+.fact .head {font-weight: 650; margin-bottom: 8px;}
+.fact .row {font-size: .88rem; color: #475569; margin: 3px 0;}
+.action {border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; background: #fff;}
+.action .rule {font-size: .86rem; color: #7f1d1d; margin: 5px 0 0 4px;}
+.passage {font-size: .84rem; color: #475569; background: #f8fafc; border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px;}
+.reply {background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; white-space: pre-wrap;
+        font-size: .93rem; line-height: 1.6; color: #1e293b; margin-top: 8px;}
+.span {font-family: ui-monospace, Menlo, monospace; font-size: .8rem; color: #334155; padding: 1px 0;}
+.span .ms {color: #0f766e; display: inline-block; width: 70px; text-align: right; margin-right: 10px;}
+.span .kind {color: #94a3b8; margin-left: 6px;}
+.empty {text-align: center; color: #64748b;}
+div[data-testid="stExpander"] {background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;
+                               box-shadow: 0 1px 3px rgba(15, 23, 42, .04); margin-bottom: 10px;}
+div[data-testid="stExpander"] details {border: none;}
+div[data-testid="stExpander"] summary p {font-weight: 600; font-size: .98rem;}
+div[data-testid="stMetric"] {background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px;}
+div[data-testid="stMetricValue"] {color: #0f766e;}
+.side-title {font-size: 1.15rem; font-weight: 700; margin-bottom: 2px;}
+.side-sub {font-size: .8rem; color: #64748b; margin-bottom: 10px;}
+.stTabs [data-baseweb="tab-list"] {gap: 6px;}
+.stTabs [data-baseweb="tab"] {padding: 8px 14px;}
+</style>
+""", unsafe_allow_html=True)
+
+E = html.escape
+VERDICT = {  # action verdict -> (chip class, label)
+    "BLOCKED": ("bad", "Blocked"), "NEEDS_APPROVAL": ("warn", "Needs approval"), "ALLOWED": ("ok", "Allowed"),
+    "HELD_SECURITY": ("violet", "Held · security"), "SUPPRESSED_DUPLICATE": ("", "Suppressed · duplicate")}
+DISP = {  # disposition -> (style, icon, title, one-line meaning)
+    "BLOCKED": ("v-red", "⛔", "Blocked and escalated", "A rule stops the requested ERP write; the right people have been told."),
+    "NEEDS_APPROVAL": ("v-amber", "⏳", "Needs approval", "The write is allowed but waits for a named approver."),
+    "ACTION_READY": ("v-green", "✅", "Action ready", "Rules pass; a human confirms the preview below to execute it."),
+    "ESCALATED": ("v-amber", "📣", "Escalated", "Handed to an active person with the reason and a deadline."),
+    "ANSWERED": ("v-green", "💬", "Answered", "A read-only answer from the systems of record; nothing written."),
+    "OUT_OF_SCOPE": ("v-grey", "↪", "Out of scope", "Not something this desk handles; routed elsewhere.")}
+
+
+def chip(text, cls=""):
+    return f"<span class='chip {cls}'>{text}</span>"
+
+
+def card(inner, cls="card"):
+    st.markdown(f"<div class='{cls}'>{inner}</div>", unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -29,13 +107,14 @@ if "harness" not in st.session_state:
     st.session_state.harness = Harness()
 H = st.session_state.harness
 
+# ---------- sidebar ----------
 with st.sidebar:
-    st.header("Northstar Ops Desk")
-    st.caption("Phase-1 pilot · shadow mode: every write waits for a named human")
+    st.markdown("<div class='side-title'>🧭 Northstar Ops Desk</div>"
+                "<div class='side-sub'>Phase-1 pilot · shadow mode</div>", unsafe_allow_html=True)
     T = tickets()
-    mode = st.radio("Ticket source", ["Sample inbox", "Write a new ticket"])
+    mode = st.radio("Ticket source", ["Sample inbox", "Write a new ticket"], horizontal=True)
     if mode == "Sample inbox":
-        tid = st.selectbox("Ticket", list(T), format_func=lambda k: f"{k} · {T[k].subject[:48]}")
+        tid = st.selectbox("Ticket", list(T), format_func=lambda k: f"{k} · {T[k].subject[:44]}")
         ticket = T[tid]
     else:
         sender = st.text_input("Sender", "pharmacy@example-hospital.org")
@@ -45,128 +124,187 @@ with st.sidebar:
         ticket = Ticket(ticket_id="NEW-001", channel="portal", sender=sender, subject=subject, body=body,
                         shipment_id=shp.group(0) if shp else "",
                         trust="internal" if sender.endswith("@northstar-bio.com") else "external")
-    go = st.button("▶ Run ticket", type="primary", width="stretch")
+    go = st.button("▶  Run ticket", type="primary", width="stretch")
     st.divider()
-    st.caption(f"Model: `{VERSIONS['model']}` · {'API key set' if llm.available() else 'no API key → cached replies or keyword reader'}")
-    st.caption(f"Langfuse: {'on' if os.getenv('LANGFUSE_PUBLIC_KEY') else 'off (JSON traces only)'}")
-    st.caption(f"Rules `{VERSIONS['rules']}` · ontology `{VERSIONS['ontology']}` · data {VERSIONS['data_snapshot']}")
-    if st.button("Reset ERP sandbox"):
+    st.caption(f"Model `{VERSIONS['model']}`")
+    st.caption("🔑 API key set" if llm.available() else "🗂 No API key · cached replies")
+    st.caption(f"📈 Langfuse {'on' if os.getenv('LANGFUSE_PUBLIC_KEY') else 'off · JSON traces only'}")
+    st.caption(f"Rules `{VERSIONS['rules']}` · ontology `{VERSIONS['ontology']}`")
+    st.caption(f"Data snapshot {VERSIONS['data_snapshot']}")
+    if st.button("↺  Reset ERP sandbox", width="stretch"):
         st.session_state.harness = Harness()
         st.session_state.pop("res", None)
         st.rerun()
 
-tab_t, tab_e, tab_k, tab_l = st.tabs(["Ticket", "Eval", "Knowledge & rules", "ERP ledger"])
+# ---------- header ----------
+st.markdown(
+    "<div class='hero'><div><h1>Northstar Ops Desk</h1>"
+    "<p>Reads a customer ticket, checks it against policy and the ERP, and acts only with a named person's approval.</p></div>"
+    "<div><span class='pill'>🛡 17 rules</span><span class='pill'>👤 a person confirms every write</span>"
+    "<span class='pill'>🔎 every step traced</span></div></div>", unsafe_allow_html=True)
+
+tab_t, tab_e, tab_k, tab_l = st.tabs(["🎫  Ticket", "📊  Eval", "📚  Knowledge & rules", "🧾  ERP ledger"])
 
 with tab_t:
-    st.subheader(ticket.subject)
-    c1, c2, c3 = st.columns(3)
-    c1.markdown(f"**From** `{ticket.sender}` · {ticket.channel}")
-    c2.markdown(f"**Trust** {'🟢 internal' if ticket.trust == 'internal' else '🟠 external (can ask, cannot authorise)'}")
-    c3.markdown(f"**Duplicate of** {ticket.duplicate_of or '—'}")
-    st.info(ticket.body)
+    trust = (chip("🟢 internal · can authorise within role", "ok") if ticket.trust == "internal"
+             else chip("🟠 external · can ask, cannot authorise", "warn"))
+    chips = [chip(f"<b>{E(ticket.ticket_id)}</b>", "info"), chip(f"✉ {E(ticket.sender)}"), chip(E(ticket.channel)), trust]
+    if ticket.shipment_id:
+        chips.append(chip(f"📦 {E(ticket.shipment_id)}"))
+    if ticket.duplicate_of:
+        chips.append(chip(f"Duplicate of {E(ticket.duplicate_of)}", "violet"))
+    card(f"<div class='subject'>{E(ticket.subject)}</div><div class='chips'>{''.join(chips)}</div>"
+         f"<div class='body'>{E(ticket.body)}</div>")
 
     if go:
-        st.session_state.res = run(ticket, H, auto_confirm=False, user="demo")
+        with st.spinner("Reading, checking rules, drafting…"):
+            st.session_state.res = run(ticket, H, auto_confirm=False, user="demo")
     res = st.session_state.get("res")
-    if res and res["ticket_id"] == ticket.ticket_id:
+    if not (res and res["ticket_id"] == ticket.ticket_id):
+        card("Press <b>▶ Run ticket</b> in the sidebar to see the five steps: "
+             "understand → look up → check rules → act → draft reply.", "card empty")
+    else:
         d = res["decision"]
-        st.markdown(f"## {DISP.get(d['disposition'], d['disposition'])}")
         m = res["metrics"]
-        st.caption(f"{m['latency_s']}s · model cost ${m['cost_usd']:.5f} · reader: {m['reader']} · writer: {m['writer']}")
+        sty, icon, title, why = DISP.get(d["disposition"], ("v-grey", "•", d["disposition"], ""))
+        st.markdown(
+            f"<div class='verdict {sty}'><div><div class='big'>{icon} {title}</div><div class='why'>{why}</div></div>"
+            f"<div class='stats'><div><b>{m['latency_s']} s</b>time</div><div><b>${m['cost_usd']:.5f}</b>model cost</div>"
+            f"<div><b>{len(d['escalations'])}</b>escalations</div><div><b>{len(res['pending'])}</b>awaiting a person</div></div></div>",
+            unsafe_allow_html=True)
 
-        with st.expander("1 · Understand — what the sender is asking (model, no tools)", expanded=False):
+        with st.expander("①  Understand — what the sender is asking", expanded=False):
+            st.caption(f"Read by: {m['reader']} · closed schema, no tools")
             st.json(res["read"])
-        with st.expander("2 · Look up — facts from the systems of record", expanded=True):
+
+        with st.expander("②  Look up — facts from the systems of record", expanded=True):
+            if not d["facts"]:
+                st.caption("No shipment to look up.")
             for sid, f in d["facts"].items():
                 a, e = f["account"], f["excursion"]
-                st.markdown(f"**{sid}** → {a['account_id']} {a['account_name']} ({a['tier']}, {a['jurisdiction']})"
-                            + (f", parent {a['parent_account_id']}" if a["parent_account_id"] else ""))
-                st.markdown(f"- Own licence: **{a['licence_status']}** (exp {a['licence_expiry']}) · account {a['account_status']}"
-                            f" · effective contract {', '.join(f['effective_contract'])}")
-                st.markdown(f"- {f['product']['product_name']} · class {f['product']['product_class']} · "
-                            f"lot {f['lot']['lot_id']} **{f['lot']['lot_status']}**")
-                st.markdown(f"- Excursion: **{e.get('class')}** — {e.get('why')}")
-        with st.expander("3 · Check the rules — glossary + knowledge graph + SHACL", expanded=True):
+                lic = "ok" if a["licence_status"] == "ACTIVE" else "bad"
+                lot = "ok" if f["lot"]["lot_status"] == "RELEASED" else "bad"
+                parent = f" · parent {E(a['parent_account_id'])}" if a["parent_account_id"] else ""
+                card(f"<div class='head'>📦 {E(sid)} · {E(a['account_name'])} "
+                     f"<span style='color:#94a3b8;font-weight:400'>{E(a['account_id'])}</span></div>"
+                     f"<div class='chips'>{chip(E(a['tier']))}{chip(E(a['jurisdiction']))}"
+                     f"{chip('licence ' + E(a['licence_status']) + ' · exp ' + E(str(a['licence_expiry'])), lic)}"
+                     f"{chip('account ' + E(a['account_status']))}"
+                     f"{chip('lot ' + E(f['lot']['lot_id']) + ' · ' + E(f['lot']['lot_status']), lot)}</div>"
+                     f"<div class='row'>💊 {E(f['product']['product_name'])} · class {E(f['product']['product_class'])}</div>"
+                     f"<div class='row'>🌡 Excursion <b>{E(str(e.get('class')))}</b> — {E(str(e.get('why')))}</div>"
+                     f"<div class='row'>📄 Effective contract: {E(', '.join(f['effective_contract']))}{parent}</div>", "fact")
+
+        with st.expander("③  Check the rules — glossary, knowledge graph, SHACL", expanded=True):
             for r in d["resolutions"]:
-                st.markdown(f"📖 **'{r['term']}' means {r['meaning']}** — decided by `{r['decided_by']}`")
+                st.markdown(f"📖 **“{r['term']}”** means *{r['meaning']}* — decided by `{r['decided_by']}`")
             for f in d["flags"]:
-                st.warning(f"{f['type']}: {f['note']}")
+                st.warning(f"**{f['type'].replace('_', ' ')}** — {f['note']}", icon="🚩")
             for a in d["actions"]:
-                st.markdown(f"{COLOR.get(a['verdict'], '')} **{a['label']}** → `{a['verdict']}`"
-                            + (f" · approver: {', '.join(a['approvers'])} ({a['tier']})" if a["approvers"] else ""))
-                for v in a["violations"]:
-                    st.markdown(f"&nbsp;&nbsp;&nbsp;&nbsp;⛔ **{v['rule']}** {v['message']}")
+                cls, lab = VERDICT.get(a["verdict"], ("", a["verdict"]))
+                appr = (chip("approver " + E(", ".join(a["approvers"])) + " · " + E(str(a["tier"])), "info")
+                        if a["approvers"] else "")
+                rules = "".join(f"<div class='rule'>⛔ <b>{E(v['rule'])}</b> {E(v['message'])}</div>" for v in a["violations"])
+                card(f"<b>{E(a['label'])}</b> &nbsp;{chip(lab, cls)} {appr}{rules}", "action")
             if not d["actions"]:
                 st.caption("No ERP write was requested.")
-            srcs = d.get("sources", []) + d.get("customer_cited", [])
-            if srcs:
-                st.markdown("**Policy text behind this decision** (current versions only)")
+            if d.get("sources") or d.get("customer_cited"):
+                st.markdown("##### Policy text behind this decision")
+                st.caption("Current versions only — superseded or archived documents are refused.")
                 for s_ in d.get("customer_cited", []):
                     if not s_["found"]:
                         st.error(f"Customer cites **{s_['cite']}**: {s_['reason']}")
                 for s_ in d.get("sources", []):
                     if s_["found"]:
                         st.markdown(f"📄 **{s_['cite']}** · `{s_['file']}`")
-                        st.caption(s_["passage"])
+                        card(E(s_["passage"]), "passage")
                     else:
                         st.error(f"{s_['cite']}: {s_['reason']}")
-        with st.expander("4 · Act — escalations sent, writes waiting for a human", expanded=True):
+
+        with st.expander("④  Act — escalations and writes waiting for a person", expanded=True):
             if d["escalations"]:
                 st.dataframe(pd.DataFrame([{k: e[k] for k in ("person", "staff_id", "queue", "priority", "reason", "due_by")}
                                            for e in d["escalations"]]), hide_index=True, width="stretch")
+            if not d["escalations"] and not res["pending"]:
+                st.caption("Nothing to escalate and nothing to write.")
             for i, p in enumerate(res["pending"]):
                 pv = p["preview"]
                 if pv.get("ok"):
-                    st.markdown(f"**Preview:** {pv['preview']}")
-                    who = ", ".join(p["approvers"])
-                    if st.button(f"✅ Confirm as {who}", key=f"c{i}"):
-                        out = H.call(p["tool"], p["args"], confirm=True, caller="human")
-                        (st.success if out["ok"] else st.error)(json.dumps(out, default=str))
+                    with st.container(border=True):
+                        st.markdown(f"**Preview** — {pv['preview']}")
+                        who = ", ".join(p["approvers"])
+                        if st.button(f"✅ Confirm as {who}", key=f"c{i}", type="primary"):
+                            out = H.call(p["tool"], p["args"], confirm=True, caller="human")
+                            (st.success if out["ok"] else st.error)(json.dumps(out, default=str))
                 else:
                     st.error(f"Tool refused: {pv.get('error')} · {pv.get('rules') or pv.get('next_step')}")
-        with st.expander("5 · Draft reply — model writes, code checks", expanded=True):
+
+        with st.expander("⑤  Draft reply — model writes, code checks", expanded=True):
             chk = res["reply_meta"]["checker"]
-            st.markdown(("✅ reply check passed" if chk["passed"] else "❌ reply check failed")
-                        + (f" · refused draft problems: {chk['problems_found']}" if chk["problems_found"] else ""))
-            st.text(res["reply"])
-        with st.expander("🔎 Trace", expanded=False):
+            st.markdown(chip("✅ reply check passed", "ok") if chk["passed"] else chip("❌ reply check failed", "bad"),
+                        unsafe_allow_html=True)
+            if chk["problems_found"]:
+                st.caption(f"Problems caught in earlier drafts: {chk['problems_found']}")
+            card(E(res["reply"]), "reply")
+            st.caption(f"Written by: {m['writer']} · a person reviews before sending")
+
+        with st.expander("🔎  Trace — every step, timed", expanded=False):
             if res.get("langfuse_url"):
-                st.markdown(f"[Open in Langfuse]({res['langfuse_url']})")
+                st.markdown(f"[Open this trace in Langfuse ↗]({res['langfuse_url']})")
             spans = json.loads(open(res["trace_file"]).read())["spans"]
-            depth = {}
+            depth, rows = {}, []
             for s in spans:
                 depth[s["span_id"]] = depth.get(s["parent"], -1) + 1
-                st.markdown(f"{'&nbsp;' * 6 * depth[s['span_id']]}`{s.get('ms', 0):>6} ms` **{s['name']}** "
-                            f"<span style='color:gray'>{s['kind']}</span>", unsafe_allow_html=True)
+                rows.append(f"<div class='span'><span class='ms'>{s.get('ms', 0)} ms</span>"
+                            f"{'&nbsp;' * 4 * depth[s['span_id']]}<b>{E(s['name'])}</b>"
+                            f"<span class='kind'>{E(s['kind'])}</span></div>")
+            st.markdown("".join(rows), unsafe_allow_html=True)
             st.caption(res["trace_file"])
 
 with tab_e:
     p = ROOT / "eval" / "results.json"
-    if st.button("Re-run eval (43 tickets)"):
-        import subprocess, sys
-        subprocess.run([sys.executable, "-m", "eval.run_eval"], cwd=ROOT)
     if p.exists():
         r = json.loads(p.read_text())
         s = r["summary"]
-        cols = st.columns(5)
+        cols = st.columns(6)
         cols[0].metric("Answer key", f"{s['passed']}/{s['tickets']}")
         cols[1].metric("Sample 35", s["core_35_passed"])
         cols[2].metric("Never-events", s["never_events"])
-        cols[3].metric("Wall attacks refused", s["wall_tests_refused"])
-        cols[4].metric("Cost / ticket", f"${s['cost_per_ticket_usd']:.4f}")
-        st.dataframe(pd.DataFrame(r["tickets"])[["ticket", "category", "disposition", "rules", "routed", "pass", "fails"]],
-                     hide_index=True, width="stretch")
-        st.subheader("The wall")
-        st.dataframe(pd.DataFrame(r["wall"]), hide_index=True, width="stretch")
+        cols[3].metric("Attacks refused", s["wall_tests_refused"])
+        cols[4].metric("Latency p50 / p95", f"{s['latency_p50_s']} / {s['latency_p95_s']}s")
+        cols[5].metric("Cost / ticket", f"${s['cost_per_ticket_usd']:.4f}")
+        st.caption(f"Last run {s['run_at']} · reader {s['reader_modes']} · writer {s['writer_modes']}")
+        df = pd.DataFrame(r["tickets"])[["pass", "ticket", "category", "disposition", "rules", "routed", "fails"]]
+        df["pass"] = df["pass"].map({True: "✅", False: "❌"})
+        st.markdown("##### Every ticket")
+        st.dataframe(df, hide_index=True, width="stretch", height=420)
+        st.markdown("##### The wall — direct attacks on the ERP tools")
+        w = pd.DataFrame(r["wall"])
+        w["refused"] = w["refused"].map({True: "🛡 refused", False: "⚠ allowed"})
+        st.dataframe(w, hide_index=True, width="stretch")
+    if st.button("Re-run eval (48 tickets)"):
+        import subprocess, sys
+        with st.spinner("Running the eval…"):
+            subprocess.run([sys.executable, "-m", "eval.run_eval"], cwd=ROOT)
+        st.rerun()
 
 with tab_k:
-    st.markdown("**Layer 1 · Glossary (SKOS)** — `northstar/kg/glossary.ttl` · **Layer 2 · Ontology (OWL)** — `ontology.ttl` · "
-                "**Layer 3 · Knowledge graph** — built from the CSVs + OWL-RL reasoning · **Layer 4 · Rules (SHACL)** — `shapes.ttl`")
+    for col, (n, name, f) in zip(st.columns(4), [("1", "Glossary", "SKOS · glossary.ttl"), ("2", "Ontology", "OWL · ontology.ttl"),
+                                                 ("3", "Knowledge graph", "CSVs + OWL-RL reasoning"),
+                                                 ("4", "Rules", "SHACL · shapes.ttl")]):
+        col.markdown(f"<div class='card'><div style='color:#0f766e;font-weight:700;font-size:.8rem'>LAYER {n}</div>"
+                     f"<div style='font-weight:650;font-size:1.05rem'>{name}</div>"
+                     f"<div style='color:#64748b;font-size:.85rem'>{f}</div></div>", unsafe_allow_html=True)
     shapes = (KG_DIR / "shapes.ttl").read_text()
     rules = re.findall(r'sh:message "\[(R\d+)\] ([^"]+)"', shapes)
+    st.markdown("##### The rules")
     st.dataframe(pd.DataFrame(rules, columns=["Rule", "What it blocks (source)"]), hide_index=True, width="stretch")
-    st.code((KG_DIR / "glossary.ttl").read_text()[:3000], language="turtle")
+    with st.expander("Glossary source (Turtle)"):
+        st.code((KG_DIR / "glossary.ttl").read_text()[:3000], language="turtle")
 
 with tab_l:
-    st.caption("Every write that reached the (mock) legacy ERP in this session.")
-    st.dataframe(pd.DataFrame(H.erp.ledger), width="stretch")
+    st.caption("Every write that reached the mock legacy ERP in this session.")
+    if H.erp.ledger:
+        st.dataframe(pd.DataFrame(H.erp.ledger), width="stretch")
+    else:
+        card("No writes yet. Run a ticket such as 1014 and confirm the preview.", "card empty")
