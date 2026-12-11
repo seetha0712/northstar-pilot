@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 565,
+  "output_tokens": 381,
+  "cost_usd": 0.000247,
+  "latency_s": 2.35
+ },
+ "output": "Subject: Re: CRITICAL: GeneVec-AAV9 excursion on SHP-9008\n\nDear Customer,\n\nWe have reviewed the temperature excursion on SHP-9008. The shipment reached -58.5C and was exposed for 2.4 hours. That exceeds the 2.0-hour stability budget under SOP-01 Section 2.1 and 2.3, so the vials cannot be confirmed as usable and should not be administered. No regional override applies.\n\nReplacement: Two GeneVec-AAV9 Retinal Dose vials from LOT-NB-7001 (US-EWR) have been prepared. They are waiting for sign-off by the Ops Team Lead, as the value exceeds $5,000. No reshipment has been released yet.\n\nCredit: A credit memo for $37,000 has been prepared. It requires dual sign-off because the value exceeds $15,000. It has not been issued.\n\nThe case has been passed to Quality Assurance and the VP Operations, the authorised approver. They will confirm next steps. Given your 48-hour infusion window, please let us know if you need the timing escalated.\n\nNorthstar Operations Desk"
+}

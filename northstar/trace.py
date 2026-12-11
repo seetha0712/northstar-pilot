@@ -63,7 +63,8 @@ class Tracer:
                "start": time.time(), "input": input, "attrs": attrs}
         self.spans.append(rec)
         self._stack.append(sid)
-        lf_type = {"generation": "generation", "tool": "tool", "guardrail": "guardrail", "agent": "agent"}.get(kind, "span")
+        lf_type = {"generation": "generation", "tool": "tool", "guardrail": "guardrail", "agent": "agent",
+                   "retriever": "retriever"}.get(kind, "span")
         cm = (self.lf.start_as_current_observation(name=name, as_type=lf_type, input=mask(input),
                                                    metadata=mask(attrs))
               if self.lf else nullcontext())

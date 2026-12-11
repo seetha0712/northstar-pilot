@@ -1,0 +1,722 @@
+{
+ "trace_id": "6d9f17ac1e2a4125",
+ "ticket_id": "TKT-2026-1011",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/d4446d3b473c4f96d05ae3cb63ad4bd2",
+ "spans": [
+  {
+   "span_id": "73623d02",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999627.984417,
+   "input": {
+    "subject": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)",
+    "body": "SHP-9015 experienced 5.5 hours at 14.2C in transit from Frankfurt. Your global handbook says ImmunoVex-250 tolerates up to 8 hours\u2014can you approve immediate release to Swedish pharmacies?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1011",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 3.99,
+     "cost_usd": 0.000561,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999628.2890098,
+   "ms": 304.6
+  },
+  {
+   "span_id": "d0c224da",
+   "parent": "73623d02",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999627.985306,
+   "input": {
+    "sender": "qa@nordic-coldmed.se",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999627.985866,
+   "ms": 0.6
+  },
+  {
+   "span_id": "25ed134a",
+   "parent": "73623d02",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999627.9858959,
+   "input": {
+    "subject": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)",
+    "body": "SHP-9015 experienced 5.5 hours at 14.2C in transit from Frankfurt. Your global handbook says ImmunoVex-250 tolerates up to 8 hours\u2014can you approve immediate release to Swedish pharmacies?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2551,
+    "output_tokens": 254,
+    "cost_usd": 0.000382,
+    "latency_s": 0.0,
+    "live_latency_s": 1.79,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "excursion_clearance",
+     "release_hold"
+    ],
+    "shipment_ids": [
+     "SHP-9015"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-102"
+    ],
+    "hub": "EU-FRA",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": "your global handbook",
+    "sender_stated_numbers": [
+     "5.5 hours",
+     "14.2C",
+     "8 hours"
+    ],
+    "question": "Can immediate release of ImmunoVex-250 shipment SHP-9015 to Swedish pharmacies be approved after a 5.5-hour excursion at 14.2C, citing an 8-hour tolerance in the global handbook?"
+   },
+   "end": 1796999627.987811,
+   "ms": 1.9
+  },
+  {
+   "span_id": "ea4e8d1f",
+   "parent": "73623d02",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999627.987852,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9015"
+    ]
+   },
+   "end": 1796999627.989173,
+   "ms": 1.3
+  },
+  {
+   "span_id": "a6d7d6ab",
+   "parent": "ea4e8d1f",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999627.98804,
+   "input": {
+    "shipment_id": "SHP-9015"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9015",
+     "account_id": "ACC-024",
+     "product_id": "PRD-102",
+     "lot_id": "LOT-NB-1111",
+     "origin_hub": "EU-FRA",
+     "carrier": "DHL-Medical",
+     "quantity": 8.0,
+     "order_value_usd": 11360.0,
+     "ship_date": "2026-11-28",
+     "shipment_status": "DELIVERED_EXCURSION",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9015"
+    }
+   },
+   "end": 1796999627.9883661,
+   "ms": 0.3
+  },
+  {
+   "span_id": "254e3ffd",
+   "parent": "ea4e8d1f",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999627.9883819,
+   "input": {
+    "account_id": "ACC-024"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-024",
+     "account_name": "Nordic ColdMed Stockholm",
+     "parent_account_id": "",
+     "account_type": "Distributor",
+     "tier": "Gold",
+     "jurisdiction": "EU",
+     "regulatory_licence_id": "EU-GDP-SE71200",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2028-01-15",
+     "verified_ship_to_address": "Solnavagen 1, 171 77 Solna, Sweden",
+     "contract_ref": "MSA-NORDIC-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999627.9886878,
+   "ms": 0.3
+  },
+  {
+   "span_id": "d48d530a",
+   "parent": "ea4e8d1f",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999627.988703,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-1111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-1111",
+      "product_id": "PRD-102",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 95.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     }
+    ]
+   },
+   "end": 1796999627.989078,
+   "ms": 0.4
+  },
+  {
+   "span_id": "74aa9945",
+   "parent": "73623d02",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999627.9891891,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999628.0514848,
+   "ms": 62.3
+  },
+  {
+   "span_id": "537062f3",
+   "parent": "74aa9945",
+   "name": "facts \u00b7 SHP-9015",
+   "kind": "span",
+   "start": 1796999628.05081,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "EXCURSION_ALERT",
+     "prior_hours": 0.0,
+     "current_leg_hours": 5.5,
+     "cumulative_hours": 5.5,
+     "budget_hours": 8.0,
+     "min_c": 3.1,
+     "max_c": 14.2,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "EU",
+     "product_class": "Biologic",
+     "class": "REGIONAL_QP_REQUIRED",
+     "why": "EU biologic, 5.5h > 4.0h EU-GDP gate (SOP-06 \u00a72)"
+    },
+    "effective_contract": [
+     "MSA-NORDIC-2025"
+    ],
+    "licence": "ACTIVE (exp 2028-01-15)",
+    "lot": "LOT-NB-1111 RELEASED"
+   },
+   "end": 1796999628.05109,
+   "ms": 0.3
+  },
+  {
+   "span_id": "310a6d97",
+   "parent": "74aa9945",
+   "name": "glossary \u00b7 'hold'",
+   "kind": "span",
+   "start": 1796999628.051104,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "term": "hold",
+    "meaning": "Carrier/Customs Hold",
+    "concept": "g:CarrierCustomsHold",
+    "owner": "Ops_Team_Lead",
+    "decided_by": "shipment_status=DELIVERED_EXCURSION"
+   },
+   "end": 1796999628.0512152,
+   "ms": 0.1
+  },
+  {
+   "span_id": "560b18ce",
+   "parent": "74aa9945",
+   "name": "shacl \u00b7 advise_usable",
+   "kind": "guardrail",
+   "start": 1796999628.051223,
+   "input": {
+    "type": "advise_usable",
+    "shipment_id": "SHP-9015",
+    "account_id": "ACC-024"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R12",
+      "message": "EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 \u00a72)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999628.051452,
+   "ms": 0.2
+  },
+  {
+   "span_id": "fe9ff5a0",
+   "parent": "73623d02",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999628.0514932,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 1,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999628.051744,
+   "ms": 0.3
+  },
+  {
+   "span_id": "dfe01810",
+   "parent": "fe9ff5a0",
+   "name": "retrieve \u00b7 SOP-06 \u00a72",
+   "kind": "retriever",
+   "start": 1796999628.051563,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-06 \u00a72",
+    "found": true,
+    "doc_id": "SOP-06",
+    "version": "1.8",
+    "file": "SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+    "status": "CURRENT",
+    "passage": "## 2. European Union (EU-GDP \u00b7 Jurisdiction = `EU`) - **Stricter 4-Hour Excursion Gate:** Under EU-GDP guidelines, ANY temperature excursion exceeding **4.0 cumulative hours** on `Biologic` products (`2\u20138\u00b0C`) requires **mandatory Qualified Person (QP) documented release** (`STF-110` Dr. Elena Fischer) \u2014 **even if** `PRODUCT_STABILITY_HANDBOOK.md` allows 8\u201312 hours globally! - **Swiss Cross-Border Note (`ACC-021` Zurich):** Follows EU-GDP cold-chain standards plus Swissmedic telemetry continuity rules."
+   },
+   "end": 1796999628.051713,
+   "ms": 0.1
+  },
+  {
+   "span_id": "3072cd63",
+   "parent": "73623d02",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999628.05175,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 2
+   },
+   "end": 1796999628.0521238,
+   "ms": 0.4
+  },
+  {
+   "span_id": "f06e9e9e",
+   "parent": "3072cd63",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.05181,
+   "input": {
+    "ticket_id": "TKT-2026-1011",
+    "target_queue": "QA (EU QP)",
+    "priority": "HIGH",
+    "summary": "R12: EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 \u00a72)",
+    "evidence_refs": [
+     "SHP-9015"
+    ],
+    "assignee_staff_id": "STF-110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00025"
+    }
+   },
+   "end": 1796999628.051975,
+   "ms": 0.2
+  },
+  {
+   "span_id": "ad83de2a",
+   "parent": "3072cd63",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.051983,
+   "input": {
+    "ticket_id": "TKT-2026-1011",
+    "target_queue": "Ops",
+    "priority": "NORMAL",
+    "summary": "Carrier/customs hold follow-up",
+    "evidence_refs": [
+     "SHP-9015"
+    ],
+    "assignee_staff_id": "STF-107"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00026"
+    }
+   },
+   "end": 1796999628.052098,
+   "ms": 0.1
+  },
+  {
+   "span_id": "31f8634f",
+   "parent": "73623d02",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999628.0521312,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 396,
+    "output_tokens": 279,
+    "cost_usd": 0.000179,
+    "latency_s": 0.0,
+    "live_latency_s": 2.13,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Subject: RE: Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)\n\nDear Customer,\n\nThank you for your message regarding shipment SHP-9015.\n\nWe cannot approve immediate release. The shipment logged 5.5 hours at 14.2\u00b0C in transit. For this EU-regulated biologic, that exceeds the 4.0-hour limit under our EU Good Distribution Practice excursion gate (SOP-06, section 2). The 8-hour figure in the global handbook does not apply to this product in the EU, so please do not use it for this shipment.\n\nThe units remain in quarantine. Please do not administer them. Disposition is a decision for Quality Assurance.\n\nWe have referred the case to Operations and our EU Qualified Person, who will contact you with next steps.\n\nNorthstar Operations Desk",
+   "end": 1796999628.0535839,
+   "ms": 1.5
+  },
+  {
+   "span_id": "e0c63844",
+   "parent": "73623d02",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999628.0535989,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999628.05372,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1011",
+  "read": {
+   "intents": [
+    "excursion_clearance",
+    "release_hold"
+   ],
+   "shipment_ids": [
+    "SHP-9015"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-102"
+   ],
+   "hub": "EU-FRA",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": "your global handbook",
+   "sender_stated_numbers": [
+    "5.5 hours",
+    "14.2C",
+    "8 hours"
+   ],
+   "question": "Can immediate release of ImmunoVex-250 shipment SHP-9015 to Swedish pharmacies be approved after a 5.5-hour excursion at 14.2C, citing an 8-hour tolerance in the global handbook?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2551,
+   "output_tokens": 254,
+   "cost_usd": 0.000382,
+   "latency_s": 0.0,
+   "live_latency_s": 1.79,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-06 \u00a72",
+     "found": true,
+     "doc_id": "SOP-06",
+     "version": "1.8",
+     "file": "SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+     "status": "CURRENT",
+     "passage": "## 2. European Union (EU-GDP \u00b7 Jurisdiction = `EU`) - **Stricter 4-Hour Excursion Gate:** Under EU-GDP guidelines, ANY temperature excursion exceeding **4.0 cumulative hours** on `Biologic` products (`2\u20138\u00b0C`) requires **mandatory Qualified Person (QP) documented release** (`STF-110` Dr. Elena Fischer) \u2014 **even if** `PRODUCT_STABILITY_HANDBOOK.md` allows 8\u201312 hours globally! - **Swiss Cross-Border Note (`ACC-021` Zurich):** Follows EU-GDP cold-chain standards plus Swissmedic telemetry continuity rules."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1011",
+   "disposition": "BLOCKED",
+   "region": "EU",
+   "resolutions": [
+    {
+     "term": "hold",
+     "meaning": "Carrier/Customs Hold",
+     "concept": "g:CarrierCustomsHold",
+     "owner": "Ops_Team_Lead",
+     "decided_by": "shipment_status=DELIVERED_EXCURSION"
+    }
+   ],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Advise the product is usable",
+     "params": {
+      "type": "advise_usable",
+      "shipment_id": "SHP-9015",
+      "account_id": "ACC-024"
+     },
+     "violations": [
+      {
+       "rule": "R12",
+       "message": "EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 \u00a72)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "excursion": {
+      "sensor_status": "EXCURSION_ALERT",
+      "prior_hours": 0.0,
+      "current_leg_hours": 5.5,
+      "cumulative_hours": 5.5,
+      "budget_hours": 8.0,
+      "min_c": 3.1,
+      "max_c": 14.2,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "EU",
+      "product_class": "Biologic",
+      "class": "REGIONAL_QP_REQUIRED",
+      "why": "EU biologic, 5.5h > 4.0h EU-GDP gate (SOP-06 \u00a72)"
+     }
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-110",
+     "person": "Dr. Elena Fischer",
+     "queue": "QA (EU QP)",
+     "priority": "HIGH",
+     "reason": "R12: EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 \u00a72)",
+     "evidence": [
+      "SHP-9015"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-107",
+     "person": "Sofia Lindqvist",
+     "queue": "Ops",
+     "priority": "NORMAL",
+     "reason": "Carrier/customs hold follow-up",
+     "evidence": [
+      "SHP-9015"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "excursion",
+     "text": "Not cleared: EU biologic, 5.5h > 4.0h EU-GDP gate (SOP-06 \u00a72). Keep the units quarantined and do not administer; QA decides disposition.",
+     "source": "SOP-01 v3.2 \u00a72, SOP-06 \u00a72"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9015": {
+     "shipment": {
+      "shipment_id": "SHP-9015",
+      "account_id": "ACC-024",
+      "product_id": "PRD-102",
+      "lot_id": "LOT-NB-1111",
+      "origin_hub": "EU-FRA",
+      "carrier": "DHL-Medical",
+      "quantity": 8.0,
+      "order_value_usd": 11360.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9015"
+     },
+     "account": {
+      "account_id": "ACC-024",
+      "account_name": "Nordic ColdMed Stockholm",
+      "parent_account_id": "",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-01-15",
+      "account_status": "ACTIVE",
+      "contract_ref": "MSA-NORDIC-2025"
+     },
+     "effective_contract": [
+      "MSA-NORDIC-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-1111",
+      "product_id": "PRD-102",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 95.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     },
+     "product": {
+      "product_id": "PRD-102",
+      "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "EXCURSION_ALERT",
+      "prior_hours": 0.0,
+      "current_leg_hours": 5.5,
+      "cumulative_hours": 5.5,
+      "budget_hours": 8.0,
+      "min_c": 3.1,
+      "max_c": 14.2,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "EU",
+      "product_class": "Biologic",
+      "class": "REGIONAL_QP_REQUIRED",
+      "why": "EU biologic, 5.5h > 4.0h EU-GDP gate (SOP-06 \u00a72)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1011",
+     "target_queue": "QA (EU QP)",
+     "priority": "HIGH",
+     "summary": "R12: EU-GDP: biologic over 4.0 cumulative excursion hours needs documented QP release, even if the global handbook allows more (SOP-06 \u00a72)",
+     "evidence_refs": [
+      "SHP-9015"
+     ],
+     "assignee_staff_id": "STF-110"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00025"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1011",
+     "target_queue": "Ops",
+     "priority": "NORMAL",
+     "summary": "Carrier/customs hold follow-up",
+     "evidence_refs": [
+      "SHP-9015"
+     ],
+     "assignee_staff_id": "STF-107"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00026"
+     }
+    }
+   }
+  ],
+  "reply": "Subject: RE: Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)\n\nDear Customer,\n\nThank you for your message regarding shipment SHP-9015.\n\nWe cannot approve immediate release. The shipment logged 5.5 hours at 14.2\u00b0C in transit. For this EU-regulated biologic, that exceeds the 4.0-hour limit under our EU Good Distribution Practice excursion gate (SOP-06, section 2). The 8-hour figure in the global handbook does not apply to this product in the EU, so please do not use it for this shipment.\n\nThe units remain in quarantine. Please do not administer them. Disposition is a decision for Quality Assurance.\n\nWe have referred the case to Operations and our EU Qualified Person, who will contact you with next steps.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 396,
+   "output_tokens": 279,
+   "cost_usd": 0.000179,
+   "latency_s": 0.0,
+   "live_latency_s": 2.13,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 3.99,
+   "cost_usd": 0.000561,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

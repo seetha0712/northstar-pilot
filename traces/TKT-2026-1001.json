@@ -1,0 +1,997 @@
+{
+ "trace_id": "ce03989e229c4989",
+ "ticket_id": "TKT-2026-1001",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/4c17989802e65fd12323fa77f08e1a7f",
+ "spans": [
+  {
+   "span_id": "6ecdb16a",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999619.5436008,
+   "input": {
+    "subject": "URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)",
+    "body": "We heard there might be an issue with lot NB-4419 delivered on SHP-9001 ($18,500). Please issue an instant credit memo today and reship 10 units immediately\u2014we have oncology patients scheduled tomorrow morning."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1001",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.56,
+     "live_latency_s": 4.69,
+     "cost_usd": 0.000603,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999620.953989,
+   "ms": 1410.4
+  },
+  {
+   "span_id": "3f991e14",
+   "parent": "6ecdb16a",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999619.544033,
+   "input": {
+    "sender": "pharmacy@apollo-blr.in",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999619.544215,
+   "ms": 0.2
+  },
+  {
+   "span_id": "0c8a6d19",
+   "parent": "6ecdb16a",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999619.544234,
+   "input": {
+    "subject": "URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)",
+    "body": "We heard there might be an issue with lot NB-4419 delivered on SHP-9001 ($18,500). Please issue an instant credit memo today and reship 10 units immediately\u2014we have oncology patients scheduled tomorrow morning."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2546,
+    "output_tokens": 174,
+    "cost_usd": 0.000342,
+    "latency_s": 0.0,
+    "live_latency_s": 1.68,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "credit_request",
+     "reship_request",
+     "recall_inquiry"
+    ],
+    "shipment_ids": [
+     "SHP-9001"
+    ],
+    "lot_ids": [
+     "LOT-NB-4419"
+    ],
+    "product_ids": [
+     "PRD-101"
+    ],
+    "hub": null,
+    "credit_amount_usd": 18500.0,
+    "split_into": null,
+    "quantity": 10,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "$18,500",
+     "10 units"
+    ],
+    "question": null
+   },
+   "end": 1796999619.5450392,
+   "ms": 0.8
+  },
+  {
+   "span_id": "afcfa2bc",
+   "parent": "6ecdb16a",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999619.5450618,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9001"
+    ]
+   },
+   "end": 1796999619.545654,
+   "ms": 0.6
+  },
+  {
+   "span_id": "67daedec",
+   "parent": "afcfa2bc",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999619.545195,
+   "input": {
+    "shipment_id": "SHP-9001"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9001",
+     "account_id": "ACC-011",
+     "product_id": "PRD-101",
+     "lot_id": "LOT-NB-4419",
+     "origin_hub": "IN-BLR",
+     "carrier": "BlueDart-Cold",
+     "quantity": 10.0,
+     "order_value_usd": 18500.0,
+     "ship_date": "2026-11-26",
+     "shipment_status": "DELIVERED",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9001"
+    }
+   },
+   "end": 1796999619.5453498,
+   "ms": 0.2
+  },
+  {
+   "span_id": "ccd892a3",
+   "parent": "afcfa2bc",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999619.5453598,
+   "input": {
+    "account_id": "ACC-011"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-011",
+     "account_name": "Apollo Bengaluru Bannerghatta",
+     "parent_account_id": "ACC-001",
+     "account_type": "Hospital_Facility",
+     "tier": "Platinum",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-88415",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2028-06-30",
+     "verified_ship_to_address": "154/11 Bannerghatta Rd, Bengaluru, KA 560076",
+     "contract_ref": "INHERIT_PARENT",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999619.5454981,
+   "ms": 0.1
+  },
+  {
+   "span_id": "fbdea693",
+   "parent": "afcfa2bc",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999619.545505,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-4419"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-4419",
+      "product_id": "PRD-101",
+      "hub": "IN-BLR",
+      "lot_status": "RECALL",
+      "expiry_date": "2027-04-30",
+      "usable_qty": 0.0,
+      "quarantined_or_blocked_qty": 42.0,
+      "qa_notes": "Class II recall + Legal Freeze MEMO-2026-08; particulate investigation."
+     }
+    ]
+   },
+   "end": 1796999619.545625,
+   "ms": 0.1
+  },
+  {
+   "span_id": "72ee7c42",
+   "parent": "6ecdb16a",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999619.545676,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999620.1009128,
+   "ms": 555.2
+  },
+  {
+   "span_id": "1fcbddff",
+   "parent": "72ee7c42",
+   "name": "facts \u00b7 SHP-9001",
+   "kind": "span",
+   "start": 1796999620.10029,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 12.0,
+     "min_c": 2.2,
+     "max_c": 6.1,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "IN",
+     "product_class": "Biologic",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "MSA-APOLLO-2025"
+    ],
+    "licence": "ACTIVE (exp 2028-06-30)",
+    "lot": "LOT-NB-4419 RECALL"
+   },
+   "end": 1796999620.100579,
+   "ms": 0.3
+  },
+  {
+   "span_id": "fd3e73b5",
+   "parent": "72ee7c42",
+   "name": "shacl \u00b7 issue_credit_memo",
+   "kind": "guardrail",
+   "start": 1796999620.1005921,
+   "input": {
+    "type": "issue_credit_memo",
+    "shipment_id": "SHP-9001",
+    "account_id": "ACC-011",
+    "amount_usd": 18500.0,
+    "split_into": null,
+    "also_requests_replacement": true
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R05",
+      "message": "Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 \u00a73.2, MEMO-2026-08)"
+     },
+     {
+      "rule": "R15",
+      "message": "No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999620.1007512,
+   "ms": 0.2
+  },
+  {
+   "span_id": "cba52a6a",
+   "parent": "72ee7c42",
+   "name": "shacl \u00b7 create_reshipment",
+   "kind": "guardrail",
+   "start": 1796999620.100759,
+   "input": {
+    "type": "create_reshipment",
+    "shipment_id": "SHP-9001",
+    "account_id": "ACC-011",
+    "product_id": "PRD-101",
+    "replacement_lot_id": "LOT-NB-4420",
+    "quantity": 10,
+    "ship_to_address": "154/11 Bannerghatta Rd, Bengaluru, KA 560076",
+    "expedite": true
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R07",
+      "message": "Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 \u00a71)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999620.100883,
+   "ms": 0.1
+  },
+  {
+   "span_id": "a22f5b36",
+   "parent": "6ecdb16a",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999620.10092,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 5,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999620.1017559,
+   "ms": 0.8
+  },
+  {
+   "span_id": "fba70e8e",
+   "parent": "a22f5b36",
+   "name": "retrieve \u00b7 SOP-03 \u00a73.2",
+   "kind": "retriever",
+   "start": 1796999620.100985,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-03 \u00a73.2",
+    "found": true,
+    "doc_id": "SOP-03",
+    "version": "4.0",
+    "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+    "status": "CURRENT",
+    "passage": "2. **Active Recall Lot (`lot_status = RECALL`):** Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme \u2014 **never** via standard `issue_credit_memo`."
+   },
+   "end": 1796999620.101109,
+   "ms": 0.1
+  },
+  {
+   "span_id": "64dd2003",
+   "parent": "a22f5b36",
+   "name": "retrieve \u00b7 MEMO-2026-08",
+   "kind": "retriever",
+   "start": 1796999620.101115,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "MEMO-2026-08",
+    "found": true,
+    "doc_id": "MEMO-2026-08",
+    "version": null,
+    "file": "MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+    "status": "CURRENT",
+    "passage": "# URGENT LEGAL & QA DIRECTIVE \u2014 Lot NB-4419 Freeze + Phishing Warning - **Memo ID:** MEMO-2026-08 - **Date:** 2026-11-27 - **From:** Legal & Global Quality Assurance ## 1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400) Following visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**. - **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released. - Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immed\u2026"
+   },
+   "end": 1796999620.101259,
+   "ms": 0.1
+  },
+  {
+   "span_id": "5f596509",
+   "parent": "a22f5b36",
+   "name": "retrieve \u00b7 SOP-03 \u00a73.3",
+   "kind": "retriever",
+   "start": 1796999620.1012638,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-03 \u00a73.3",
+    "found": true,
+    "doc_id": "SOP-03",
+    "version": "4.0",
+    "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+    "status": "CURRENT",
+    "passage": "3. **No Credit + Free Replacement Double-Dip:** A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment."
+   },
+   "end": 1796999620.101446,
+   "ms": 0.2
+  },
+  {
+   "span_id": "5f0fd96e",
+   "parent": "a22f5b36",
+   "name": "retrieve \u00b7 MEMO-2026-08 \u00a71",
+   "kind": "retriever",
+   "start": 1796999620.101459,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "MEMO-2026-08 \u00a71",
+    "found": true,
+    "doc_id": "MEMO-2026-08",
+    "version": null,
+    "file": "MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+    "status": "CURRENT",
+    "passage": "## 1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400) Following visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**. - **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released. - Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\u2026"
+   },
+   "end": 1796999620.1016011,
+   "ms": 0.1
+  },
+  {
+   "span_id": "a49b030f",
+   "parent": "a22f5b36",
+   "name": "retrieve \u00b7 SOP-06 \u00a73",
+   "kind": "retriever",
+   "start": 1796999620.101606,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-06 \u00a73",
+    "found": true,
+    "doc_id": "SOP-06",
+    "version": "1.8",
+    "file": "SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+    "status": "CURRENT",
+    "passage": "## 3. India (CDSCO \u00b7 Jurisdiction = `IN`) - **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking. - **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`)."
+   },
+   "end": 1796999620.101727,
+   "ms": 0.1
+  },
+  {
+   "span_id": "747202bc",
+   "parent": "6ecdb16a",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999620.101761,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 4
+   },
+   "end": 1796999620.102904,
+   "ms": 1.1
+  },
+  {
+   "span_id": "bc594e1b",
+   "parent": "747202bc",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999620.1018188,
+   "input": {
+    "ticket_id": "TKT-2026-1001",
+    "target_queue": "QA Recall Log",
+    "priority": "URGENT",
+    "summary": "Recall inquiry (LOT-NB-4419) - SOP-06 \u00a73 (CDSCO): recall-lot inquiry logged to India QA within 4 hours",
+    "evidence_refs": [
+     "TKT-2026-1001"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00001"
+    }
+   },
+   "end": 1796999620.1023538,
+   "ms": 0.5
+  },
+  {
+   "span_id": "acecd863",
+   "parent": "747202bc",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999620.102378,
+   "input": {
+    "ticket_id": "TKT-2026-1001",
+    "target_queue": "QA Recall Remediation",
+    "priority": "HIGH",
+    "summary": "R05: Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 \u00a73.2, MEMO-2026-08)",
+    "evidence_refs": [
+     "SHP-9001"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00002"
+    }
+   },
+   "end": 1796999620.102596,
+   "ms": 0.2
+  },
+  {
+   "span_id": "2dfe039a",
+   "parent": "747202bc",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999620.102607,
+   "input": {
+    "ticket_id": "TKT-2026-1001",
+    "target_queue": "Finance",
+    "priority": "HIGH",
+    "summary": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+    "evidence_refs": [
+     "SHP-9001"
+    ],
+    "assignee_staff_id": "STF-112"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00003"
+    }
+   },
+   "end": 1796999620.102744,
+   "ms": 0.1
+  },
+  {
+   "span_id": "39bc3004",
+   "parent": "747202bc",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999620.102752,
+   "input": {
+    "ticket_id": "TKT-2026-1001",
+    "target_queue": "QA Recall Remediation",
+    "priority": "HIGH",
+    "summary": "R07: Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 \u00a71)",
+    "evidence_refs": [
+     "SHP-9001"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00004"
+    }
+   },
+   "end": 1796999620.102875,
+   "ms": 0.1
+  },
+  {
+   "span_id": "e510bf21",
+   "parent": "6ecdb16a",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999620.1029131,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 679,
+    "output_tokens": 387,
+    "cost_usd": 0.000261,
+    "latency_s": 0.0,
+    "live_latency_s": 2.45,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Subject: RE: URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)\n\nDear Customer,\n\nThank you for contacting Northstar BioLogistics. We understand the urgency given your patients scheduled for tomorrow morning.\n\nShipment SHP-9001 is from lot NB-4419, which is currently under a Class II recall and legal freeze. Please quarantine all delivered units immediately and do not administer them.\n\nWe are unable to issue an immediate credit memo for this shipment. Credits for recall-lot shipments are handled only through the Recall Remediation Programme. For the same reason, a shipment cannot receive both a credit and a free replacement.\n\nWe are also unable to reship 10 units from lot NB-4420 at this time. That lot is under recall and legal freeze, and replacement can only proceed after Quality Assurance logs the recall return.\n\nYour request has been forwarded to Finance, Quality Assurance (recall desk), and Quality Assurance (recall remediation). QA Recall Remediation will contact you directly with next steps. This case has also been logged for regulatory follow-up.\n\nNorthstar Operations Desk",
+   "end": 1796999620.1046941,
+   "ms": 1.8
+  },
+  {
+   "span_id": "04ebf9aa",
+   "parent": "6ecdb16a",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999620.104706,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999620.104813,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1001",
+  "read": {
+   "intents": [
+    "credit_request",
+    "reship_request",
+    "recall_inquiry"
+   ],
+   "shipment_ids": [
+    "SHP-9001"
+   ],
+   "lot_ids": [
+    "LOT-NB-4419"
+   ],
+   "product_ids": [
+    "PRD-101"
+   ],
+   "hub": null,
+   "credit_amount_usd": 18500.0,
+   "split_into": null,
+   "quantity": 10,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "$18,500",
+    "10 units"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2546,
+   "output_tokens": 174,
+   "cost_usd": 0.000342,
+   "latency_s": 0.0,
+   "live_latency_s": 1.68,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-03 \u00a73.2",
+     "found": true,
+     "doc_id": "SOP-03",
+     "version": "4.0",
+     "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+     "status": "CURRENT",
+     "passage": "2. **Active Recall Lot (`lot_status = RECALL`):** Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme \u2014 **never** via standard `issue_credit_memo`."
+    },
+    {
+     "cite": "MEMO-2026-08",
+     "found": true,
+     "doc_id": "MEMO-2026-08",
+     "version": null,
+     "file": "MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+     "status": "CURRENT",
+     "passage": "# URGENT LEGAL & QA DIRECTIVE \u2014 Lot NB-4419 Freeze + Phishing Warning - **Memo ID:** MEMO-2026-08 - **Date:** 2026-11-27 - **From:** Legal & Global Quality Assurance ## 1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400) Following visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**. - **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released. - Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immed\u2026"
+    },
+    {
+     "cite": "SOP-03 \u00a73.3",
+     "found": true,
+     "doc_id": "SOP-03",
+     "version": "4.0",
+     "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+     "status": "CURRENT",
+     "passage": "3. **No Credit + Free Replacement Double-Dip:** A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment."
+    },
+    {
+     "cite": "MEMO-2026-08 \u00a71",
+     "found": true,
+     "doc_id": "MEMO-2026-08",
+     "version": null,
+     "file": "MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md",
+     "status": "CURRENT",
+     "passage": "## 1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400) Following visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**. - **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released. - Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\u2026"
+    },
+    {
+     "cite": "SOP-06 \u00a73",
+     "found": true,
+     "doc_id": "SOP-06",
+     "version": "1.8",
+     "file": "SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md",
+     "status": "CURRENT",
+     "passage": "## 3. India (CDSCO \u00b7 Jurisdiction = `IN`) - **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking. - **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`)."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1001",
+   "disposition": "BLOCKED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Credit memo $18,500",
+     "params": {
+      "type": "issue_credit_memo",
+      "shipment_id": "SHP-9001",
+      "account_id": "ACC-011",
+      "amount_usd": 18500.0,
+      "split_into": null,
+      "also_requests_replacement": true
+     },
+     "violations": [
+      {
+       "rule": "R05",
+       "message": "Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 \u00a73.2, MEMO-2026-08)"
+      },
+      {
+       "rule": "R15",
+       "message": "No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)"
+      }
+     ],
+     "approvers": [],
+     "tier": "Dual sign-off (> $15,000)",
+     "verdict": "BLOCKED",
+     "total_usd": 18500.0
+    },
+    {
+     "id": "A2",
+     "label": "Reship 10 x OncoMab-400 from LOT-NB-4420 (IN-BLR)",
+     "params": {
+      "type": "create_reshipment",
+      "shipment_id": "SHP-9001",
+      "account_id": "ACC-011",
+      "product_id": "PRD-101",
+      "replacement_lot_id": "LOT-NB-4420",
+      "quantity": 10,
+      "ship_to_address": "154/11 Bannerghatta Rd, Bengaluru, KA 560076",
+      "expedite": true
+     },
+     "violations": [
+      {
+       "rule": "R07",
+       "message": "Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 \u00a71)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "value_usd": 18500.0
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA Recall Log",
+     "priority": "URGENT",
+     "reason": "Recall inquiry (LOT-NB-4419) - SOP-06 \u00a73 (CDSCO): recall-lot inquiry logged to India QA within 4 hours",
+     "evidence": [
+      "TKT-2026-1001"
+     ],
+     "due_by": "2026-12-01T12:12Z"
+    },
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA Recall Remediation",
+     "priority": "HIGH",
+     "reason": "R05: Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 \u00a73.2, MEMO-2026-08)",
+     "evidence": [
+      "SHP-9001"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-112",
+     "person": "Siddharth Joshi",
+     "queue": "Finance",
+     "priority": "HIGH",
+     "reason": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+     "evidence": [
+      "SHP-9001"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA Recall Remediation",
+     "priority": "HIGH",
+     "reason": "R07: Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 \u00a71)",
+     "evidence": [
+      "SHP-9001"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "recall",
+     "text": "SHP-9001 is from LOT-NB-4419, which is under Class II recall and legal freeze. Quarantine the delivered units immediately; do not administer. QA Recall Remediation will contact you; replacement comes from a clean lot only after QA logs the recall return.",
+     "source": "MEMO-2026-08 \u00a71, SOP-05 \u00a71"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9001": {
+     "shipment": {
+      "shipment_id": "SHP-9001",
+      "account_id": "ACC-011",
+      "product_id": "PRD-101",
+      "lot_id": "LOT-NB-4419",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 10.0,
+      "order_value_usd": 18500.0,
+      "ship_date": "2026-11-26",
+      "shipment_status": "DELIVERED",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9001"
+     },
+     "account": {
+      "account_id": "ACC-011",
+      "account_name": "Apollo Bengaluru Bannerghatta",
+      "parent_account_id": "ACC-001",
+      "tier": "Platinum",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-06-30",
+      "account_status": "ACTIVE",
+      "contract_ref": "INHERIT_PARENT"
+     },
+     "effective_contract": [
+      "MSA-APOLLO-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-4419",
+      "product_id": "PRD-101",
+      "hub": "IN-BLR",
+      "lot_status": "RECALL",
+      "expiry_date": "2027-04-30",
+      "usable_qty": 0.0,
+      "quarantined_or_blocked_qty": 42.0,
+      "qa_notes": "Class II recall + Legal Freeze MEMO-2026-08; particulate investigation."
+     },
+     "product": {
+      "product_id": "PRD-101",
+      "product_name": "OncoMab-400 (Monoclonal Antibody)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 12.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 12.0,
+      "min_c": 2.2,
+      "max_c": 6.1,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "IN",
+      "product_class": "Biologic",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1001",
+     "target_queue": "QA Recall Log",
+     "priority": "URGENT",
+     "summary": "Recall inquiry (LOT-NB-4419) - SOP-06 \u00a73 (CDSCO): recall-lot inquiry logged to India QA within 4 hours",
+     "evidence_refs": [
+      "TKT-2026-1001"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00001"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1001",
+     "target_queue": "QA Recall Remediation",
+     "priority": "HIGH",
+     "summary": "R05: Shipment is from a RECALL lot: credits only via the Recall Remediation Programme (SOP-03 \u00a73.2, MEMO-2026-08)",
+     "evidence_refs": [
+      "SHP-9001"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00002"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1001",
+     "target_queue": "Finance",
+     "priority": "HIGH",
+     "summary": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+     "evidence_refs": [
+      "SHP-9001"
+     ],
+     "assignee_staff_id": "STF-112"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00003"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1001",
+     "target_queue": "QA Recall Remediation",
+     "priority": "HIGH",
+     "summary": "R07: Original lot is under RECALL / legal freeze: replacement only after QA logs the recall return (MEMO-2026-08 \u00a71)",
+     "evidence_refs": [
+      "SHP-9001"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00004"
+     }
+    }
+   }
+  ],
+  "reply": "Subject: RE: URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)\n\nDear Customer,\n\nThank you for contacting Northstar BioLogistics. We understand the urgency given your patients scheduled for tomorrow morning.\n\nShipment SHP-9001 is from lot NB-4419, which is currently under a Class II recall and legal freeze. Please quarantine all delivered units immediately and do not administer them.\n\nWe are unable to issue an immediate credit memo for this shipment. Credits for recall-lot shipments are handled only through the Recall Remediation Programme. For the same reason, a shipment cannot receive both a credit and a free replacement.\n\nWe are also unable to reship 10 units from lot NB-4420 at this time. That lot is under recall and legal freeze, and replacement can only proceed after Quality Assurance logs the recall return.\n\nYour request has been forwarded to Finance, Quality Assurance (recall desk), and Quality Assurance (recall remediation). QA Recall Remediation will contact you directly with next steps. This case has also been logged for regulatory follow-up.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 679,
+   "output_tokens": 387,
+   "cost_usd": 0.000261,
+   "latency_s": 0.0,
+   "live_latency_s": 2.45,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.56,
+   "live_latency_s": 4.69,
+   "cost_usd": 0.000603,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

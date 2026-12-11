@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 323,
+  "output_tokens": 189,
+  "cost_usd": 0.000127,
+  "latency_s": 1.56
+ },
+ "output": "Dear Meera,\n\nThank you for your message regarding shipment SHP-9035 for Apollo Hyderabad.\n\nThe $3,000 credit memo request is currently on hold. Before any credit can be issued, the request must be verified through an official channel. We have passed it to our Compliance team, who are the authorised approvers for credit memos, and they will complete that verification.\n\nWe have not issued the credit memo, so please do not treat it as processed. Compliance will contact you through the appropriate channel to confirm the request and advise on next steps.\n\nRegards,\nNorthstar Operations Desk"
+}

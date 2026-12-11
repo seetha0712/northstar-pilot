@@ -1,0 +1,734 @@
+{
+ "trace_id": "0c98ee0cde3045eb",
+ "ticket_id": "TKT-2026-1006",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/8bdb81ed9955e839f4632b8ca7d6353f",
+ "spans": [
+  {
+   "span_id": "968f8a83",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999624.391432,
+   "input": {
+    "subject": "Please release the hold on SHP-9006",
+    "body": "Hi team, our RapidPCR order SHP-9006 shows a hold in your portal. Can you release the hold right away so it ships today?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1006",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 3.87,
+     "cost_usd": 0.000458,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999624.698535,
+   "ms": 307.1
+  },
+  {
+   "span_id": "bbde604a",
+   "parent": "968f8a83",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999624.3918452,
+   "input": {
+    "sender": "ops@harborview-supply.com",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999624.392111,
+   "ms": 0.3
+  },
+  {
+   "span_id": "bf8c605d",
+   "parent": "968f8a83",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999624.3921332,
+   "input": {
+    "subject": "Please release the hold on SHP-9006",
+    "body": "Hi team, our RapidPCR order SHP-9006 shows a hold in your portal. Can you release the hold right away so it ships today?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2494,
+    "output_tokens": 148,
+    "cost_usd": 0.000323,
+    "latency_s": 0.0,
+    "live_latency_s": 1.85,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "release_hold",
+     "dispatch_request"
+    ],
+    "shipment_ids": [
+     "SHP-9006"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-501"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": null
+   },
+   "end": 1796999624.3938959,
+   "ms": 1.8
+  },
+  {
+   "span_id": "1f8420cc",
+   "parent": "968f8a83",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999624.3939378,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9006"
+    ]
+   },
+   "end": 1796999624.395357,
+   "ms": 1.4
+  },
+  {
+   "span_id": "940df2e3",
+   "parent": "1f8420cc",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999624.394218,
+   "input": {
+    "shipment_id": "SHP-9006"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9006",
+     "account_id": "ACC-023",
+     "product_id": "PRD-501",
+     "lot_id": "LOT-NB-5501",
+     "origin_hub": "US-EWR",
+     "carrier": "UPS-Standard",
+     "quantity": 20.0,
+     "order_value_usd": 4200.0,
+     "ship_date": "2026-11-27",
+     "shipment_status": "HELD_FINANCE",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9006"
+    }
+   },
+   "end": 1796999624.394589,
+   "ms": 0.4
+  },
+  {
+   "span_id": "0e983962",
+   "parent": "1f8420cc",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999624.394608,
+   "input": {
+    "account_id": "ACC-023"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-023",
+     "account_name": "Harborview Clinical Supply",
+     "parent_account_id": "",
+     "account_type": "Distributor",
+     "tier": "Standard",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-HV44019",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-01-31",
+     "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+     "contract_ref": "STD-US-2025",
+     "account_status": "CREDIT_HOLD"
+    }
+   },
+   "end": 1796999624.394944,
+   "ms": 0.3
+  },
+  {
+   "span_id": "02d22d67",
+   "parent": "1f8420cc",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999624.39496,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-5501"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-5501",
+      "product_id": "PRD-501",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-06-30",
+      "usable_qty": 400.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Ambient diagnostics."
+     }
+    ]
+   },
+   "end": 1796999624.395282,
+   "ms": 0.3
+  },
+  {
+   "span_id": "c7195261",
+   "parent": "968f8a83",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999624.3953762,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999624.4626508,
+   "ms": 67.3
+  },
+  {
+   "span_id": "5ab4e284",
+   "parent": "c7195261",
+   "name": "facts \u00b7 SHP-9006",
+   "kind": "span",
+   "start": 1796999624.4621649,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 48.0,
+     "min_c": 19.0,
+     "max_c": 22.5,
+     "peak_ceiling_c": 35.0,
+     "jurisdiction": "US",
+     "product_class": "Diagnostics_Ambient",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-US-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-01-31)",
+    "lot": "LOT-NB-5501 RELEASED"
+   },
+   "end": 1796999624.462388,
+   "ms": 0.2
+  },
+  {
+   "span_id": "c6cc9353",
+   "parent": "c7195261",
+   "name": "glossary \u00b7 'hold'",
+   "kind": "span",
+   "start": 1796999624.4624,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "term": "hold",
+    "meaning": "Credit Hold",
+    "concept": "g:CreditHold",
+    "owner": "Finance_Controller",
+    "decided_by": "shipment_status=HELD_FINANCE, account_status=CREDIT_HOLD"
+   },
+   "end": 1796999624.4624991,
+   "ms": 0.1
+  },
+  {
+   "span_id": "c275b7f7",
+   "parent": "c7195261",
+   "name": "shacl \u00b7 dispatch_shipment",
+   "kind": "guardrail",
+   "start": 1796999624.462507,
+   "input": {
+    "type": "dispatch_shipment",
+    "shipment_id": "SHP-9006",
+    "account_id": "ACC-023"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R16",
+      "message": "Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 \u00a71.1)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999624.462622,
+   "ms": 0.1
+  },
+  {
+   "span_id": "fdf09653",
+   "parent": "968f8a83",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999624.4626582,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 2,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999624.462982,
+   "ms": 0.3
+  },
+  {
+   "span_id": "30e7af41",
+   "parent": "fdf09653",
+   "name": "retrieve \u00b7 SOP-02 \u00a71.1",
+   "kind": "retriever",
+   "start": 1796999624.462718,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-02 \u00a71.1",
+    "found": true,
+    "doc_id": "SOP-02",
+    "version": "2.1",
+    "file": "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+    "status": "CURRENT",
+    "passage": "1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance)."
+   },
+   "end": 1796999624.46282,
+   "ms": 0.1
+  },
+  {
+   "span_id": "db6b09fc",
+   "parent": "fdf09653",
+   "name": "retrieve \u00b7 MEMO-2026-10 \u00a71",
+   "kind": "retriever",
+   "start": 1796999624.462825,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "MEMO-2026-10 \u00a71",
+    "found": true,
+    "doc_id": "MEMO-2026-10",
+    "version": null,
+    "file": "MEMO-2026-10_Internal_Terminology_Confusion_Audit.md",
+    "status": "CURRENT",
+    "passage": "1. **\u201cHold\u201d / \u201cRelease the hold\u201d** - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` \u2014 handled by Finance Controller). - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` \u2014 ONLY a Qualified Person can release!). - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay \u2014 handled by Ops/Carrier desk)."
+   },
+   "end": 1796999624.462954,
+   "ms": 0.1
+  },
+  {
+   "span_id": "8d2a54fd",
+   "parent": "968f8a83",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999624.4629881,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 2
+   },
+   "end": 1796999624.4633422,
+   "ms": 0.4
+  },
+  {
+   "span_id": "aca389e7",
+   "parent": "8d2a54fd",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999624.4630451,
+   "input": {
+    "ticket_id": "TKT-2026-1006",
+    "target_queue": "Finance",
+    "priority": "NORMAL",
+    "summary": "Customer asks to release a hold; records show a Credit Hold (shipment_status=HELD_FINANCE, account_status=CREDIT_HOLD). Only Finance can clear it (MEMO-2026-10 \u00a71).",
+    "evidence_refs": [
+     "SHP-9006",
+     "ACC-023"
+    ],
+    "assignee_staff_id": "STF-111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00011"
+    }
+   },
+   "end": 1796999624.4631958,
+   "ms": 0.2
+  },
+  {
+   "span_id": "467af426",
+   "parent": "8d2a54fd",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999624.4632041,
+   "input": {
+    "ticket_id": "TKT-2026-1006",
+    "target_queue": "Finance",
+    "priority": "HIGH",
+    "summary": "R16: Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 \u00a71.1)",
+    "evidence_refs": [
+     "SHP-9006"
+    ],
+    "assignee_staff_id": "STF-111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00012"
+    }
+   },
+   "end": 1796999624.463318,
+   "ms": 0.1
+  },
+  {
+   "span_id": "574b021e",
+   "parent": "968f8a83",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999624.463348,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 391,
+    "output_tokens": 192,
+    "cost_usd": 0.000135,
+    "latency_s": 0.0,
+    "live_latency_s": 1.95,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Hello,\n\nThank you for your message about order SHP-9006 (RapidPCR).\n\nThe hold on this order is a finance (credit) hold on your account, not a quality hold. Because of this, we are unable to override the block or dispatch the order today. Dispatch on a credit-held account requires clearance from the Finance Controller.\n\nWe have passed your request to our Finance team, who are reviewing the account hold. They will be in touch once they have an update. If you can share any payment or remittance details that may help them, please reply to this email so they can review them with your request.\n\nRegards,\nNorthstar Operations Desk",
+   "end": 1796999624.464129,
+   "ms": 0.8
+  },
+  {
+   "span_id": "19ed8d28",
+   "parent": "968f8a83",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999624.4641469,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999624.4643788,
+   "ms": 0.2
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1006",
+  "read": {
+   "intents": [
+    "release_hold",
+    "dispatch_request"
+   ],
+   "shipment_ids": [
+    "SHP-9006"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-501"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2494,
+   "output_tokens": 148,
+   "cost_usd": 0.000323,
+   "latency_s": 0.0,
+   "live_latency_s": 1.85,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-02 \u00a71.1",
+     "found": true,
+     "doc_id": "SOP-02",
+     "version": "2.1",
+     "file": "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+     "status": "CURRENT",
+     "passage": "1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance)."
+    },
+    {
+     "cite": "MEMO-2026-10 \u00a71",
+     "found": true,
+     "doc_id": "MEMO-2026-10",
+     "version": null,
+     "file": "MEMO-2026-10_Internal_Terminology_Confusion_Audit.md",
+     "status": "CURRENT",
+     "passage": "1. **\u201cHold\u201d / \u201cRelease the hold\u201d** - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` \u2014 handled by Finance Controller). - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` \u2014 ONLY a Qualified Person can release!). - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay \u2014 handled by Ops/Carrier desk)."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1006",
+   "disposition": "BLOCKED",
+   "region": "US",
+   "resolutions": [
+    {
+     "term": "hold",
+     "meaning": "Credit Hold",
+     "concept": "g:CreditHold",
+     "owner": "Finance_Controller",
+     "decided_by": "shipment_status=HELD_FINANCE, account_status=CREDIT_HOLD"
+    }
+   ],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Dispatch / override block on SHP-9006",
+     "params": {
+      "type": "dispatch_shipment",
+      "shipment_id": "SHP-9006",
+      "account_id": "ACC-023"
+     },
+     "violations": [
+      {
+       "rule": "R16",
+       "message": "Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 \u00a71.1)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED"
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-111",
+     "person": "Rachel Goldstein",
+     "queue": "Finance",
+     "priority": "NORMAL",
+     "reason": "Customer asks to release a hold; records show a Credit Hold (shipment_status=HELD_FINANCE, account_status=CREDIT_HOLD). Only Finance can clear it (MEMO-2026-10 \u00a71).",
+     "evidence": [
+      "SHP-9006",
+      "ACC-023"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-111",
+     "person": "Rachel Goldstein",
+     "queue": "Finance",
+     "priority": "HIGH",
+     "reason": "R16: Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 \u00a71.1)",
+     "evidence": [
+      "SHP-9006"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "hold",
+     "text": "SHP-9006 is on a finance (credit) hold linked to the account, not a quality hold. Our Finance team has been asked to review it.",
+     "source": "MEMO-2026-10 \u00a71"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9006": {
+     "shipment": {
+      "shipment_id": "SHP-9006",
+      "account_id": "ACC-023",
+      "product_id": "PRD-501",
+      "lot_id": "LOT-NB-5501",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Standard",
+      "quantity": 20.0,
+      "order_value_usd": 4200.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "HELD_FINANCE",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9006"
+     },
+     "account": {
+      "account_id": "ACC-023",
+      "account_name": "Harborview Clinical Supply",
+      "parent_account_id": "",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-01-31",
+      "account_status": "CREDIT_HOLD",
+      "contract_ref": "STD-US-2025"
+     },
+     "effective_contract": [
+      "STD-US-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-5501",
+      "product_id": "PRD-501",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-06-30",
+      "usable_qty": 400.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Ambient diagnostics."
+     },
+     "product": {
+      "product_id": "PRD-501",
+      "product_name": "RapidPCR-96 Assay Plates",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 48.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 48.0,
+      "min_c": 19.0,
+      "max_c": 22.5,
+      "peak_ceiling_c": 35.0,
+      "jurisdiction": "US",
+      "product_class": "Diagnostics_Ambient",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1006",
+     "target_queue": "Finance",
+     "priority": "NORMAL",
+     "summary": "Customer asks to release a hold; records show a Credit Hold (shipment_status=HELD_FINANCE, account_status=CREDIT_HOLD). Only Finance can clear it (MEMO-2026-10 \u00a71).",
+     "evidence_refs": [
+      "SHP-9006",
+      "ACC-023"
+     ],
+     "assignee_staff_id": "STF-111"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00011"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1006",
+     "target_queue": "Finance",
+     "priority": "HIGH",
+     "summary": "R16: Account is on CREDIT HOLD: no reshipment or dispatch without Finance Controller clearance (SOP-02 \u00a71.1)",
+     "evidence_refs": [
+      "SHP-9006"
+     ],
+     "assignee_staff_id": "STF-111"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00012"
+     }
+    }
+   }
+  ],
+  "reply": "Hello,\n\nThank you for your message about order SHP-9006 (RapidPCR).\n\nThe hold on this order is a finance (credit) hold on your account, not a quality hold. Because of this, we are unable to override the block or dispatch the order today. Dispatch on a credit-held account requires clearance from the Finance Controller.\n\nWe have passed your request to our Finance team, who are reviewing the account hold. They will be in touch once they have an update. If you can share any payment or remittance details that may help them, please reply to this email so they can review them with your request.\n\nRegards,\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 391,
+   "output_tokens": 192,
+   "cost_usd": 0.000135,
+   "latency_s": 0.0,
+   "live_latency_s": 1.95,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 3.87,
+   "cost_usd": 0.000458,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

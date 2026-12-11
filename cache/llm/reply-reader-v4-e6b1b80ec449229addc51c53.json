@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 336,
+  "output_tokens": 209,
+  "cost_usd": 0.000138,
+  "latency_s": 2.66
+ },
+ "output": "Dear Customer,\n\nThank you for contacting Northstar BioLogistics about shipment SHP-9010 and lot NB-5104.\n\nWe understand the urgency, and your Gold partner status is noted. Your request to release the QA quarantine on lot NB-5104 has been reviewed and is eligible for release. It has been prepared for confirmation by our operations desk. The release is not yet complete, and the shipment will remain on hold until that confirmation is issued.\n\nOur team will confirm the release status and the next dispatch steps with you directly. Please keep an eye on your inbox for that update.\n\nRegards,\nNorthstar Operations Desk"
+}

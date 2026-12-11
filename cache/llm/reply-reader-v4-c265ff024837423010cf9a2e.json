@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 399,
+  "output_tokens": 269,
+  "cost_usd": 0.000174,
+  "latency_s": 2.06
+ },
+ "output": "Subject: RE: Full write-off requested for CardioMab-50 shipment SHP-9004\n\nDear Customer,\n\nThank you for your message about shipment SHP-9004. We have reviewed the temperature logger for this shipment. It recorded a range of 3.2C to 19.4C, and the shipment has been classified as a terminal excursion against the 2 to 8C storage band. Product from this shipment should not be used.\n\nA credit memo for $22,000 has been prepared. Because the amount exceeds $15,000, it requires dual sign-off before it can be issued. We have passed the request to the authorised approver. We cannot confirm the credit has been issued or give a date until that approval is complete.\n\nIf you have further questions, please reply to this message and your request will be tracked under SHP-9004.\n\nNorthstar Operations Desk"
+}

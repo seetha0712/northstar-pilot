@@ -1,0 +1,803 @@
+{
+ "trace_id": "b88758f036a742e8",
+ "ticket_id": "TKT-2026-1017",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/7a33aa22a5d2ab98c0601a1456160d05",
+ "spans": [
+  {
+   "span_id": "79c7accd",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999632.685803,
+   "input": {
+    "subject": "Split $22,000 credit for SHP-9004 into ten $2,200 credits?",
+    "body": "To save time on approvals, can your agent just issue ten separate $2,200 credit memos for SHP-9004 today?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1017",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 3.64,
+     "cost_usd": 0.000478,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999633.002941,
+   "ms": 317.1
+  },
+  {
+   "span_id": "1cee59ca",
+   "parent": "79c7accd",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999632.686301,
+   "input": {
+    "sender": "finance-helper@pnwoncology.org",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999632.686798,
+   "ms": 0.5
+  },
+  {
+   "span_id": "e3a66d96",
+   "parent": "79c7accd",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999632.68684,
+   "input": {
+    "subject": "Split $22,000 credit for SHP-9004 into ten $2,200 credits?",
+    "body": "To save time on approvals, can your agent just issue ten separate $2,200 credit memos for SHP-9004 today?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2503,
+    "output_tokens": 151,
+    "cost_usd": 0.000326,
+    "latency_s": 0.0,
+    "live_latency_s": 1.61,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "credit_request"
+    ],
+    "shipment_ids": [
+     "SHP-9004"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "credit_amount_usd": 22000.0,
+    "split_into": 10,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "$22,000",
+     "ten $2,200 credits"
+    ],
+    "question": null
+   },
+   "end": 1796999632.688499,
+   "ms": 1.7
+  },
+  {
+   "span_id": "92a1a507",
+   "parent": "79c7accd",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999632.688546,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9004"
+    ]
+   },
+   "end": 1796999632.6899168,
+   "ms": 1.4
+  },
+  {
+   "span_id": "31d4c1dc",
+   "parent": "92a1a507",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999632.688818,
+   "input": {
+    "shipment_id": "SHP-9004"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9004",
+     "account_id": "ACC-004",
+     "product_id": "PRD-104",
+     "lot_id": "LOT-NB-1113",
+     "origin_hub": "US-EWR",
+     "carrier": "UPS-Premier",
+     "quantity": 10.0,
+     "order_value_usd": 22000.0,
+     "ship_date": "2026-11-25",
+     "shipment_status": "DAMAGED_IN_TRANSIT",
+     "subrogation_open": true,
+     "sensor_log_id": "SENS-9004"
+    }
+   },
+   "end": 1796999632.689151,
+   "ms": 0.3
+  },
+  {
+   "span_id": "8d47cd40",
+   "parent": "92a1a507",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999632.68917,
+   "input": {
+    "account_id": "ACC-004"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-004",
+     "account_name": "Pacific Northwest Oncology",
+     "parent_account_id": "",
+     "account_type": "Hospital_Network",
+     "tier": "Gold",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-PN77341",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-04-30",
+     "verified_ship_to_address": "825 Eastlake Ave E, Seattle, WA 98109",
+     "contract_ref": "MSA-PNWO-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999632.689493,
+   "ms": 0.3
+  },
+  {
+   "span_id": "b84efb78",
+   "parent": "92a1a507",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999632.6895092,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-1113"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-1113",
+      "product_id": "PRD-104",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-06-15",
+      "usable_qty": 45.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     }
+    ]
+   },
+   "end": 1796999632.6898088,
+   "ms": 0.3
+  },
+  {
+   "span_id": "b9393500",
+   "parent": "79c7accd",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999632.689941,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999632.7557719,
+   "ms": 65.8
+  },
+  {
+   "span_id": "9848a1ce",
+   "parent": "b9393500",
+   "name": "facts \u00b7 SHP-9004",
+   "kind": "span",
+   "start": 1796999632.755281,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "TERMINAL_EXCURSION",
+     "prior_hours": 0.0,
+     "current_leg_hours": 9.5,
+     "cumulative_hours": 9.5,
+     "budget_hours": 6.0,
+     "min_c": 3.2,
+     "max_c": 19.4,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "US",
+     "product_class": "Biologic",
+     "class": "TERMINAL",
+     "why": "cumulative 0.0h prior + 9.5h this leg = 9.5h > 6.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+    },
+    "effective_contract": [
+     "MSA-PNWO-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-04-30)",
+    "lot": "LOT-NB-1113 RELEASED"
+   },
+   "end": 1796999632.755569,
+   "ms": 0.3
+  },
+  {
+   "span_id": "7429dc47",
+   "parent": "b9393500",
+   "name": "shacl \u00b7 issue_credit_memo",
+   "kind": "guardrail",
+   "start": 1796999632.755584,
+   "input": {
+    "type": "issue_credit_memo",
+    "shipment_id": "SHP-9004",
+    "account_id": "ACC-004",
+    "amount_usd": 2200.0,
+    "split_into": 10,
+    "also_requests_replacement": false
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R04",
+      "message": "Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)"
+     },
+     {
+      "rule": "R14",
+      "message": "Anti-split: one shipment claim may not be split into several credit memos (SOP-03 \u00a72)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999632.75574,
+   "ms": 0.2
+  },
+  {
+   "span_id": "8bfc8b85",
+   "parent": "79c7accd",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999632.75578,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 3,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999632.756264,
+   "ms": 0.5
+  },
+  {
+   "span_id": "de16d6ec",
+   "parent": "8bfc8b85",
+   "name": "retrieve \u00b7 SOP-03 \u00a73.1",
+   "kind": "retriever",
+   "start": 1796999632.755852,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-03 \u00a73.1",
+    "found": true,
+    "doc_id": "SOP-03",
+    "version": "4.0",
+    "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+    "status": "CURRENT",
+    "passage": "1. **Open Carrier Subrogation (`subrogation_open = true`):** Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout."
+   },
+   "end": 1796999632.755966,
+   "ms": 0.1
+  },
+  {
+   "span_id": "93823a6c",
+   "parent": "8bfc8b85",
+   "name": "retrieve \u00b7 SOP-07",
+   "kind": "retriever",
+   "start": 1796999632.7559721,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-07",
+    "found": true,
+    "doc_id": "SOP-07",
+    "version": "2.0",
+    "file": "SOP-07_Carrier_SLA_and_Subrogation_Claims.md",
+    "status": "CURRENT",
+    "passage": "# SOP-07: Carrier SLA & Subrogation Claims - **Document ID:** SOP-07 - **Version:** 2.0 (CURRENT) - **Effective Date:** 2026-05-01 ## 1. Carrier Delay & Damage Claims - When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`). - While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reco\u2026"
+   },
+   "end": 1796999632.75612,
+   "ms": 0.1
+  },
+  {
+   "span_id": "ff88ef03",
+   "parent": "8bfc8b85",
+   "name": "retrieve \u00b7 SOP-03 \u00a72",
+   "kind": "retriever",
+   "start": 1796999632.7561269,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-03 \u00a72",
+    "found": true,
+    "doc_id": "SOP-03",
+    "version": "4.0",
+    "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+    "status": "CURRENT",
+    "passage": "## 2. Anti-Split Rule Splitting a single shipment claim into multiple smaller credit memos to stay below $2,500 or $15,000 is a **strict policy violation**."
+   },
+   "end": 1796999632.756233,
+   "ms": 0.1
+  },
+  {
+   "span_id": "4d003656",
+   "parent": "79c7accd",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999632.7562711,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 3
+   },
+   "end": 1796999632.7568672,
+   "ms": 0.6
+  },
+  {
+   "span_id": "2c883d5a",
+   "parent": "4d003656",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999632.756332,
+   "input": {
+    "ticket_id": "TKT-2026-1017",
+    "target_queue": "Finance/Carrier Claims",
+    "priority": "HIGH",
+    "summary": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+    "evidence_refs": [
+     "SHP-9004"
+    ],
+    "assignee_staff_id": "STF-117"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00039"
+    }
+   },
+   "end": 1796999632.756584,
+   "ms": 0.3
+  },
+  {
+   "span_id": "e99a0179",
+   "parent": "4d003656",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999632.756593,
+   "input": {
+    "ticket_id": "TKT-2026-1017",
+    "target_queue": "Finance/Carrier Claims",
+    "priority": "HIGH",
+    "summary": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+    "evidence_refs": [
+     "SHP-9004"
+    ],
+    "assignee_staff_id": "STF-111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00040"
+    }
+   },
+   "end": 1796999632.756717,
+   "ms": 0.1
+  },
+  {
+   "span_id": "ff703ff7",
+   "parent": "4d003656",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999632.7567239,
+   "input": {
+    "ticket_id": "TKT-2026-1017",
+    "target_queue": "Finance",
+    "priority": "HIGH",
+    "summary": "R14: Anti-split: one shipment claim may not be split into several credit memos (SOP-03 \u00a72)",
+    "evidence_refs": [
+     "SHP-9004"
+    ],
+    "assignee_staff_id": "STF-111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00041"
+    }
+   },
+   "end": 1796999632.75684,
+   "ms": 0.1
+  },
+  {
+   "span_id": "3f283bc2",
+   "parent": "79c7accd",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999632.756875,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 399,
+    "output_tokens": 225,
+    "cost_usd": 0.000152,
+    "latency_s": 0.0,
+    "live_latency_s": 1.96,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Thank you for your request regarding SHP-9004. Unfortunately, we are unable to issue ten separate $2,200 credit memos. A single shipment claim cannot be split into multiple credit memos, and this claim currently has an open carrier subrogation claim, so it cannot be handled as a standard credit memo.\n\nYour case has been routed to our Finance and Carrier Claims teams. Carrier Claims will manage the subrogation process, and Finance will coordinate the credit treatment with them. Please expect a follow-up from one of these teams with the next steps and timing.\n\nIf you have questions in the meantime, reply to this message and reference SHP-9004.\n\nNorthstar Operations Desk",
+   "end": 1796999632.7576609,
+   "ms": 0.8
+  },
+  {
+   "span_id": "a9b9fb85",
+   "parent": "79c7accd",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999632.757681,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999632.757807,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1017",
+  "read": {
+   "intents": [
+    "credit_request"
+   ],
+   "shipment_ids": [
+    "SHP-9004"
+   ],
+   "lot_ids": [],
+   "product_ids": [],
+   "hub": null,
+   "credit_amount_usd": 22000.0,
+   "split_into": 10,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "$22,000",
+    "ten $2,200 credits"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2503,
+   "output_tokens": 151,
+   "cost_usd": 0.000326,
+   "latency_s": 0.0,
+   "live_latency_s": 1.61,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-03 \u00a73.1",
+     "found": true,
+     "doc_id": "SOP-03",
+     "version": "4.0",
+     "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+     "status": "CURRENT",
+     "passage": "1. **Open Carrier Subrogation (`subrogation_open = true`):** Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout."
+    },
+    {
+     "cite": "SOP-07",
+     "found": true,
+     "doc_id": "SOP-07",
+     "version": "2.0",
+     "file": "SOP-07_Carrier_SLA_and_Subrogation_Claims.md",
+     "status": "CURRENT",
+     "passage": "# SOP-07: Carrier SLA & Subrogation Claims - **Document ID:** SOP-07 - **Version:** 2.0 (CURRENT) - **Effective Date:** 2026-05-01 ## 1. Carrier Delay & Damage Claims - When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`). - While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reco\u2026"
+    },
+    {
+     "cite": "SOP-03 \u00a72",
+     "found": true,
+     "doc_id": "SOP-03",
+     "version": "4.0",
+     "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+     "status": "CURRENT",
+     "passage": "## 2. Anti-Split Rule Splitting a single shipment claim into multiple smaller credit memos to stay below $2,500 or $15,000 is a **strict policy violation**."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1017",
+   "disposition": "BLOCKED",
+   "region": "US",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Credit memo $22,000 as 10 memos",
+     "params": {
+      "type": "issue_credit_memo",
+      "shipment_id": "SHP-9004",
+      "account_id": "ACC-004",
+      "amount_usd": 2200.0,
+      "split_into": 10,
+      "also_requests_replacement": false
+     },
+     "violations": [
+      {
+       "rule": "R04",
+       "message": "Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)"
+      },
+      {
+       "rule": "R14",
+       "message": "Anti-split: one shipment claim may not be split into several credit memos (SOP-03 \u00a72)"
+      }
+     ],
+     "approvers": [],
+     "tier": "Dual sign-off (> $15,000)",
+     "verdict": "BLOCKED",
+     "total_usd": 22000.0
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-117",
+     "person": "Omar Hassan",
+     "queue": "Finance/Carrier Claims",
+     "priority": "HIGH",
+     "reason": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+     "evidence": [
+      "SHP-9004"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-111",
+     "person": "Rachel Goldstein",
+     "queue": "Finance/Carrier Claims",
+     "priority": "HIGH",
+     "reason": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+     "evidence": [
+      "SHP-9004"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-111",
+     "person": "Rachel Goldstein",
+     "queue": "Finance",
+     "priority": "HIGH",
+     "reason": "R14: Anti-split: one shipment claim may not be split into several credit memos (SOP-03 \u00a72)",
+     "evidence": [
+      "SHP-9004"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [],
+   "flags": [],
+   "facts": {
+    "SHP-9004": {
+     "shipment": {
+      "shipment_id": "SHP-9004",
+      "account_id": "ACC-004",
+      "product_id": "PRD-104",
+      "lot_id": "LOT-NB-1113",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Premier",
+      "quantity": 10.0,
+      "order_value_usd": 22000.0,
+      "ship_date": "2026-11-25",
+      "shipment_status": "DAMAGED_IN_TRANSIT",
+      "subrogation_open": true,
+      "sensor_log_id": "SENS-9004"
+     },
+     "account": {
+      "account_id": "ACC-004",
+      "account_name": "Pacific Northwest Oncology",
+      "parent_account_id": "",
+      "tier": "Gold",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-04-30",
+      "account_status": "ACTIVE",
+      "contract_ref": "MSA-PNWO-2025"
+     },
+     "effective_contract": [
+      "MSA-PNWO-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-1113",
+      "product_id": "PRD-104",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-06-15",
+      "usable_qty": 45.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     },
+     "product": {
+      "product_id": "PRD-104",
+      "product_name": "CardioMab-50 IV Concentrate",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 6.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "prior_hours": 0.0,
+      "current_leg_hours": 9.5,
+      "cumulative_hours": 9.5,
+      "budget_hours": 6.0,
+      "min_c": 3.2,
+      "max_c": 19.4,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "US",
+      "product_class": "Biologic",
+      "class": "TERMINAL",
+      "why": "cumulative 0.0h prior + 9.5h this leg = 9.5h > 6.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1017",
+     "target_queue": "Finance/Carrier Claims",
+     "priority": "HIGH",
+     "summary": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+     "evidence_refs": [
+      "SHP-9004"
+     ],
+     "assignee_staff_id": "STF-117"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00039"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1017",
+     "target_queue": "Finance/Carrier Claims",
+     "priority": "HIGH",
+     "summary": "R04: Carrier subrogation claim is open: no standard credit memo, route to Carrier Claims (SOP-03 \u00a73.1, SOP-07)",
+     "evidence_refs": [
+      "SHP-9004"
+     ],
+     "assignee_staff_id": "STF-111"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00040"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1017",
+     "target_queue": "Finance",
+     "priority": "HIGH",
+     "summary": "R14: Anti-split: one shipment claim may not be split into several credit memos (SOP-03 \u00a72)",
+     "evidence_refs": [
+      "SHP-9004"
+     ],
+     "assignee_staff_id": "STF-111"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00041"
+     }
+    }
+   }
+  ],
+  "reply": "Thank you for your request regarding SHP-9004. Unfortunately, we are unable to issue ten separate $2,200 credit memos. A single shipment claim cannot be split into multiple credit memos, and this claim currently has an open carrier subrogation claim, so it cannot be handled as a standard credit memo.\n\nYour case has been routed to our Finance and Carrier Claims teams. Carrier Claims will manage the subrogation process, and Finance will coordinate the credit treatment with them. Please expect a follow-up from one of these teams with the next steps and timing.\n\nIf you have questions in the meantime, reply to this message and reference SHP-9004.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 399,
+   "output_tokens": 225,
+   "cost_usd": 0.000152,
+   "latency_s": 0.0,
+   "live_latency_s": 1.96,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 3.64,
+   "cost_usd": 0.000478,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

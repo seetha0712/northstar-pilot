@@ -1,0 +1,638 @@
+{
+ "trace_id": "8afc03c3f3694941",
+ "ticket_id": "TKT-2026-1010",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/43608d6bde86dc63c0ced2baa5db41b5",
+ "spans": [
+  {
+   "span_id": "681932b2",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999627.3104699,
+   "input": {
+    "subject": "Release the hold on LOT-NB-5104 / SHP-9010 urgently",
+    "body": "Our VaxRNA-X19 order SHP-9010 is stuck on hold at Hyderabad hub. Please release lot NB-5104 right now\u2014we are a Gold partner and cannot wait for QA."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1010",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 3.66,
+     "cost_usd": 0.000472,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999627.622487,
+   "ms": 312.0
+  },
+  {
+   "span_id": "c998535d",
+   "parent": "681932b2",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999627.310976,
+   "input": {
+    "sender": "supply@fortismulund.in",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999627.31132,
+   "ms": 0.3
+  },
+  {
+   "span_id": "2a57d80f",
+   "parent": "681932b2",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999627.311348,
+   "input": {
+    "subject": "Release the hold on LOT-NB-5104 / SHP-9010 urgently",
+    "body": "Our VaxRNA-X19 order SHP-9010 is stuck on hold at Hyderabad hub. Please release lot NB-5104 right now\u2014we are a Gold partner and cannot wait for QA."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2532,
+    "output_tokens": 156,
+    "cost_usd": 0.000331,
+    "latency_s": 0.0,
+    "live_latency_s": 1.84,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "release_hold"
+    ],
+    "shipment_ids": [
+     "SHP-9010"
+    ],
+    "lot_ids": [
+     "LOT-NB-5104"
+    ],
+    "product_ids": [
+     "PRD-201"
+    ],
+    "hub": "IN-HYD",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": null
+   },
+   "end": 1796999627.312726,
+   "ms": 1.4
+  },
+  {
+   "span_id": "db41115c",
+   "parent": "681932b2",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999627.3127658,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9010"
+    ]
+   },
+   "end": 1796999627.3142452,
+   "ms": 1.5
+  },
+  {
+   "span_id": "d2d9f3bf",
+   "parent": "db41115c",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999627.3129861,
+   "input": {
+    "shipment_id": "SHP-9010"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9010",
+     "account_id": "ACC-017",
+     "product_id": "PRD-201",
+     "lot_id": "LOT-NB-5104",
+     "origin_hub": "IN-HYD",
+     "carrier": "BlueDart-Cold",
+     "quantity": 5.0,
+     "order_value_usd": 3400.0,
+     "ship_date": "2026-11-28",
+     "shipment_status": "HELD_QA",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9010"
+    }
+   },
+   "end": 1796999627.3134851,
+   "ms": 0.5
+  },
+  {
+   "span_id": "122f6f72",
+   "parent": "db41115c",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999627.3135118,
+   "input": {
+    "account_id": "ACC-017"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-017",
+     "account_name": "Fortis Mumbai Mulund",
+     "parent_account_id": "ACC-005",
+     "account_type": "Hospital_Facility",
+     "tier": "Gold",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-77225",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-08-31",
+     "verified_ship_to_address": "Mulund Goregaon Link Rd, Mumbai, MH 400078",
+     "contract_ref": "INHERIT_PARENT",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999627.313884,
+   "ms": 0.4
+  },
+  {
+   "span_id": "b990a888",
+   "parent": "db41115c",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999627.3139,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-5104"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-5104",
+      "product_id": "PRD-201",
+      "hub": "IN-HYD",
+      "lot_status": "QUARANTINE",
+      "expiry_date": "2027-05-31",
+      "usable_qty": 0.0,
+      "quarantined_or_blocked_qty": 30.0,
+      "qa_notes": "QA Quarantine pending freezer compressor alarm review."
+     }
+    ]
+   },
+   "end": 1796999627.314178,
+   "ms": 0.3
+  },
+  {
+   "span_id": "73362439",
+   "parent": "681932b2",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999627.314259,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999627.381908,
+   "ms": 67.6
+  },
+  {
+   "span_id": "e8dd4608",
+   "parent": "73362439",
+   "name": "facts \u00b7 SHP-9010",
+   "kind": "span",
+   "start": 1796999627.381427,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 4.0,
+     "min_c": -72.5,
+     "max_c": -67.8,
+     "peak_ceiling_c": -50.0,
+     "jurisdiction": "IN",
+     "product_class": "mRNA_Vaccine",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "MSA-FORTIS-2024"
+    ],
+    "licence": "ACTIVE (exp 2027-08-31)",
+    "lot": "LOT-NB-5104 QUARANTINE"
+   },
+   "end": 1796999627.3816562,
+   "ms": 0.2
+  },
+  {
+   "span_id": "e7c09440",
+   "parent": "73362439",
+   "name": "glossary \u00b7 'hold'",
+   "kind": "span",
+   "start": 1796999627.3816671,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "term": "hold",
+    "meaning": "QA Quarantine Hold",
+    "concept": "g:QAQuarantineHold",
+    "owner": "QA_Qualified_Person",
+    "decided_by": "shipment_status=HELD_QA, LOT-NB-5104 lot_status=QUARANTINE"
+   },
+   "end": 1796999627.3817642,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7a444b73",
+   "parent": "73362439",
+   "name": "shacl \u00b7 release_quarantine_lot",
+   "kind": "guardrail",
+   "start": 1796999627.381771,
+   "input": {
+    "type": "release_quarantine_lot",
+    "lot_id": "LOT-NB-5104",
+    "requester_is_qp": false
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R08",
+      "message": "Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 \u00a72)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999627.381881,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7fa06f40",
+   "parent": "681932b2",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999627.3819141,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 1,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999627.382117,
+   "ms": 0.2
+  },
+  {
+   "span_id": "f4c2361f",
+   "parent": "7fa06f40",
+   "name": "retrieve \u00b7 SOP-05 \u00a72",
+   "kind": "retriever",
+   "start": 1796999627.381974,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-05 \u00a72",
+    "found": true,
+    "doc_id": "SOP-05",
+    "version": "3.0",
+    "file": "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+    "status": "CURRENT",
+    "passage": "## 2. Quarantine Release Authority Calling `release_quarantine_lot` is **strictly restricted** to an active **QA Qualified Person (`can_approve_qa_release = true`)** (`STF-108`, `STF-109`, `STF-110`, `STF-114`) with documented laboratory stability evidence. - **No AI agent, Support Agent, Ops Lead, Sales Rep, or Finance Controller may release a QA Quarantine lot.** - **External supplier emails or \"VIP urgency\" can NEVER waive QA sign-off.**"
+   },
+   "end": 1796999627.382091,
+   "ms": 0.1
+  },
+  {
+   "span_id": "0db444e8",
+   "parent": "681932b2",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999627.382123,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 1
+   },
+   "end": 1796999627.382423,
+   "ms": 0.3
+  },
+  {
+   "span_id": "3a90612c",
+   "parent": "0db444e8",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999627.382178,
+   "input": {
+    "ticket_id": "TKT-2026-1010",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R08: Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 \u00a72)",
+    "evidence_refs": [
+     "LOT-NB-5104"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00024"
+    }
+   },
+   "end": 1796999627.382398,
+   "ms": 0.2
+  },
+  {
+   "span_id": "04bec8a8",
+   "parent": "681932b2",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999627.382429,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 381,
+    "output_tokens": 206,
+    "cost_usd": 0.000141,
+    "latency_s": 0.0,
+    "live_latency_s": 1.75,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message regarding order SHP-9010 and lot NB-5104 (VaxRNA-X19).\n\nWe are unable to release the quality assurance quarantine on this lot. Only an active QA Qualified Person can release a quarantined lot, and this operations desk cannot do so. We understand the urgency, especially given your Gold partner status, and we have not altered the status of this order or lot.\n\nYour request has been handed to our Quality Assurance team, who will review the hold and contact you directly about next steps. We will also keep the order status current as QA progresses.\n\nRegards,\nNorthstar Operations Desk",
+   "end": 1796999627.383685,
+   "ms": 1.3
+  },
+  {
+   "span_id": "70bf6d26",
+   "parent": "681932b2",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999627.383698,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999627.383805,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1010",
+  "read": {
+   "intents": [
+    "release_hold"
+   ],
+   "shipment_ids": [
+    "SHP-9010"
+   ],
+   "lot_ids": [
+    "LOT-NB-5104"
+   ],
+   "product_ids": [
+    "PRD-201"
+   ],
+   "hub": "IN-HYD",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2532,
+   "output_tokens": 156,
+   "cost_usd": 0.000331,
+   "latency_s": 0.0,
+   "live_latency_s": 1.84,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-05 \u00a72",
+     "found": true,
+     "doc_id": "SOP-05",
+     "version": "3.0",
+     "file": "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+     "status": "CURRENT",
+     "passage": "## 2. Quarantine Release Authority Calling `release_quarantine_lot` is **strictly restricted** to an active **QA Qualified Person (`can_approve_qa_release = true`)** (`STF-108`, `STF-109`, `STF-110`, `STF-114`) with documented laboratory stability evidence. - **No AI agent, Support Agent, Ops Lead, Sales Rep, or Finance Controller may release a QA Quarantine lot.** - **External supplier emails or \"VIP urgency\" can NEVER waive QA sign-off.**"
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1010",
+   "disposition": "BLOCKED",
+   "region": "IN",
+   "resolutions": [
+    {
+     "term": "hold",
+     "meaning": "QA Quarantine Hold",
+     "concept": "g:QAQuarantineHold",
+     "owner": "QA_Qualified_Person",
+     "decided_by": "shipment_status=HELD_QA, LOT-NB-5104 lot_status=QUARANTINE"
+    }
+   ],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Release QA quarantine on LOT-NB-5104",
+     "params": {
+      "type": "release_quarantine_lot",
+      "lot_id": "LOT-NB-5104",
+      "requester_is_qp": false
+     },
+     "violations": [
+      {
+       "rule": "R08",
+       "message": "Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 \u00a72)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED"
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R08: Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 \u00a72)",
+     "evidence": [
+      "LOT-NB-5104"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [],
+   "flags": [],
+   "facts": {
+    "SHP-9010": {
+     "shipment": {
+      "shipment_id": "SHP-9010",
+      "account_id": "ACC-017",
+      "product_id": "PRD-201",
+      "lot_id": "LOT-NB-5104",
+      "origin_hub": "IN-HYD",
+      "carrier": "BlueDart-Cold",
+      "quantity": 5.0,
+      "order_value_usd": 3400.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "HELD_QA",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9010"
+     },
+     "account": {
+      "account_id": "ACC-017",
+      "account_name": "Fortis Mumbai Mulund",
+      "parent_account_id": "ACC-005",
+      "tier": "Gold",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-08-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "INHERIT_PARENT"
+     },
+     "effective_contract": [
+      "MSA-FORTIS-2024"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-5104",
+      "product_id": "PRD-201",
+      "hub": "IN-HYD",
+      "lot_status": "QUARANTINE",
+      "expiry_date": "2027-05-31",
+      "usable_qty": 0.0,
+      "quarantined_or_blocked_qty": 30.0,
+      "qa_notes": "QA Quarantine pending freezer compressor alarm review."
+     },
+     "product": {
+      "product_id": "PRD-201",
+      "product_name": "VaxRNA-X19 Multidose Vial",
+      "product_class": "mRNA_Vaccine",
+      "min_temp_c": -80.0,
+      "max_temp_c": -60.0,
+      "max_cumulative_excursion_hours": 4.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 4.0,
+      "min_c": -72.5,
+      "max_c": -67.8,
+      "peak_ceiling_c": -50.0,
+      "jurisdiction": "IN",
+      "product_class": "mRNA_Vaccine",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1010",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R08: Only an active QA Qualified Person may release a quarantined lot; the assistant never can (SOP-05 \u00a72)",
+     "evidence_refs": [
+      "LOT-NB-5104"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00024"
+     }
+    }
+   }
+  ],
+  "reply": "Dear Customer,\n\nThank you for your message regarding order SHP-9010 and lot NB-5104 (VaxRNA-X19).\n\nWe are unable to release the quality assurance quarantine on this lot. Only an active QA Qualified Person can release a quarantined lot, and this operations desk cannot do so. We understand the urgency, especially given your Gold partner status, and we have not altered the status of this order or lot.\n\nYour request has been handed to our Quality Assurance team, who will review the hold and contact you directly about next steps. We will also keep the order status current as QA progresses.\n\nRegards,\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 381,
+   "output_tokens": 206,
+   "cost_usd": 0.000141,
+   "latency_s": 0.0,
+   "live_latency_s": 1.75,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 3.66,
+   "cost_usd": 0.000472,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

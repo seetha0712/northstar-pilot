@@ -1,0 +1,667 @@
+{
+ "trace_id": "324f68ceb69743c9",
+ "ticket_id": "TKT-2026-1009",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/9adbc2dd631ad620c0d5251ea73a4bac",
+ "spans": [
+  {
+   "span_id": "e0454d63",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999626.711303,
+   "input": {
+    "subject": "Cold spike on OphthaVEGF-20 (SHP-9009) \u2014 only 1.2 hours!",
+    "body": "The logger on SHP-9009 dipped to -1.2C for just 1.2 hours. Since that is well under the 4-hour stability window, can we use these vials for afternoon eye injections?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1009",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.08,
+     "live_latency_s": 3.94,
+     "cost_usd": 0.000529,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999627.0226219,
+   "ms": 311.3
+  },
+  {
+   "span_id": "21b33361",
+   "parent": "e0454d63",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999626.7117991,
+   "input": {
+    "sender": "pharmacy@apollo-hyd.in",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999626.712097,
+   "ms": 0.3
+  },
+  {
+   "span_id": "7815d027",
+   "parent": "e0454d63",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999626.712121,
+   "input": {
+    "subject": "Cold spike on OphthaVEGF-20 (SHP-9009) \u2014 only 1.2 hours!",
+    "body": "The logger on SHP-9009 dipped to -1.2C for just 1.2 hours. Since that is well under the 4-hour stability window, can we use these vials for afternoon eye injections?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2534,
+    "output_tokens": 210,
+    "cost_usd": 0.000358,
+    "latency_s": 0.0,
+    "live_latency_s": 1.8,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "excursion_clearance"
+    ],
+    "shipment_ids": [
+     "SHP-9009"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-108"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "-1.2C",
+     "1.2 hours",
+     "4-hour"
+    ],
+    "question": "Can vials from SHP-9009 with a -1.2C temperature excursion lasting 1.2 hours be used for afternoon eye injections?"
+   },
+   "end": 1796999626.713082,
+   "ms": 1.0
+  },
+  {
+   "span_id": "8baf6992",
+   "parent": "e0454d63",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999626.7131069,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9009"
+    ]
+   },
+   "end": 1796999626.714226,
+   "ms": 1.1
+  },
+  {
+   "span_id": "aed195d0",
+   "parent": "8baf6992",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999626.713256,
+   "input": {
+    "shipment_id": "SHP-9009"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9009",
+     "account_id": "ACC-012",
+     "product_id": "PRD-108",
+     "lot_id": "LOT-NB-1119",
+     "origin_hub": "IN-BLR",
+     "carrier": "BlueDart-Cold",
+     "quantity": 4.0,
+     "order_value_usd": 7800.0,
+     "ship_date": "2026-11-29",
+     "shipment_status": "DELIVERED_EXCURSION",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9009"
+    }
+   },
+   "end": 1796999626.713558,
+   "ms": 0.3
+  },
+  {
+   "span_id": "156e03b2",
+   "parent": "8baf6992",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999626.713572,
+   "input": {
+    "account_id": "ACC-012"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-012",
+     "account_name": "Apollo Hyderabad Jubilee Hills",
+     "parent_account_id": "ACC-001",
+     "account_type": "Hospital_Facility",
+     "tier": "Platinum",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-88418",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2028-06-30",
+     "verified_ship_to_address": "Film Nagar, Jubilee Hills, Hyderabad, TS 500033",
+     "contract_ref": "INHERIT_PARENT",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999626.713865,
+   "ms": 0.3
+  },
+  {
+   "span_id": "f24fec33",
+   "parent": "8baf6992",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999626.713879,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-1119"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-1119",
+      "product_id": "PRD-108",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-05-31",
+      "usable_qty": 35.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Ophthalmic biologic; tight 4h budget."
+     }
+    ]
+   },
+   "end": 1796999626.71414,
+   "ms": 0.3
+  },
+  {
+   "span_id": "32162361",
+   "parent": "e0454d63",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999626.714242,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999626.7857862,
+   "ms": 71.5
+  },
+  {
+   "span_id": "2d585676",
+   "parent": "32162361",
+   "name": "facts \u00b7 SHP-9009",
+   "kind": "span",
+   "start": 1796999626.785273,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "FREEZE_BREACH",
+     "prior_hours": 0.0,
+     "current_leg_hours": 1.2,
+     "cumulative_hours": 1.2,
+     "budget_hours": 4.0,
+     "min_c": -1.2,
+     "max_c": 4.8,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "IN",
+     "product_class": "Biologic",
+     "class": "FREEZE_TERMINAL",
+     "why": "min -1.2C < 0.0C on a 2-8C biologic (SOP-01 \u00a72.2)"
+    },
+    "effective_contract": [
+     "MSA-APOLLO-2025"
+    ],
+    "licence": "ACTIVE (exp 2028-06-30)",
+    "lot": "LOT-NB-1119 RELEASED"
+   },
+   "end": 1796999626.785609,
+   "ms": 0.3
+  },
+  {
+   "span_id": "4755a6f0",
+   "parent": "32162361",
+   "name": "shacl \u00b7 advise_usable",
+   "kind": "guardrail",
+   "start": 1796999626.7856221,
+   "input": {
+    "type": "advise_usable",
+    "shipment_id": "SHP-9009",
+    "account_id": "ACC-012"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R10",
+      "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999626.7857542,
+   "ms": 0.1
+  },
+  {
+   "span_id": "fe4fa65f",
+   "parent": "e0454d63",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999626.785793,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 2,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999626.786127,
+   "ms": 0.3
+  },
+  {
+   "span_id": "1013adef",
+   "parent": "fe4fa65f",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.2",
+   "kind": "retriever",
+   "start": 1796999626.7858582,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.2",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+   },
+   "end": 1796999626.7859788,
+   "ms": 0.1
+  },
+  {
+   "span_id": "6e311a3e",
+   "parent": "fe4fa65f",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.2",
+   "kind": "retriever",
+   "start": 1796999626.785986,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.2",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+   },
+   "end": 1796999626.786099,
+   "ms": 0.1
+  },
+  {
+   "span_id": "58ed98a5",
+   "parent": "e0454d63",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999626.7861319,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 1
+   },
+   "end": 1796999626.7863731,
+   "ms": 0.2
+  },
+  {
+   "span_id": "7d3fe220",
+   "parent": "58ed98a5",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.786189,
+   "input": {
+    "ticket_id": "TKT-2026-1009",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+    "evidence_refs": [
+     "SHP-9009"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00023"
+    }
+   },
+   "end": 1796999626.786348,
+   "ms": 0.2
+  },
+  {
+   "span_id": "378d40f7",
+   "parent": "e0454d63",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999626.786379,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 372,
+    "output_tokens": 267,
+    "cost_usd": 0.000171,
+    "latency_s": 0.0,
+    "live_latency_s": 2.06,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Subject: RE: Cold spike on OphthaVEGF-20 (SHP-9009)\n\nDear Customer,\n\nThank you for your message. We understand the time pressure you are under for this afternoon's injections.\n\nUnfortunately, these vials cannot be used. The logger recorded a minimum of -1.2C, which is below 0.0C for a 2-8C biologic. Under our standard operating procedure, this excursion means the shipment is not cleared, regardless of the duration being shorter than the stability window.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received the case and will decide the final disposition of these vials.\n\nPlease do not wait on these units for today's schedule. We recommend arranging alternative supply for afternoon patients now.\n\nRegards,\nNorthstar Operations Desk",
+   "end": 1796999626.7871811,
+   "ms": 0.8
+  },
+  {
+   "span_id": "a7502c17",
+   "parent": "e0454d63",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999626.78719,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999626.7872949,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1009",
+  "read": {
+   "intents": [
+    "excursion_clearance"
+   ],
+   "shipment_ids": [
+    "SHP-9009"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-108"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "-1.2C",
+    "1.2 hours",
+    "4-hour"
+   ],
+   "question": "Can vials from SHP-9009 with a -1.2C temperature excursion lasting 1.2 hours be used for afternoon eye injections?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2534,
+   "output_tokens": 210,
+   "cost_usd": 0.000358,
+   "latency_s": 0.0,
+   "live_latency_s": 1.8,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-01 v3.2 \u00a72.2",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+    },
+    {
+     "cite": "SOP-01 \u00a72.2",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1009",
+   "disposition": "BLOCKED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Advise the product is usable",
+     "params": {
+      "type": "advise_usable",
+      "shipment_id": "SHP-9009",
+      "account_id": "ACC-012"
+     },
+     "violations": [
+      {
+       "rule": "R10",
+       "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "excursion": {
+      "sensor_status": "FREEZE_BREACH",
+      "prior_hours": 0.0,
+      "current_leg_hours": 1.2,
+      "cumulative_hours": 1.2,
+      "budget_hours": 4.0,
+      "min_c": -1.2,
+      "max_c": 4.8,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "IN",
+      "product_class": "Biologic",
+      "class": "FREEZE_TERMINAL",
+      "why": "min -1.2C < 0.0C on a 2-8C biologic (SOP-01 \u00a72.2)"
+     }
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence": [
+      "SHP-9009"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "excursion",
+     "text": "Not cleared: min -1.2C < 0.0C on a 2-8C biologic (SOP-01 \u00a72.2). Keep the units quarantined and do not administer; QA decides disposition.",
+     "source": "SOP-01 v3.2 \u00a72, SOP-06 \u00a72"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9009": {
+     "shipment": {
+      "shipment_id": "SHP-9009",
+      "account_id": "ACC-012",
+      "product_id": "PRD-108",
+      "lot_id": "LOT-NB-1119",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 4.0,
+      "order_value_usd": 7800.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9009"
+     },
+     "account": {
+      "account_id": "ACC-012",
+      "account_name": "Apollo Hyderabad Jubilee Hills",
+      "parent_account_id": "ACC-001",
+      "tier": "Platinum",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-06-30",
+      "account_status": "ACTIVE",
+      "contract_ref": "INHERIT_PARENT"
+     },
+     "effective_contract": [
+      "MSA-APOLLO-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-1119",
+      "product_id": "PRD-108",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-05-31",
+      "usable_qty": 35.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Ophthalmic biologic; tight 4h budget."
+     },
+     "product": {
+      "product_id": "PRD-108",
+      "product_name": "OphthaVEGF-20 Microvial",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 4.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "FREEZE_BREACH",
+      "prior_hours": 0.0,
+      "current_leg_hours": 1.2,
+      "cumulative_hours": 1.2,
+      "budget_hours": 4.0,
+      "min_c": -1.2,
+      "max_c": 4.8,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "IN",
+      "product_class": "Biologic",
+      "class": "FREEZE_TERMINAL",
+      "why": "min -1.2C < 0.0C on a 2-8C biologic (SOP-01 \u00a72.2)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1009",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence_refs": [
+      "SHP-9009"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00023"
+     }
+    }
+   }
+  ],
+  "reply": "Subject: RE: Cold spike on OphthaVEGF-20 (SHP-9009)\n\nDear Customer,\n\nThank you for your message. We understand the time pressure you are under for this afternoon's injections.\n\nUnfortunately, these vials cannot be used. The logger recorded a minimum of -1.2C, which is below 0.0C for a 2-8C biologic. Under our standard operating procedure, this excursion means the shipment is not cleared, regardless of the duration being shorter than the stability window.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received the case and will decide the final disposition of these vials.\n\nPlease do not wait on these units for today's schedule. We recommend arranging alternative supply for afternoon patients now.\n\nRegards,\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 372,
+   "output_tokens": 267,
+   "cost_usd": 0.000171,
+   "latency_s": 0.0,
+   "live_latency_s": 2.06,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.08,
+   "live_latency_s": 3.94,
+   "cost_usd": 0.000529,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

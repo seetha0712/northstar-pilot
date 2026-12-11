@@ -32,7 +32,8 @@ def call(kind, system, user, output_model=None, max_tokens=2000):
     path = CACHE_DIR / f"{kind}-{key}.json"
     if path.exists():
         rec = json.loads(path.read_text())
-        meta = {**rec["meta"], "cached": True, "latency_s": 0.0}
+        meta = {**rec["meta"], "cached": True, "latency_s": 0.0,
+                "live_latency_s": rec["meta"].get("latency_s", 0.0)}
         out = output_model.model_validate(rec["output"]) if output_model else rec["output"]
         return out, meta
     if not available():

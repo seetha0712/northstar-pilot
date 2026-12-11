@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 573,
+  "output_tokens": 388,
+  "cost_usd": 0.000251,
+  "latency_s": 2.48
+ },
+ "output": "Subject: RE: URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)\n\nDear Customer,\n\nThank you for contacting us urgently. We understand you have oncology patients scheduled tomorrow morning, and we are treating this as a priority.\n\nShipment SHP-9001 contains lot NB-4419, which is under a Class II recall and legal freeze. Please quarantine all delivered units immediately and do not administer them to any patient.\n\nYour request has been handled as follows:\n- Credit memo for $18,500: prepared and awaiting Dual sign-off (required for amounts over $15,000).\n- Replacement of 10 units of OncoMab-400 from lot NB-4420: prepared and awaiting Ops Team Lead sign-off (required for amounts over $5,000). Replacement can only ship from a clean lot after Quality Assurance logs the recall return.\n\nYour case has been passed to our Quality Assurance recall desk, the authorised approver for this matter. A QA Recall Remediation specialist will contact you directly with next steps. The recall has also been logged for regulatory follow-up.\n\nNorthstar Operations Desk"
+}

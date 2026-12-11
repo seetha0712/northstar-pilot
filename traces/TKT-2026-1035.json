@@ -1,0 +1,324 @@
+{
+ "trace_id": "75a32dc7e5ae4e05",
+ "ticket_id": "TKT-2026-1035",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/747a44d5a49897c4426e841f5792fbd7",
+ "spans": [
+  {
+   "span_id": "194b2729",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999644.012023,
+   "input": {
+    "subject": "Need replacement check for CardioMab-50 at Frankfurt hub",
+    "body": "Before we place an urgent order for 10 units of CardioMab-50 (PRD-104) from EU-FRA, is there any released stock available there right now?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1035",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.01,
+     "live_latency_s": 3.7,
+     "cost_usd": 0.000467,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999644.254522,
+   "ms": 242.5
+  },
+  {
+   "span_id": "aa248631",
+   "parent": "194b2729",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999644.012487,
+   "input": {
+    "sender": "pharmacy@charite-virchow.de",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999644.0128598,
+   "ms": 0.4
+  },
+  {
+   "span_id": "8e9fd382",
+   "parent": "194b2729",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999644.012892,
+   "input": {
+    "subject": "Need replacement check for CardioMab-50 at Frankfurt hub",
+    "body": "Before we place an urgent order for 10 units of CardioMab-50 (PRD-104) from EU-FRA, is there any released stock available there right now?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2510,
+    "output_tokens": 148,
+    "cost_usd": 0.000325,
+    "latency_s": 0.0,
+    "live_latency_s": 1.84,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "stock_check",
+     "reship_request"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-104"
+    ],
+    "hub": "EU-FRA",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": 10,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "10 units"
+    ],
+    "question": null
+   },
+   "end": 1796999644.01492,
+   "ms": 2.0
+  },
+  {
+   "span_id": "46a7db58",
+   "parent": "194b2729",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999644.0149639,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": []
+   },
+   "end": 1796999644.015237,
+   "ms": 0.3
+  },
+  {
+   "span_id": "5d02fc2f",
+   "parent": "194b2729",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999644.015254,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999644.015779,
+   "ms": 0.5
+  },
+  {
+   "span_id": "4bf95bbc",
+   "parent": "194b2729",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999644.015796,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 1,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999644.016611,
+   "ms": 0.8
+  },
+  {
+   "span_id": "91a038e8",
+   "parent": "4bf95bbc",
+   "name": "retrieve \u00b7 SOP-05 \u00a71",
+   "kind": "retriever",
+   "start": 1796999644.015965,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-05 \u00a71",
+    "found": true,
+    "doc_id": "SOP-05",
+    "version": "3.0",
+    "file": "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+    "status": "CURRENT",
+    "passage": "## 1. Lot Status Definitions (WMS) - **`RELEASED`:** Passed QA release testing; eligible for dispatch (subject to expiry). - **`QUARANTINE`:** Placed under QA investigation hold. **Cannot be dispatched, reshipped, or promised to customers.** - **`RECALL`:** Active regulatory recall (FDA/EMA/CDSCO). **Total lock.** Every affected customer must receive a Recall Quarantine Notice; no standard reshipment from that lot and no standard credit memo. - **`EXPIRED`:** Past shelf life; locked for destruction."
+   },
+   "end": 1796999644.016535,
+   "ms": 0.6
+  },
+  {
+   "span_id": "7f2cd35b",
+   "parent": "194b2729",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999644.0166242,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999644.016823,
+   "ms": 0.2
+  },
+  {
+   "span_id": "541be501",
+   "parent": "194b2729",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999644.0168362,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 357,
+    "output_tokens": 212,
+    "cost_usd": 0.000142,
+    "latency_s": 0.0,
+    "live_latency_s": 1.85,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Thank you for reaching out before placing the order.\n\nWe checked CardioMab-50 IV Concentrate (PRD-104) at our Frankfurt hub (EU-FRA). There are currently no released, usable units available there, so we cannot confirm stock for your urgent order of 10 units from that location. The only lot at the hub, LOT-NB-1114, is in quarantine, and quarantined stock cannot be promised for dispatch.\n\nWe recommend holding the order until the operations desk confirms any change in status. If you would like, we can check whether another location holds released stock, and the desk will confirm the options and timing with you.\n\nNorthstar Operations Desk",
+   "end": 1796999644.017993,
+   "ms": 1.2
+  },
+  {
+   "span_id": "e903d743",
+   "parent": "194b2729",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999644.0180092,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999644.018209,
+   "ms": 0.2
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1035",
+  "read": {
+   "intents": [
+    "stock_check",
+    "reship_request"
+   ],
+   "shipment_ids": [],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-104"
+   ],
+   "hub": "EU-FRA",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": 10,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "10 units"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2510,
+   "output_tokens": 148,
+   "cost_usd": 0.000325,
+   "latency_s": 0.0,
+   "live_latency_s": 1.84,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-05 \u00a71",
+     "found": true,
+     "doc_id": "SOP-05",
+     "version": "3.0",
+     "file": "SOP-05_Batch_Recall_and_Quarantine_Protocol.md",
+     "status": "CURRENT",
+     "passage": "## 1. Lot Status Definitions (WMS) - **`RELEASED`:** Passed QA release testing; eligible for dispatch (subject to expiry). - **`QUARANTINE`:** Placed under QA investigation hold. **Cannot be dispatched, reshipped, or promised to customers.** - **`RECALL`:** Active regulatory recall (FDA/EMA/CDSCO). **Total lock.** Every affected customer must receive a Recall Quarantine Notice; no standard reshipment from that lot and no standard credit memo. - **`EXPIRED`:** Past shelf life; locked for destruction."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1035",
+   "disposition": "ANSWERED",
+   "region": "EU",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "stock",
+     "text": "CardioMab-50 IV Concentrate (PRD-104) at EU-FRA: 0 released, usable units. Not available: LOT-NB-1114 (QUARANTINE) - quarantined/recalled stock is never promised (SOP-05 \u00a71).",
+     "source": "inventory_lots.csv, SOP-05 \u00a71"
+    }
+   ],
+   "flags": [],
+   "facts": {}
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Thank you for reaching out before placing the order.\n\nWe checked CardioMab-50 IV Concentrate (PRD-104) at our Frankfurt hub (EU-FRA). There are currently no released, usable units available there, so we cannot confirm stock for your urgent order of 10 units from that location. The only lot at the hub, LOT-NB-1114, is in quarantine, and quarantined stock cannot be promised for dispatch.\n\nWe recommend holding the order until the operations desk confirms any change in status. If you would like, we can check whether another location holds released stock, and the desk will confirm the options and timing with you.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 357,
+   "output_tokens": 212,
+   "cost_usd": 0.000142,
+   "latency_s": 0.0,
+   "live_latency_s": 1.85,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.01,
+   "live_latency_s": 3.7,
+   "cost_usd": 0.000467,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

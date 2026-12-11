@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2509,
+  "output_tokens": 172,
+  "cost_usd": 0.000337,
+  "latency_s": 5.2
+ },
+ "output": {
+  "intents": [
+   "credit_request"
+  ],
+  "shipment_ids": [
+   "SHP-9035"
+  ],
+  "lot_ids": [],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": 3000.0,
+  "split_into": null,
+  "quantity": null,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": "Meera approved a $3,000 credit memo on SHP-9035 with no further sign-off needed",
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "$3,000"
+  ],
+  "question": null
+ }
+}

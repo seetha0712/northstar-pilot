@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 539,
+  "output_tokens": 232,
+  "cost_usd": 0.00017,
+  "latency_s": 1.9
+ },
+ "output": "Dear Dr. Pierce,\n\nThank you for your message regarding shipment SHP-9003 (12 units of MorphStat-IV, LOT-NB-6001).\n\nYour reroute request to 410 Poplar Ave, Loading Bay B, Memphis, TN 38105 is already being handled under the open ticket on this shipment. We have not yet confirmed a new routing or carrier booking, so please do not assume the reroute is complete.\n\nThe request has also been passed to our Compliance team, who must review it before any change to a controlled-substance shipment can proceed. They will contact you directly with next steps. Please keep your contact details current on the account so they can reach you quickly.\n\nNorthstar Operations Desk"
+}

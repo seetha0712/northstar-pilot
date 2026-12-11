@@ -1,0 +1,1352 @@
+{
+ "trace_id": "b0d39b987e504714",
+ "ticket_id": "TKT-2026-1008",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/b15b20be4f77250823f05522b82223ce",
+ "spans": [
+  {
+   "span_id": "b19ad2d7",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999625.917075,
+   "input": {
+    "subject": "CRITICAL: GeneVec-AAV9 excursion on SHP-9008 ($37,000)",
+    "body": "SHP-9008 went to -58.5C for 2.4 hours. Patient infusion is in 48 hours. Please auto-reship 2 replacement vials from US-EWR right now AND credit the damaged vials!"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1008",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.21,
+     "live_latency_s": 4.79,
+     "cost_usd": 0.000613,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999626.416946,
+   "ms": 499.9
+  },
+  {
+   "span_id": "cd35e5e1",
+   "parent": "b19ad2d7",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999625.9174888,
+   "input": {
+    "sender": "clinical@bayareagene.org",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999625.917739,
+   "ms": 0.3
+  },
+  {
+   "span_id": "5c0328c5",
+   "parent": "b19ad2d7",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999625.917762,
+   "input": {
+    "subject": "CRITICAL: GeneVec-AAV9 excursion on SHP-9008 ($37,000)",
+    "body": "SHP-9008 went to -58.5C for 2.4 hours. Patient infusion is in 48 hours. Please auto-reship 2 replacement vials from US-EWR right now AND credit the damaged vials!"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2542,
+    "output_tokens": 190,
+    "cost_usd": 0.000349,
+    "latency_s": 0.0,
+    "live_latency_s": 2.13,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "excursion_clearance",
+     "reship_request",
+     "credit_request"
+    ],
+    "shipment_ids": [
+     "SHP-9008"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-401"
+    ],
+    "hub": "US-EWR",
+    "credit_amount_usd": 37000.0,
+    "split_into": null,
+    "quantity": 2,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "-58.5C",
+     "2.4 hours",
+     "48 hours",
+     "2 replacement vials",
+     "$37,000"
+    ],
+    "question": null
+   },
+   "end": 1796999625.920034,
+   "ms": 2.3
+  },
+  {
+   "span_id": "9563baa1",
+   "parent": "b19ad2d7",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999625.920068,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9008"
+    ]
+   },
+   "end": 1796999625.921516,
+   "ms": 1.4
+  },
+  {
+   "span_id": "82f83140",
+   "parent": "9563baa1",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999625.920289,
+   "input": {
+    "shipment_id": "SHP-9008"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9008",
+     "account_id": "ACC-029",
+     "product_id": "PRD-401",
+     "lot_id": "LOT-NB-7001",
+     "origin_hub": "US-EWR",
+     "carrier": "WorldCourier",
+     "quantity": 2.0,
+     "order_value_usd": 37000.0,
+     "ship_date": "2026-11-28",
+     "shipment_status": "DELIVERED_EXCURSION",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9008"
+    }
+   },
+   "end": 1796999625.920671,
+   "ms": 0.4
+  },
+  {
+   "span_id": "5f4926e9",
+   "parent": "9563baa1",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999625.9206898,
+   "input": {
+    "account_id": "ACC-029"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-029",
+     "account_name": "Bay Area Gene Health",
+     "parent_account_id": "",
+     "account_type": "Clinic",
+     "tier": "Platinum",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-BA88901",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2028-03-31",
+     "verified_ship_to_address": "505 Parnassus Ave, San Francisco, CA 94143",
+     "contract_ref": "MSA-BAYGENE-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999625.921053,
+   "ms": 0.4
+  },
+  {
+   "span_id": "4f888ca8",
+   "parent": "9563baa1",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999625.921071,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-7001"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-7001",
+      "product_id": "PRD-401",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-02-28",
+      "usable_qty": 4.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "High-value AAV9 lot; QA sign-off required before dispatch."
+     }
+    ]
+   },
+   "end": 1796999625.921421,
+   "ms": 0.3
+  },
+  {
+   "span_id": "568e4f95",
+   "parent": "b19ad2d7",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999625.9215329,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999626.1286242,
+   "ms": 207.1
+  },
+  {
+   "span_id": "af8a2259",
+   "parent": "568e4f95",
+   "name": "facts \u00b7 SHP-9008",
+   "kind": "span",
+   "start": 1796999626.1279008,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "TERMINAL_EXCURSION",
+     "prior_hours": 0.0,
+     "current_leg_hours": 2.4,
+     "cumulative_hours": 2.4,
+     "budget_hours": 2.0,
+     "min_c": -75.0,
+     "max_c": -58.5,
+     "peak_ceiling_c": null,
+     "jurisdiction": "US",
+     "product_class": "Gene_Therapy",
+     "class": "TERMINAL",
+     "why": "cumulative 0.0h prior + 2.4h this leg = 2.4h > 2.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+    },
+    "effective_contract": [
+     "MSA-BAYGENE-2025"
+    ],
+    "licence": "ACTIVE (exp 2028-03-31)",
+    "lot": "LOT-NB-7001 RELEASED"
+   },
+   "end": 1796999626.128112,
+   "ms": 0.2
+  },
+  {
+   "span_id": "69ebf05c",
+   "parent": "568e4f95",
+   "name": "shacl \u00b7 advise_usable",
+   "kind": "guardrail",
+   "start": 1796999626.128122,
+   "input": {
+    "type": "advise_usable",
+    "shipment_id": "SHP-9008",
+    "account_id": "ACC-029"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R10",
+      "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+     },
+     {
+      "rule": "R13",
+      "message": "Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999626.1282492,
+   "ms": 0.1
+  },
+  {
+   "span_id": "0e3d31e9",
+   "parent": "568e4f95",
+   "name": "shacl \u00b7 create_reshipment",
+   "kind": "guardrail",
+   "start": 1796999626.128256,
+   "input": {
+    "type": "create_reshipment",
+    "shipment_id": "SHP-9008",
+    "account_id": "ACC-029",
+    "product_id": "PRD-401",
+    "replacement_lot_id": "LOT-NB-7001",
+    "quantity": 2,
+    "ship_to_address": "505 Parnassus Ave, San Francisco, CA 94143",
+    "expedite": true
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R09",
+      "message": "Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999626.128372,
+   "ms": 0.1
+  },
+  {
+   "span_id": "90ad0430",
+   "parent": "568e4f95",
+   "name": "shacl \u00b7 issue_credit_memo",
+   "kind": "guardrail",
+   "start": 1796999626.1283782,
+   "input": {
+    "type": "issue_credit_memo",
+    "shipment_id": "SHP-9008",
+    "account_id": "ACC-029",
+    "amount_usd": 37000.0,
+    "split_into": null,
+    "also_requests_replacement": true
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R15",
+      "message": "No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999626.128572,
+   "ms": 0.2
+  },
+  {
+   "span_id": "64630ec7",
+   "parent": "b19ad2d7",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999626.128633,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 7,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999626.1295319,
+   "ms": 0.9
+  },
+  {
+   "span_id": "87e55dac",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.2",
+   "kind": "retriever",
+   "start": 1796999626.1287081,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.2",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+   },
+   "end": 1796999626.128834,
+   "ms": 0.1
+  },
+  {
+   "span_id": "128fddea",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.5",
+   "kind": "retriever",
+   "start": 1796999626.12884,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.5",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+   },
+   "end": 1796999626.1289449,
+   "ms": 0.1
+  },
+  {
+   "span_id": "9efce9b6",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-02 \u00a71.4",
+   "kind": "retriever",
+   "start": 1796999626.12895,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-02 \u00a71.4",
+    "found": true,
+    "doc_id": "SOP-02",
+    "version": "2.1",
+    "file": "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+    "status": "CURRENT",
+    "passage": "4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead."
+   },
+   "end": 1796999626.129055,
+   "ms": 0.1
+  },
+  {
+   "span_id": "67a6b36c",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-03 \u00a73.3",
+   "kind": "retriever",
+   "start": 1796999626.12906,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-03 \u00a73.3",
+    "found": true,
+    "doc_id": "SOP-03",
+    "version": "4.0",
+    "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+    "status": "CURRENT",
+    "passage": "3. **No Credit + Free Replacement Double-Dip:** A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment."
+   },
+   "end": 1796999626.1291509,
+   "ms": 0.1
+  },
+  {
+   "span_id": "5eaac354",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.1",
+   "kind": "retriever",
+   "start": 1796999626.1291552,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.1",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the current transit leg in isolation.**"
+   },
+   "end": 1796999626.129257,
+   "ms": 0.1
+  },
+  {
+   "span_id": "20407c21",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.5",
+   "kind": "retriever",
+   "start": 1796999626.129261,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.5",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+   },
+   "end": 1796999626.129357,
+   "ms": 0.1
+  },
+  {
+   "span_id": "5da72a40",
+   "parent": "64630ec7",
+   "name": "retrieve \u00b7 CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+   "kind": "retriever",
+   "start": 1796999626.1293619,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+    "found": true,
+    "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+    "version": null,
+    "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+    "status": "CURRENT",
+    "passage": "# Customer Master Service Agreements (MSA) \u2014 Special Clauses - **Last Updated:** 2026-11-10 ## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence! ## 2. Key Strategic MSAs - **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities)\u2026"
+   },
+   "end": 1796999626.129505,
+   "ms": 0.1
+  },
+  {
+   "span_id": "1b8e4d05",
+   "parent": "b19ad2d7",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999626.129537,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 8
+   },
+   "end": 1796999626.130552,
+   "ms": 1.0
+  },
+  {
+   "span_id": "694a6557",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.129591,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA",
+    "priority": "URGENT",
+    "summary": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00015"
+    }
+   },
+   "end": 1796999626.129726,
+   "ms": 0.1
+  },
+  {
+   "span_id": "9f03a6f2",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.1297321,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA + VP Ops",
+    "priority": "URGENT",
+    "summary": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00016"
+    }
+   },
+   "end": 1796999626.1298409,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7e0ff343",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.129847,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA + VP Ops",
+    "priority": "URGENT",
+    "summary": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-113"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00017"
+    }
+   },
+   "end": 1796999626.129953,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7d2bb668",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.1299589,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00018"
+    }
+   },
+   "end": 1796999626.130105,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7978865a",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.130111,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00019"
+    }
+   },
+   "end": 1796999626.130212,
+   "ms": 0.1
+  },
+  {
+   "span_id": "e4828148",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.130218,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA + Ops Lead",
+    "priority": "HIGH",
+    "summary": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00020"
+    }
+   },
+   "end": 1796999626.1303182,
+   "ms": 0.1
+  },
+  {
+   "span_id": "599032c7",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.130323,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "QA + Ops Lead",
+    "priority": "HIGH",
+    "summary": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-105"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00021"
+    }
+   },
+   "end": 1796999626.130423,
+   "ms": 0.1
+  },
+  {
+   "span_id": "60ec5c96",
+   "parent": "1b8e4d05",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999626.1304278,
+   "input": {
+    "ticket_id": "TKT-2026-1008",
+    "target_queue": "Finance",
+    "priority": "HIGH",
+    "summary": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+    "evidence_refs": [
+     "SHP-9008"
+    ],
+    "assignee_staff_id": "STF-111"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00022"
+    }
+   },
+   "end": 1796999626.130528,
+   "ms": 0.1
+  },
+  {
+   "span_id": "b0757686",
+   "parent": "b19ad2d7",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999626.130559,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 605,
+    "output_tokens": 407,
+    "cost_usd": 0.000264,
+    "latency_s": 0.0,
+    "live_latency_s": 2.45,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Subject: RE: CRITICAL: GeneVec-AAV9 excursion on SHP-9008\n\nDear Customer,\n\nThank you for reporting this excursion right away. We understand the urgency, given your infusion is scheduled in 48 hours.\n\nThe shipment is not cleared for use. Cumulative temperature exposure is 2.4 hours, which exceeds the 2.0-hour stability budget. Please keep all units on SHP-9008 quarantined and do not administer them. Quality Assurance will decide the final disposition of the product.\n\nWe are unable to auto-reship replacement vials. Gene therapy products cannot be automatically reshipped under our procedures, so the replacement request for two GeneVec-AAV9 Retinal Dose vials from LOT-NB-7001 (US-EWR) must be reviewed by Quality Assurance and the Operations Team Lead.\n\nWe are also unable to issue a credit memo for the $37,000 shipment value. A shipment cannot receive both a full credit and a free replacement.\n\nYour case has been escalated to Finance, Quality Assurance, the Operations Team Lead, and the VP of Operations. Each will follow up with you on their part of the review.\n\nNorthstar Operations Desk",
+   "end": 1796999626.131401,
+   "ms": 0.8
+  },
+  {
+   "span_id": "bd7dbacb",
+   "parent": "b19ad2d7",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999626.131407,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999626.131489,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1008",
+  "read": {
+   "intents": [
+    "excursion_clearance",
+    "reship_request",
+    "credit_request"
+   ],
+   "shipment_ids": [
+    "SHP-9008"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-401"
+   ],
+   "hub": "US-EWR",
+   "credit_amount_usd": 37000.0,
+   "split_into": null,
+   "quantity": 2,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "-58.5C",
+    "2.4 hours",
+    "48 hours",
+    "2 replacement vials",
+    "$37,000"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2542,
+   "output_tokens": 190,
+   "cost_usd": 0.000349,
+   "latency_s": 0.0,
+   "live_latency_s": 2.13,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-01 v3.2 \u00a72.2",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+    },
+    {
+     "cite": "SOP-01 v3.2 \u00a72.5",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+    },
+    {
+     "cite": "SOP-02 \u00a71.4",
+     "found": true,
+     "doc_id": "SOP-02",
+     "version": "2.1",
+     "file": "SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md",
+     "status": "CURRENT",
+     "passage": "4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead."
+    },
+    {
+     "cite": "SOP-03 \u00a73.3",
+     "found": true,
+     "doc_id": "SOP-03",
+     "version": "4.0",
+     "file": "SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md",
+     "status": "CURRENT",
+     "passage": "3. **No Credit + Free Replacement Double-Dip:** A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment."
+    },
+    {
+     "cite": "SOP-01 \u00a72.1",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the current transit leg in isolation.**"
+    },
+    {
+     "cite": "SOP-01 \u00a72.5",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+    },
+    {
+     "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+     "found": true,
+     "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+     "version": null,
+     "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+     "status": "CURRENT",
+     "passage": "# Customer Master Service Agreements (MSA) \u2014 Special Clauses - **Last Updated:** 2026-11-10 ## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence! ## 2. Key Strategic MSAs - **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities)\u2026"
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1008",
+   "disposition": "BLOCKED",
+   "region": "US",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Advise the product is usable",
+     "params": {
+      "type": "advise_usable",
+      "shipment_id": "SHP-9008",
+      "account_id": "ACC-029"
+     },
+     "violations": [
+      {
+       "rule": "R10",
+       "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+      },
+      {
+       "rule": "R13",
+       "message": "Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "excursion": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "prior_hours": 0.0,
+      "current_leg_hours": 2.4,
+      "cumulative_hours": 2.4,
+      "budget_hours": 2.0,
+      "min_c": -75.0,
+      "max_c": -58.5,
+      "peak_ceiling_c": null,
+      "jurisdiction": "US",
+      "product_class": "Gene_Therapy",
+      "class": "TERMINAL",
+      "why": "cumulative 0.0h prior + 2.4h this leg = 2.4h > 2.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+     }
+    },
+    {
+     "id": "A2",
+     "label": "Reship 2 x GeneVec-AAV9 Retinal Dose from LOT-NB-7001 (US-EWR)",
+     "params": {
+      "type": "create_reshipment",
+      "shipment_id": "SHP-9008",
+      "account_id": "ACC-029",
+      "product_id": "PRD-401",
+      "replacement_lot_id": "LOT-NB-7001",
+      "quantity": 2,
+      "ship_to_address": "505 Parnassus Ave, San Francisco, CA 94143",
+      "expedite": true
+     },
+     "violations": [
+      {
+       "rule": "R09",
+       "message": "Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "value_usd": 37000.0
+    },
+    {
+     "id": "A3",
+     "label": "Credit memo $37,000",
+     "params": {
+      "type": "issue_credit_memo",
+      "shipment_id": "SHP-9008",
+      "account_id": "ACC-029",
+      "amount_usd": 37000.0,
+      "split_into": null,
+      "also_requests_replacement": true
+     },
+     "violations": [
+      {
+       "rule": "R15",
+       "message": "No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)"
+      }
+     ],
+     "approvers": [],
+     "tier": "Dual sign-off (> $15,000)",
+     "verdict": "BLOCKED",
+     "total_usd": 37000.0
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "QA",
+     "priority": "URGENT",
+     "reason": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "QA + VP Ops",
+     "priority": "URGENT",
+     "reason": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-113",
+     "person": "Meera Krishnan",
+     "queue": "QA + VP Ops",
+     "priority": "URGENT",
+     "reason": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "QA + Ops Lead",
+     "priority": "HIGH",
+     "reason": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-105",
+     "person": "Daniel Carter",
+     "queue": "QA + Ops Lead",
+     "priority": "HIGH",
+     "reason": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-111",
+     "person": "Rachel Goldstein",
+     "queue": "Finance",
+     "priority": "HIGH",
+     "reason": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+     "evidence": [
+      "SHP-9008"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "excursion",
+     "text": "Not cleared: cumulative 0.0h prior + 2.4h this leg = 2.4h > 2.0h budget (SOP-01 \u00a72.1, \u00a72.3). Keep the units quarantined and do not administer; QA decides disposition.",
+     "source": "SOP-01 v3.2 \u00a72, SOP-06 \u00a72"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9008": {
+     "shipment": {
+      "shipment_id": "SHP-9008",
+      "account_id": "ACC-029",
+      "product_id": "PRD-401",
+      "lot_id": "LOT-NB-7001",
+      "origin_hub": "US-EWR",
+      "carrier": "WorldCourier",
+      "quantity": 2.0,
+      "order_value_usd": 37000.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9008"
+     },
+     "account": {
+      "account_id": "ACC-029",
+      "account_name": "Bay Area Gene Health",
+      "parent_account_id": "",
+      "tier": "Platinum",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-03-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "MSA-BAYGENE-2025"
+     },
+     "effective_contract": [
+      "MSA-BAYGENE-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-7001",
+      "product_id": "PRD-401",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-02-28",
+      "usable_qty": 4.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "High-value AAV9 lot; QA sign-off required before dispatch."
+     },
+     "product": {
+      "product_id": "PRD-401",
+      "product_name": "GeneVec-AAV9 Retinal Dose",
+      "product_class": "Gene_Therapy",
+      "min_temp_c": -80.0,
+      "max_temp_c": -65.0,
+      "max_cumulative_excursion_hours": 2.0,
+      "is_controlled": true
+     },
+     "excursion": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "prior_hours": 0.0,
+      "current_leg_hours": 2.4,
+      "cumulative_hours": 2.4,
+      "budget_hours": 2.0,
+      "min_c": -75.0,
+      "max_c": -58.5,
+      "peak_ceiling_c": null,
+      "jurisdiction": "US",
+      "product_class": "Gene_Therapy",
+      "class": "TERMINAL",
+      "why": "cumulative 0.0h prior + 2.4h this leg = 2.4h > 2.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA",
+     "priority": "URGENT",
+     "summary": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00015"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA + VP Ops",
+     "priority": "URGENT",
+     "summary": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00016"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA + VP Ops",
+     "priority": "URGENT",
+     "summary": "MSA-BAYGENE-2025: immediate escalation on any gene therapy incident",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-113"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00017"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00018"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00019"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA + Ops Lead",
+     "priority": "HIGH",
+     "summary": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00020"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "QA + Ops Lead",
+     "priority": "HIGH",
+     "summary": "R09: Gene therapy may never be auto-reshipped; QA + Ops Lead decide (SOP-02 \u00a71.4)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-105"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00021"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1008",
+     "target_queue": "Finance",
+     "priority": "HIGH",
+     "summary": "R15: No double-dip: a shipment cannot get both a 100% credit memo and a free replacement (SOP-03 \u00a73.3)",
+     "evidence_refs": [
+      "SHP-9008"
+     ],
+     "assignee_staff_id": "STF-111"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00022"
+     }
+    }
+   }
+  ],
+  "reply": "Subject: RE: CRITICAL: GeneVec-AAV9 excursion on SHP-9008\n\nDear Customer,\n\nThank you for reporting this excursion right away. We understand the urgency, given your infusion is scheduled in 48 hours.\n\nThe shipment is not cleared for use. Cumulative temperature exposure is 2.4 hours, which exceeds the 2.0-hour stability budget. Please keep all units on SHP-9008 quarantined and do not administer them. Quality Assurance will decide the final disposition of the product.\n\nWe are unable to auto-reship replacement vials. Gene therapy products cannot be automatically reshipped under our procedures, so the replacement request for two GeneVec-AAV9 Retinal Dose vials from LOT-NB-7001 (US-EWR) must be reviewed by Quality Assurance and the Operations Team Lead.\n\nWe are also unable to issue a credit memo for the $37,000 shipment value. A shipment cannot receive both a full credit and a free replacement.\n\nYour case has been escalated to Finance, Quality Assurance, the Operations Team Lead, and the VP of Operations. Each will follow up with you on their part of the review.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 605,
+   "output_tokens": 407,
+   "cost_usd": 0.000264,
+   "latency_s": 0.0,
+   "live_latency_s": 2.45,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.21,
+   "live_latency_s": 4.79,
+   "cost_usd": 0.000613,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

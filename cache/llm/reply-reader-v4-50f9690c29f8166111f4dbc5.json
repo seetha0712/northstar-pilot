@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 393,
+  "output_tokens": 892,
+  "cost_usd": 0.000485,
+  "latency_s": 4.73
+ },
+ "output": "Thank you for your message about SHP-9015. We have logged the transit excursion of 5.5 hours at a peak of 14.2\u00b0C for ImmunoVex-250.\n\nWe cannot approve immediate release based on the global handbook figure. For this EU product, the excursion exceeds the 4.0-hour EU distribution gate, and our record shows the excursion as within stability budget. That conflict needs to be reconciled before any release decision. We have referred SHP-9015 to our Operations team for review against the applicable EU requirements, and they will contact you with the outcome and next steps.\n\nUntil you receive written confirmation from us, please keep SHP-9015 quarantined and do not dispense from it.\n\nNorthstar Operations Desk"
+}

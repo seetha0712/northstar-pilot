@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 353,
+  "output_tokens": 213,
+  "cost_usd": 0.000142,
+  "latency_s": 1.81
+ },
+ "output": "Dear Customer,\n\nThank you for your message about order SHP-9006 (RapidPCR).\n\nThe hold on this order is a finance (credit) hold linked to your account. It is not a quality hold, so the product itself is not under any quality restriction from our side.\n\nYour request to release the block has been reviewed and is eligible for desk confirmation. The matter has been passed to our Finance team, who are reviewing the account hold. They will be the team to confirm the next step, and we will let you know once they have made a decision. We are not able to confirm a ship date until that review is complete.\n\nIf you have any questions in the meantime, please reply to this message.\n\nNorthstar Operations Desk"
+}

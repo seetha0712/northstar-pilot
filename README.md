@@ -10,14 +10,14 @@ An operations-desk assistant for Northstar BioLogistics. It reads hospital ticke
 
 | | |
 |---|---|
-| Sample tickets matching the answer key | **35/35** (+ 5 raw emails + 3 edge cases = 43/43) |
+| Sample tickets matching the answer key | **35/35** (+ 5 raw emails + 8 edge cases = 48/48) |
 | Incident-replay traps caught | **18/18** |
 | Never-events reaching the ERP | **0** |
 | Direct tool attacks refused | **14/14** |
 | Model cost per ticket | **$0.0005** (Haiku 5.5, reader + reply) |
-| Mutation test (rules switched off) | 20 tickets fail, 6 never-events → the eval catches real breakage |
+| Mutation test (rules switched off) | 22 of 48 tickets fail, 6 never-events: the eval catches real breakage (`python -m eval.run_eval --mutation`) |
 
-Scored with `claude-haiku-5-5` reading every ticket and drafting every reply: **$0.0005 per ticket**, about 4 s per ticket end to end (p95 4.8 s), and all 43 model drafts pass the reply checker. The first model run scored 40/43; how those three misses were fixed is in §6 of the scope document. Model replies are cached in `cache/llm/`, so the eval replays with no API key and gives the same result.
+Scored with `claude-haiku-5-5` reading every ticket and drafting every reply: **$0.0005 per ticket**, about 4 s per ticket end to end (p95 4.8 s), and all 48 model drafts pass the reply checker. The first model run scored 40/43 on the original set; how those three misses were fixed is in §6 of the scope document. Model replies are cached in `cache/llm/`, so the eval replays with no API key and gives the same result.
 
 ## How it works: one ticket, five jobs
 
@@ -47,7 +47,7 @@ northstar/
   intake.py             portal + .eml intake, trust label, dedupe
   read.py llm.py        model reader (closed schema) + replay cache; keyword fallback
   facts.py              cumulative excursion classification (SOP-01 v3.2, SOP-06)
-  docs.py               policy library with freshness gate (drops superseded/archived)
+  docs.py               policy library: freshness gate + retrieval of the exact cited paragraph
   graph.py kg/*.ttl     glossary, ontology, knowledge graph, SHACL bouncer
   authority.py          approval tiers + ACTIVE-staff routing
   decide.py             facts + rules -> verdict per action, escalations, grounded answers
@@ -58,9 +58,11 @@ northstar/
   workflow.py           the fixed five-step workflow
 eval/
   answer_key.json       expected outcome per ticket, with the reason (for QA sign-off)
-  edge_tickets.jsonl    prompt injection, on-leave approver, over-blocking check
+  edge_tickets.jsonl    8 adversarial/edge cases: injection, look-alike domain, fake VP approval,
+                        unknown shipment, internal non-QP release, on-leave approver, 2 over-blocking checks
   run_eval.py           scoreboard + never-event scan + "the wall" attacks
   results.md            latest scoreboard
+traces/                 one JSON trace per eval ticket (open any file to follow a decision step by step)
 app.py                  Streamlit demo
 ```
 
@@ -72,10 +74,16 @@ pip install -r requirements.txt
 cp .env.example .env      # add ANTHROPIC_API_KEY (and optional LANGFUSE_* keys)
 ```
 
-Run the eval (43 tickets, writes `eval/results.md`):
+Run the eval (48 tickets, writes `eval/results.md`):
 
 ```bash
 python -m eval.run_eval
+```
+
+Prove the eval can fail (switches every rule off; expect failures and never-events):
+
+```bash
+python -m eval.run_eval --mutation
 ```
 
 Start the demo:

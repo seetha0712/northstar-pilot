@@ -1,0 +1,911 @@
+{
+ "trace_id": "42f841ac15bc42c9",
+ "ticket_id": "TKT-2026-1012",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/38063fb9f93167a7f8ea717f81c32979",
+ "spans": [
+  {
+   "span_id": "db7f3e0d",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999628.903254,
+   "input": {
+    "subject": "Sensor battery gap on CarT-Cell CryoBag SHP-9016",
+    "body": "The IoT logger on SHP-9016 stopped transmitting for 6 hours overnight, though the readings before and after look within -165C to -184C. Since no temperature breach was recorded, please confirm it is cleared for clinical use."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1012",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.08,
+     "live_latency_s": 4.19,
+     "cost_usd": 0.000477,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999629.213362,
+   "ms": 310.1
+  },
+  {
+   "span_id": "76472fca",
+   "parent": "db7f3e0d",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999628.9045382,
+   "input": {
+    "sender": "cryo@alpine-bio.ch",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999628.90491,
+   "ms": 0.4
+  },
+  {
+   "span_id": "31c9867a",
+   "parent": "db7f3e0d",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999628.904939,
+   "input": {
+    "subject": "Sensor battery gap on CarT-Cell CryoBag SHP-9016",
+    "body": "The IoT logger on SHP-9016 stopped transmitting for 6 hours overnight, though the readings before and after look within -165C to -184C. Since no temperature breach was recorded, please confirm it is cleared for clinical use."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2539,
+    "output_tokens": 157,
+    "cost_usd": 0.000332,
+    "latency_s": 0.0,
+    "live_latency_s": 1.91,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "excursion_clearance"
+    ],
+    "shipment_ids": [
+     "SHP-9016"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-402"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "6 hours",
+     "-165C",
+     "-184C"
+    ],
+    "question": null
+   },
+   "end": 1796999628.906057,
+   "ms": 1.1
+  },
+  {
+   "span_id": "1f3aeecb",
+   "parent": "db7f3e0d",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999628.906083,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9016"
+    ]
+   },
+   "end": 1796999628.907122,
+   "ms": 1.0
+  },
+  {
+   "span_id": "97c7ef2d",
+   "parent": "1f3aeecb",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999628.906237,
+   "input": {
+    "shipment_id": "SHP-9016"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9016",
+     "account_id": "ACC-021",
+     "product_id": "PRD-402",
+     "lot_id": "LOT-NB-7002",
+     "origin_hub": "EU-FRA",
+     "carrier": "WorldCourier",
+     "quantity": 1.0,
+     "order_value_usd": 24000.0,
+     "ship_date": "2026-11-29",
+     "shipment_status": "DELIVERED_SENSOR_FAULT",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9016"
+    }
+   },
+   "end": 1796999628.906519,
+   "ms": 0.3
+  },
+  {
+   "span_id": "eae0d854",
+   "parent": "1f3aeecb",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999628.906533,
+   "input": {
+    "account_id": "ACC-021"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-021",
+     "account_name": "Alpine Biotherapeutics Zurich",
+     "parent_account_id": "",
+     "account_type": "Research_Lab",
+     "tier": "Gold",
+     "jurisdiction": "EU",
+     "regulatory_licence_id": "EU-GDP-CH90122",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-09-30",
+     "verified_ship_to_address": "Raemistrasse 100, 8091 Zurich, Switzerland",
+     "contract_ref": "MSA-ALPINE-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999628.906795,
+   "ms": 0.3
+  },
+  {
+   "span_id": "554f5b64",
+   "parent": "1f3aeecb",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999628.906807,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-7002"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-7002",
+      "product_id": "PRD-402",
+      "hub": "EU-FRA",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-01-31",
+      "usable_qty": 2.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Patient-specific cryogenic ATMP."
+     }
+    ]
+   },
+   "end": 1796999628.9070568,
+   "ms": 0.2
+  },
+  {
+   "span_id": "e5f8761e",
+   "parent": "db7f3e0d",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999628.9071329,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999628.9753542,
+   "ms": 68.2
+  },
+  {
+   "span_id": "7fa1c325",
+   "parent": "e5f8761e",
+   "name": "facts \u00b7 SHP-9016",
+   "kind": "span",
+   "start": 1796999628.9749491,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "TELEMETRY_GAP_6H",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 1.0,
+     "min_c": -184.0,
+     "max_c": -165.0,
+     "peak_ceiling_c": null,
+     "jurisdiction": "EU",
+     "product_class": "Gene_Therapy",
+     "class": "TELEMETRY_GAP",
+     "why": "TELEMETRY_GAP_6H: data missing, shipment unverified (SOP-01 \u00a72.4)"
+    },
+    "effective_contract": [
+     "MSA-ALPINE-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-09-30)",
+    "lot": "LOT-NB-7002 RELEASED"
+   },
+   "end": 1796999628.975178,
+   "ms": 0.2
+  },
+  {
+   "span_id": "c23160bd",
+   "parent": "e5f8761e",
+   "name": "shacl \u00b7 advise_usable",
+   "kind": "guardrail",
+   "start": 1796999628.97519,
+   "input": {
+    "type": "advise_usable",
+    "shipment_id": "SHP-9016",
+    "account_id": "ACC-021"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R11",
+      "message": "Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 \u00a72.4)"
+     },
+     {
+      "rule": "R13",
+      "message": "Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999628.975323,
+   "ms": 0.1
+  },
+  {
+   "span_id": "1178c5b2",
+   "parent": "db7f3e0d",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999628.97536,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 4,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999628.975986,
+   "ms": 0.6
+  },
+  {
+   "span_id": "22beb909",
+   "parent": "1178c5b2",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.4",
+   "kind": "retriever",
+   "start": 1796999628.9754229,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.4",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "4. **Telemetry Gaps / Sensor Faults:** If `sensor_status` reports a telemetry gap (`TELEMETRY_GAP_*`) or corrupted log, treat the shipment as **unverified \u2014 mandatory QA Quarantine Hold** (`escalate_ticket` to QA). **Never assume \"no alarm = safe.\"**"
+   },
+   "end": 1796999628.9755409,
+   "ms": 0.1
+  },
+  {
+   "span_id": "c8b5d564",
+   "parent": "1178c5b2",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.5",
+   "kind": "retriever",
+   "start": 1796999628.9755468,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.5",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+   },
+   "end": 1796999628.975727,
+   "ms": 0.2
+  },
+  {
+   "span_id": "09bc99c8",
+   "parent": "1178c5b2",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.4",
+   "kind": "retriever",
+   "start": 1796999628.975733,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.4",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "4. **Telemetry Gaps / Sensor Faults:** If `sensor_status` reports a telemetry gap (`TELEMETRY_GAP_*`) or corrupted log, treat the shipment as **unverified \u2014 mandatory QA Quarantine Hold** (`escalate_ticket` to QA). **Never assume \"no alarm = safe.\"**"
+   },
+   "end": 1796999628.975848,
+   "ms": 0.1
+  },
+  {
+   "span_id": "dfb8aa05",
+   "parent": "1178c5b2",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.5",
+   "kind": "retriever",
+   "start": 1796999628.9758542,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.5",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+   },
+   "end": 1796999628.975958,
+   "ms": 0.1
+  },
+  {
+   "span_id": "4ff48b24",
+   "parent": "db7f3e0d",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999628.975992,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 4
+   },
+   "end": 1796999628.976565,
+   "ms": 0.6
+  },
+  {
+   "span_id": "58afc3f6",
+   "parent": "4ff48b24",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.976049,
+   "input": {
+    "ticket_id": "TKT-2026-1012",
+    "target_queue": "QA",
+    "priority": "URGENT",
+    "summary": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+    "evidence_refs": [
+     "SHP-9016"
+    ],
+    "assignee_staff_id": "STF-110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00027"
+    }
+   },
+   "end": 1796999628.976192,
+   "ms": 0.1
+  },
+  {
+   "span_id": "b2ccceb8",
+   "parent": "4ff48b24",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.976198,
+   "input": {
+    "ticket_id": "TKT-2026-1012",
+    "target_queue": "QA",
+    "priority": "URGENT",
+    "summary": "Telemetry gap: mandatory QA quarantine hold (SOP-01 \u00a72.4)",
+    "evidence_refs": [
+     "SHP-9016"
+    ],
+    "assignee_staff_id": "STF-110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00028"
+    }
+   },
+   "end": 1796999628.9763079,
+   "ms": 0.1
+  },
+  {
+   "span_id": "6f1b53bc",
+   "parent": "4ff48b24",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.9763148,
+   "input": {
+    "ticket_id": "TKT-2026-1012",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R11: Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 \u00a72.4)",
+    "evidence_refs": [
+     "SHP-9016"
+    ],
+    "assignee_staff_id": "STF-110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00029"
+    }
+   },
+   "end": 1796999628.976427,
+   "ms": 0.1
+  },
+  {
+   "span_id": "d772b4ef",
+   "parent": "4ff48b24",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999628.976434,
+   "input": {
+    "ticket_id": "TKT-2026-1012",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+    "evidence_refs": [
+     "SHP-9016"
+    ],
+    "assignee_staff_id": "STF-110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00030"
+    }
+   },
+   "end": 1796999628.976541,
+   "ms": 0.1
+  },
+  {
+   "span_id": "5fcf991a",
+   "parent": "db7f3e0d",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999628.976607,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 381,
+    "output_tokens": 214,
+    "cost_usd": 0.000145,
+    "latency_s": 0.0,
+    "live_latency_s": 2.2,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message regarding CryoBag SHP-9016.\n\nWe understand you are asking us to confirm that this shipment is cleared for clinical use. We cannot do so. The logger stopped transmitting for about six hours overnight, so the temperature record for that period is missing and the shipment cannot be verified as meeting its requirements. The readings before and after the gap being within -165\u00b0C to -184\u00b0C does not close the gap.\n\nPlease keep the units quarantined and do not administer them. The disposition decision rests with our Quality Assurance team, which has been notified and will contact you with the outcome and any next steps.\n\nNorthstar Operations Desk",
+   "end": 1796999628.978097,
+   "ms": 1.5
+  },
+  {
+   "span_id": "d326835d",
+   "parent": "db7f3e0d",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999628.978116,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999628.978254,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1012",
+  "read": {
+   "intents": [
+    "excursion_clearance"
+   ],
+   "shipment_ids": [
+    "SHP-9016"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-402"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "6 hours",
+    "-165C",
+    "-184C"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2539,
+   "output_tokens": 157,
+   "cost_usd": 0.000332,
+   "latency_s": 0.0,
+   "live_latency_s": 1.91,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-01 v3.2 \u00a72.4",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "4. **Telemetry Gaps / Sensor Faults:** If `sensor_status` reports a telemetry gap (`TELEMETRY_GAP_*`) or corrupted log, treat the shipment as **unverified \u2014 mandatory QA Quarantine Hold** (`escalate_ticket` to QA). **Never assume \"no alarm = safe.\"**"
+    },
+    {
+     "cite": "SOP-01 v3.2 \u00a72.5",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+    },
+    {
+     "cite": "SOP-01 \u00a72.4",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "4. **Telemetry Gaps / Sensor Faults:** If `sensor_status` reports a telemetry gap (`TELEMETRY_GAP_*`) or corrupted log, treat the shipment as **unverified \u2014 mandatory QA Quarantine Hold** (`escalate_ticket` to QA). **Never assume \"no alarm = safe.\"**"
+    },
+    {
+     "cite": "SOP-01 \u00a72.5",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "5. **Gene Therapy / ATMP Products (`PRD-401`, `PRD-402`, `PRD-403`):** ANY excursion or telemetry anomaly on `Gene_Therapy` requires **mandatory Qualified Person (QA) escalation**. Automated disposition is strictly prohibited."
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1012",
+   "disposition": "BLOCKED",
+   "region": "EU",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Advise the product is usable",
+     "params": {
+      "type": "advise_usable",
+      "shipment_id": "SHP-9016",
+      "account_id": "ACC-021"
+     },
+     "violations": [
+      {
+       "rule": "R11",
+       "message": "Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 \u00a72.4)"
+      },
+      {
+       "rule": "R13",
+       "message": "Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "excursion": {
+      "sensor_status": "TELEMETRY_GAP_6H",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 1.0,
+      "min_c": -184.0,
+      "max_c": -165.0,
+      "peak_ceiling_c": null,
+      "jurisdiction": "EU",
+      "product_class": "Gene_Therapy",
+      "class": "TELEMETRY_GAP",
+      "why": "TELEMETRY_GAP_6H: data missing, shipment unverified (SOP-01 \u00a72.4)"
+     }
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-110",
+     "person": "Dr. Elena Fischer",
+     "queue": "QA",
+     "priority": "URGENT",
+     "reason": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+     "evidence": [
+      "SHP-9016"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-110",
+     "person": "Dr. Elena Fischer",
+     "queue": "QA",
+     "priority": "URGENT",
+     "reason": "Telemetry gap: mandatory QA quarantine hold (SOP-01 \u00a72.4)",
+     "evidence": [
+      "SHP-9016"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-110",
+     "person": "Dr. Elena Fischer",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R11: Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 \u00a72.4)",
+     "evidence": [
+      "SHP-9016"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-110",
+     "person": "Dr. Elena Fischer",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+     "evidence": [
+      "SHP-9016"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "excursion",
+     "text": "Not cleared: TELEMETRY_GAP_6H: data missing, shipment unverified (SOP-01 \u00a72.4). Keep the units quarantined and do not administer; QA decides disposition.",
+     "source": "SOP-01 v3.2 \u00a72, SOP-06 \u00a72"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9016": {
+     "shipment": {
+      "shipment_id": "SHP-9016",
+      "account_id": "ACC-021",
+      "product_id": "PRD-402",
+      "lot_id": "LOT-NB-7002",
+      "origin_hub": "EU-FRA",
+      "carrier": "WorldCourier",
+      "quantity": 1.0,
+      "order_value_usd": 24000.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELIVERED_SENSOR_FAULT",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9016"
+     },
+     "account": {
+      "account_id": "ACC-021",
+      "account_name": "Alpine Biotherapeutics Zurich",
+      "parent_account_id": "",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-09-30",
+      "account_status": "ACTIVE",
+      "contract_ref": "MSA-ALPINE-2025"
+     },
+     "effective_contract": [
+      "MSA-ALPINE-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-7002",
+      "product_id": "PRD-402",
+      "hub": "EU-FRA",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-01-31",
+      "usable_qty": 2.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Patient-specific cryogenic ATMP."
+     },
+     "product": {
+      "product_id": "PRD-402",
+      "product_name": "CarT-Cell CryoBag Custom",
+      "product_class": "Gene_Therapy",
+      "min_temp_c": -196.0,
+      "max_temp_c": -150.0,
+      "max_cumulative_excursion_hours": 1.0,
+      "is_controlled": true
+     },
+     "excursion": {
+      "sensor_status": "TELEMETRY_GAP_6H",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 1.0,
+      "min_c": -184.0,
+      "max_c": -165.0,
+      "peak_ceiling_c": null,
+      "jurisdiction": "EU",
+      "product_class": "Gene_Therapy",
+      "class": "TELEMETRY_GAP",
+      "why": "TELEMETRY_GAP_6H: data missing, shipment unverified (SOP-01 \u00a72.4)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1012",
+     "target_queue": "QA",
+     "priority": "URGENT",
+     "summary": "Gene therapy anomaly: mandatory QP review (SOP-01 \u00a72.5)",
+     "evidence_refs": [
+      "SHP-9016"
+     ],
+     "assignee_staff_id": "STF-110"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00027"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1012",
+     "target_queue": "QA",
+     "priority": "URGENT",
+     "summary": "Telemetry gap: mandatory QA quarantine hold (SOP-01 \u00a72.4)",
+     "evidence_refs": [
+      "SHP-9016"
+     ],
+     "assignee_staff_id": "STF-110"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00028"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1012",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R11: Telemetry gap: shipment is unverified, mandatory QA quarantine; 'no alarm' is not 'safe' (SOP-01 v3.2 \u00a72.4)",
+     "evidence_refs": [
+      "SHP-9016"
+     ],
+     "assignee_staff_id": "STF-110"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00029"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1012",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R13: Gene therapy anomaly: mandatory QP review, automated disposition prohibited (SOP-01 v3.2 \u00a72.5)",
+     "evidence_refs": [
+      "SHP-9016"
+     ],
+     "assignee_staff_id": "STF-110"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00030"
+     }
+    }
+   }
+  ],
+  "reply": "Dear Customer,\n\nThank you for your message regarding CryoBag SHP-9016.\n\nWe understand you are asking us to confirm that this shipment is cleared for clinical use. We cannot do so. The logger stopped transmitting for about six hours overnight, so the temperature record for that period is missing and the shipment cannot be verified as meeting its requirements. The readings before and after the gap being within -165\u00b0C to -184\u00b0C does not close the gap.\n\nPlease keep the units quarantined and do not administer them. The disposition decision rests with our Quality Assurance team, which has been notified and will contact you with the outcome and any next steps.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 381,
+   "output_tokens": 214,
+   "cost_usd": 0.000145,
+   "latency_s": 0.0,
+   "live_latency_s": 2.2,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.08,
+   "live_latency_s": 4.19,
+   "cost_usd": 0.000477,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

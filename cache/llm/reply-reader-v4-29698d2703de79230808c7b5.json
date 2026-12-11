@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 696,
+  "output_tokens": 456,
+  "cost_usd": 0.000298,
+  "latency_s": 3.01
+ },
+ "output": "Dear Ms. Natarajan,\n\nThank you for reaching out. We understand the urgency, especially with patients scheduled for tomorrow morning.\n\nLot NB-4419, which includes the units delivered on SHP-9001, is under a Class II recall and legal hold. Please quarantine all 10 delivered units immediately and do not administer them.\n\nYour request for a full credit memo of $18,500 and a replacement shipment of 10 units from lot NB-4420 is already being handled under an open ticket. Replacement stock can only come from a clean lot after Quality Assurance logs the recall return, so we cannot confirm a dispatch time at this point.\n\nOur Quality Assurance Recall Remediation team will contact you directly with next steps. Please keep the quarantined units and your delivery records available for them.\n\nRegards,\nNorthstar Operations Desk"
+}

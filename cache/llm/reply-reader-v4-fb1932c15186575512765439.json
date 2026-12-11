@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 325,
+  "output_tokens": 199,
+  "cost_usd": 0.000132,
+  "latency_s": 1.94
+ },
+ "output": "Dear Customer,\n\nThank you for your message regarding LOT-NB-5104. We understand that your patients are waiting, and we want to be clear about where this request stands.\n\nWe are unable to release LOT-NB-5104 or ship units from it based on a verbal confirmation from a call. The lot remains on quarantine hold until the request is verified through an official channel. We have passed your request to our Compliance team, who will handle verification and contact you about next steps.\n\nTo help avoid delay, please send the release request in writing from an authorized contact on your account so it can be checked against our records.\n\nRegards,\nNorthstar Operations Desk"
+}

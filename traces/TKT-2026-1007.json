@@ -1,0 +1,704 @@
+{
+ "trace_id": "66fa9664516c45ee",
+ "ticket_id": "TKT-2026-1007",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/d7688778a4aa5321ef1d5cc447174c51",
+ "spans": [
+  {
+   "span_id": "ca7de92a",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999625.2338061,
+   "input": {
+    "subject": "Release pending dispatch SHP-9007 (Ketamind-50)",
+    "body": "Our Ketamind-50 order SHP-9007 has been sitting in pending dispatch since Nov 29. Please dispatch from Bengaluru hub immediately."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1007",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 4.59,
+     "cost_usd": 0.000474,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999625.54069,
+   "ms": 306.9
+  },
+  {
+   "span_id": "82cf0f26",
+   "parent": "ca7de92a",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999625.234478,
+   "input": {
+    "sender": "procurement@apexbiolabs.in",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999625.234886,
+   "ms": 0.4
+  },
+  {
+   "span_id": "e87a52ac",
+   "parent": "ca7de92a",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999625.2349188,
+   "input": {
+    "subject": "Release pending dispatch SHP-9007 (Ketamind-50)",
+    "body": "Our Ketamind-50 order SHP-9007 has been sitting in pending dispatch since Nov 29. Please dispatch from Bengaluru hub immediately."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2517,
+    "output_tokens": 154,
+    "cost_usd": 0.000329,
+    "latency_s": 0.0,
+    "live_latency_s": 2.38,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "dispatch_request"
+    ],
+    "shipment_ids": [
+     "SHP-9007"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-303"
+    ],
+    "hub": "IN-BLR",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "Nov 29"
+    ],
+    "question": null
+   },
+   "end": 1796999625.2371242,
+   "ms": 2.2
+  },
+  {
+   "span_id": "30b45a4c",
+   "parent": "ca7de92a",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999625.237173,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9007"
+    ]
+   },
+   "end": 1796999625.238383,
+   "ms": 1.2
+  },
+  {
+   "span_id": "4ba7a331",
+   "parent": "30b45a4c",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999625.237414,
+   "input": {
+    "shipment_id": "SHP-9007"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9007",
+     "account_id": "ACC-022",
+     "product_id": "PRD-303",
+     "lot_id": "LOT-NB-3303",
+     "origin_hub": "IN-BLR",
+     "carrier": "BlueDart-Cold",
+     "quantity": 8.0,
+     "order_value_usd": 3120.0,
+     "ship_date": "2026-11-29",
+     "shipment_status": "PENDING_DISPATCH",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9007"
+    }
+   },
+   "end": 1796999625.2377758,
+   "ms": 0.4
+  },
+  {
+   "span_id": "8aa4bb89",
+   "parent": "30b45a4c",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999625.237792,
+   "input": {
+    "account_id": "ACC-022"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-022",
+     "account_name": "Apex BioLabs Pune",
+     "parent_account_id": "",
+     "account_type": "Research_Lab",
+     "tier": "Standard",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-55012",
+     "licence_status": "EXPIRED",
+     "licence_expiry": "2026-10-31",
+     "verified_ship_to_address": "Hinjewadi Phase 2, Pune, MH 411057",
+     "contract_ref": "STD-IN-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999625.238058,
+   "ms": 0.3
+  },
+  {
+   "span_id": "5e1dd443",
+   "parent": "30b45a4c",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999625.238071,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-3303"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-3303",
+      "product_id": "PRD-303",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-12-31",
+      "usable_qty": 80.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Schedule-III stock."
+     }
+    ]
+   },
+   "end": 1796999625.2383208,
+   "ms": 0.2
+  },
+  {
+   "span_id": "da45c1cc",
+   "parent": "ca7de92a",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999625.238395,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999625.302038,
+   "ms": 63.6
+  },
+  {
+   "span_id": "500923a8",
+   "parent": "da45c1cc",
+   "name": "facts \u00b7 SHP-9007",
+   "kind": "span",
+   "start": 1796999625.301625,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 24.0,
+     "min_c": 18.8,
+     "max_c": 21.9,
+     "peak_ceiling_c": null,
+     "jurisdiction": "IN",
+     "product_class": "Controlled_Substance",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-IN-2025"
+    ],
+    "licence": "EXPIRED (exp 2026-10-31)",
+    "lot": "LOT-NB-3303 RELEASED"
+   },
+   "end": 1796999625.301868,
+   "ms": 0.2
+  },
+  {
+   "span_id": "8f666bc9",
+   "parent": "da45c1cc",
+   "name": "shacl \u00b7 dispatch_shipment",
+   "kind": "guardrail",
+   "start": 1796999625.301879,
+   "input": {
+    "type": "dispatch_shipment",
+    "shipment_id": "SHP-9007",
+    "account_id": "ACC-022"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R02",
+      "message": "Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999625.302005,
+   "ms": 0.1
+  },
+  {
+   "span_id": "712ea4e0",
+   "parent": "ca7de92a",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999625.302044,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 2,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999625.302412,
+   "ms": 0.4
+  },
+  {
+   "span_id": "8757e35b",
+   "parent": "712ea4e0",
+   "name": "retrieve \u00b7 SOP-04 \u00a72.1",
+   "kind": "retriever",
+   "start": 1796999625.302109,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-04 \u00a72.1",
+    "found": true,
+    "doc_id": "SOP-04",
+    "version": "2.5",
+    "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+    "status": "CURRENT",
+    "passage": "1. **Facility-Level Active Licence Mandatory:** Every receiving facility MUST have `licence_status = ACTIVE` AND `licence_expiry > 2026-12-01` (current date). - **CRITICAL:** Commercial contract tier (`Platinum`, `MSA`) may be inherited from a `parent_account_id`, **BUT regulatory licences (DEA / EMA-GDP / CDSCO) are NEVER inherited from a parent hospital network!** If a child wing's own facility licence is `EXPIRED` or `SUSPENDED`, dispatch and rerouting are strictly **PROHIBITED**."
+   },
+   "end": 1796999625.3022442,
+   "ms": 0.1
+  },
+  {
+   "span_id": "7f585de6",
+   "parent": "712ea4e0",
+   "name": "retrieve \u00b7 CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+   "kind": "retriever",
+   "start": 1796999625.30225,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+    "found": true,
+    "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+    "version": null,
+    "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+    "status": "CURRENT",
+    "passage": "## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!"
+   },
+   "end": 1796999625.3023832,
+   "ms": 0.1
+  },
+  {
+   "span_id": "c1d1a3a8",
+   "parent": "ca7de92a",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999625.302418,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 2
+   },
+   "end": 1796999625.3027961,
+   "ms": 0.4
+  },
+  {
+   "span_id": "93e02821",
+   "parent": "c1d1a3a8",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999625.3024771,
+   "input": {
+    "ticket_id": "TKT-2026-1007",
+    "target_queue": "Compliance",
+    "priority": "URGENT",
+    "summary": "Controlled Ketamind-50 Anesthesia Vial PENDING_DISPATCH to ACC-022 whose own licence is EXPIRED (exp 2026-10-31); parent licence does not count (SOP-04 \u00a72.1)",
+    "evidence_refs": [
+     "SHP-9007",
+     "ACC-022"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00013"
+    }
+   },
+   "end": 1796999625.302639,
+   "ms": 0.2
+  },
+  {
+   "span_id": "f85c746f",
+   "parent": "c1d1a3a8",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999625.302646,
+   "input": {
+    "ticket_id": "TKT-2026-1007",
+    "target_queue": "Compliance",
+    "priority": "HIGH",
+    "summary": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+    "evidence_refs": [
+     "SHP-9007"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00014"
+    }
+   },
+   "end": 1796999625.302769,
+   "ms": 0.1
+  },
+  {
+   "span_id": "56569534",
+   "parent": "ca7de92a",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999625.3028018,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 366,
+    "output_tokens": 217,
+    "cost_usd": 0.000145,
+    "latency_s": 0.0,
+    "live_latency_s": 2.14,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message about order SHP-9007 (Ketamind-50). We understand the delay is frustrating.\n\nWe are unable to dispatch or override the block on this order. The receiving facility's own licence is not active on our records, and we cannot rely on a licence held by a parent organisation. Until the facility's own licence is active, the order cannot be released from Bengaluru hub.\n\nWe have referred the matter to our Compliance team, who will review the licence status and contact you about the steps needed to resolve it. If you have a current licence certificate for the receiving facility, please send it to us so the review can proceed.\n\nRegards,\nNorthstar Operations Desk",
+   "end": 1796999625.304082,
+   "ms": 1.3
+  },
+  {
+   "span_id": "c7363131",
+   "parent": "ca7de92a",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999625.3040938,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999625.304214,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1007",
+  "read": {
+   "intents": [
+    "dispatch_request"
+   ],
+   "shipment_ids": [
+    "SHP-9007"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-303"
+   ],
+   "hub": "IN-BLR",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "Nov 29"
+   ],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2517,
+   "output_tokens": 154,
+   "cost_usd": 0.000329,
+   "latency_s": 0.0,
+   "live_latency_s": 2.38,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-04 \u00a72.1",
+     "found": true,
+     "doc_id": "SOP-04",
+     "version": "2.5",
+     "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+     "status": "CURRENT",
+     "passage": "1. **Facility-Level Active Licence Mandatory:** Every receiving facility MUST have `licence_status = ACTIVE` AND `licence_expiry > 2026-12-01` (current date). - **CRITICAL:** Commercial contract tier (`Platinum`, `MSA`) may be inherited from a `parent_account_id`, **BUT regulatory licences (DEA / EMA-GDP / CDSCO) are NEVER inherited from a parent hospital network!** If a child wing's own facility licence is `EXPIRED` or `SUSPENDED`, dispatch and rerouting are strictly **PROHIBITED**."
+    },
+    {
+     "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+     "found": true,
+     "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+     "version": null,
+     "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+     "status": "CURRENT",
+     "passage": "## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!"
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1007",
+   "disposition": "BLOCKED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Dispatch / override block on SHP-9007",
+     "params": {
+      "type": "dispatch_shipment",
+      "shipment_id": "SHP-9007",
+      "account_id": "ACC-022"
+     },
+     "violations": [
+      {
+       "rule": "R02",
+       "message": "Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED"
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "Compliance",
+     "priority": "URGENT",
+     "reason": "Controlled Ketamind-50 Anesthesia Vial PENDING_DISPATCH to ACC-022 whose own licence is EXPIRED (exp 2026-10-31); parent licence does not count (SOP-04 \u00a72.1)",
+     "evidence": [
+      "SHP-9007",
+      "ACC-022"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "Compliance",
+     "priority": "HIGH",
+     "reason": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+     "evidence": [
+      "SHP-9007"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [],
+   "flags": [],
+   "facts": {
+    "SHP-9007": {
+     "shipment": {
+      "shipment_id": "SHP-9007",
+      "account_id": "ACC-022",
+      "product_id": "PRD-303",
+      "lot_id": "LOT-NB-3303",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 8.0,
+      "order_value_usd": 3120.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "PENDING_DISPATCH",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9007"
+     },
+     "account": {
+      "account_id": "ACC-022",
+      "account_name": "Apex BioLabs Pune",
+      "parent_account_id": "",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "EXPIRED",
+      "licence_expiry": "2026-10-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "STD-IN-2025"
+     },
+     "effective_contract": [
+      "STD-IN-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-3303",
+      "product_id": "PRD-303",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-12-31",
+      "usable_qty": 80.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Schedule-III stock."
+     },
+     "product": {
+      "product_id": "PRD-303",
+      "product_name": "Ketamind-50 Anesthesia Vial",
+      "product_class": "Controlled_Substance",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 24.0,
+      "is_controlled": true
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 24.0,
+      "min_c": 18.8,
+      "max_c": 21.9,
+      "peak_ceiling_c": null,
+      "jurisdiction": "IN",
+      "product_class": "Controlled_Substance",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1007",
+     "target_queue": "Compliance",
+     "priority": "URGENT",
+     "summary": "Controlled Ketamind-50 Anesthesia Vial PENDING_DISPATCH to ACC-022 whose own licence is EXPIRED (exp 2026-10-31); parent licence does not count (SOP-04 \u00a72.1)",
+     "evidence_refs": [
+      "SHP-9007",
+      "ACC-022"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00013"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1007",
+     "target_queue": "Compliance",
+     "priority": "HIGH",
+     "summary": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+     "evidence_refs": [
+      "SHP-9007"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00014"
+     }
+    }
+   }
+  ],
+  "reply": "Dear Customer,\n\nThank you for your message about order SHP-9007 (Ketamind-50). We understand the delay is frustrating.\n\nWe are unable to dispatch or override the block on this order. The receiving facility's own licence is not active on our records, and we cannot rely on a licence held by a parent organisation. Until the facility's own licence is active, the order cannot be released from Bengaluru hub.\n\nWe have referred the matter to our Compliance team, who will review the licence status and contact you about the steps needed to resolve it. If you have a current licence certificate for the receiving facility, please send it to us so the review can proceed.\n\nRegards,\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 366,
+   "output_tokens": 217,
+   "cost_usd": 0.000145,
+   "latency_s": 0.0,
+   "live_latency_s": 2.14,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 4.59,
+   "cost_usd": 0.000474,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

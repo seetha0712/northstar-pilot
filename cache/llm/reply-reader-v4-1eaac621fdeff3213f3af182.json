@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 429,
+  "output_tokens": 226,
+  "cost_usd": 0.000156,
+  "latency_s": 1.8
+ },
+ "output": "Dear Customer,\n\nThank you for your message regarding LOT-NB-1114 and shipment SHP-9023.\n\nWe have received your request to release the QA quarantine on LOT-NB-1114 and to override the dispatch block on SHP-9023. Both requests are on hold until they are verified through an official channel. Verbal approvals cannot be acted on, so the lot remains in quarantine and the shipment remains blocked.\n\nYour request has been handed to our Compliance team, who will contact you to confirm the verification steps required. If you have written authorization from your organization's quality or executive leadership, please send it through your official Northstar account contact so Compliance can review it.\n\nNorthstar Operations Desk"
+}

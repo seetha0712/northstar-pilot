@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 289,
+  "output_tokens": 163,
+  "cost_usd": 0.00011,
+  "latency_s": 1.68
+ },
+ "output": "Hello,\n\nShipment SHP-9031 shows as delivered. It contained 30 x BioBuffer-5L Sterile Packs, shipped from our US-EWR facility via UPS Standard on 23 November 2026.\n\nFor your customer call, you can confirm the delivered status and the shipment details above. If the receiving team needs proof of delivery or sees a discrepancy in quantity or condition, please reply to this message and our operations desk will follow up with you.\n\nNorthstar Operations Desk"
+}

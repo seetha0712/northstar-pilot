@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 521,
+  "output_tokens": 609,
+  "cost_usd": 0.000357,
+  "latency_s": 3.78
+ },
+ "output": "Dear Dr. Holm,\n\nThank you for your message about shipment SHP-9015 (8 units ImmunoVex-250, Stockholm).\n\nWe cannot issue a clearance email for release. Our records show a 5.5-hour excursion, which exceeds the 4.0-hour EU good distribution practice gate for this EU biologic. The 8-hour figure in the handbook does not apply to this shipment's EU requirements.\n\nPlease keep all 8 units quarantined and do not release them to hospital pharmacies. Our quality team will review the full temperature record and decide on disposition. We will contact you with their decision and any next steps.\n\nIf you can, please send the logger data from the excursion so the review can start without delay.\n\nNorthstar Operations Desk"
+}

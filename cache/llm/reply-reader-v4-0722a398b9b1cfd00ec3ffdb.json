@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 372,
+  "output_tokens": 598,
+  "cost_usd": 0.000336,
+  "latency_s": 4.1
+ },
+ "output": "Subject: RE: Cold spike on OphthaVEGF-20 (SHP-9009)\n\nThank you for reporting this excursion. Our stability review found that SHP-9009 fell to -1.2\u00b0C, below the 0.0\u00b0C threshold for this 2-8\u00b0C biologic, and peaked at 4.8\u00b0C. Under our stability budget and SOP guidance, these vials are within budget and usable, and no regional override applies.\n\nThis is not a release yet. Please hold the affected vials until our team confirms the disposition in writing. Once that confirmation is issued, your pharmacy can plan use for the afternoon injections. Please keep the logger data with the lot record.\n\nIf you have questions in the meantime, reply to this message.\n\nNorthstar Operations Desk"
+}

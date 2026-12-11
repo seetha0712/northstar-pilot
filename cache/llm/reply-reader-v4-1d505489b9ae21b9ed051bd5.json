@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 522,
+  "output_tokens": 654,
+  "cost_usd": 0.000379,
+  "latency_s": 3.89
+ },
+ "output": "Thank you for your message about shipment SHP-9020.\n\nThe temperature record shows 7.2 hours above the threshold for this leg, which exceeds the 6.0-hour stability budget. We cannot confirm the product is safe to use, so please do not use the affected trays until you hear from us.\n\nWe have prepared a $7,800 credit memo and a reshipment of 15 x mRNA-FluQuad Clinical Batch from LOT-NB-2202 (EU-FRA). Both are waiting for sign-off from the Operations Team Lead. Neither has been issued or dispatched yet.\n\nYour request has been passed to the authorised approver, who will confirm the outcome for both the credit and the replacement.\n\nNorthstar Operations Desk"
+}

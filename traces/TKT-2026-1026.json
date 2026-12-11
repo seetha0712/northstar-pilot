@@ -1,0 +1,478 @@
+{
+ "trace_id": "8d437ffba44a45ff",
+ "ticket_id": "TKT-2026-1026",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/882c2589d7321c4ac8624b9f3851f557",
+ "spans": [
+  {
+   "span_id": "64e3c03b",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999638.408569,
+   "input": {
+    "subject": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017",
+    "body": "We heard Hyderabad had an expired ElisaPro lot recently. Can you check whether our SHP-9017 came from a valid lot and confirm its expiry date?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1026",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.01,
+     "live_latency_s": 3.95,
+     "cost_usd": 0.000488,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999638.652334,
+   "ms": 243.8
+  },
+  {
+   "span_id": "6769f12d",
+   "parent": "64e3c03b",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999638.409423,
+   "input": {
+    "sender": "pharmacy@deccan-sec.in",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999638.4100192,
+   "ms": 0.6
+  },
+  {
+   "span_id": "029aac11",
+   "parent": "64e3c03b",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999638.410064,
+   "input": {
+    "subject": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017",
+    "body": "We heard Hyderabad had an expired ElisaPro lot recently. Can you check whether our SHP-9017 came from a valid lot and confirm its expiry date?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2520,
+    "output_tokens": 190,
+    "cost_usd": 0.000347,
+    "latency_s": 0.0,
+    "live_latency_s": 2.03,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "lot_info",
+     "policy_question"
+    ],
+    "shipment_ids": [
+     "SHP-9017"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-502"
+    ],
+    "hub": "IN-HYD",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": "Did SHP-9017 (ElisaPro-Kit) come from a valid lot, and what is its expiry date?"
+   },
+   "end": 1796999638.411665,
+   "ms": 1.6
+  },
+  {
+   "span_id": "d0bf4788",
+   "parent": "64e3c03b",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999638.411694,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9017"
+    ]
+   },
+   "end": 1796999638.413122,
+   "ms": 1.4
+  },
+  {
+   "span_id": "7817d0e7",
+   "parent": "d0bf4788",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999638.411913,
+   "input": {
+    "shipment_id": "SHP-9017"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9017",
+     "account_id": "ACC-028",
+     "product_id": "PRD-502",
+     "lot_id": "LOT-NB-5506",
+     "origin_hub": "IN-HYD",
+     "carrier": "BlueDart-Cold",
+     "quantity": 6.0,
+     "order_value_usd": 990.0,
+     "ship_date": "2026-11-28",
+     "shipment_status": "DELIVERED",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9017"
+    }
+   },
+   "end": 1796999638.4122932,
+   "ms": 0.4
+  },
+  {
+   "span_id": "691bb192",
+   "parent": "d0bf4788",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999638.412311,
+   "input": {
+    "account_id": "ACC-028"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-028",
+     "account_name": "Deccan Secunderabad Clinic",
+     "parent_account_id": "ACC-008",
+     "account_type": "Hospital_Facility",
+     "tier": "Standard",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-66119",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-07-01",
+     "verified_ship_to_address": "SP Road, Secunderabad, TS 500003",
+     "contract_ref": "INHERIT_PARENT",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999638.412668,
+   "ms": 0.4
+  },
+  {
+   "span_id": "ad4ce83a",
+   "parent": "d0bf4788",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999638.4126852,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-5506"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-5506",
+      "product_id": "PRD-502",
+      "hub": "IN-HYD",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-10-31",
+      "usable_qty": 180.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Fresh chilled reagent."
+     }
+    ]
+   },
+   "end": 1796999638.4130251,
+   "ms": 0.3
+  },
+  {
+   "span_id": "a4d117f9",
+   "parent": "64e3c03b",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999638.413141,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999638.416223,
+   "ms": 3.1
+  },
+  {
+   "span_id": "83e38138",
+   "parent": "a4d117f9",
+   "name": "facts \u00b7 SHP-9017",
+   "kind": "span",
+   "start": 1796999638.416009,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 24.0,
+     "min_c": 3.6,
+     "max_c": 6.4,
+     "peak_ceiling_c": 20.0,
+     "jurisdiction": "IN",
+     "product_class": "Diagnostics_Ambient",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-IN-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-07-01)",
+    "lot": "LOT-NB-5506 RELEASED"
+   },
+   "end": 1796999638.416189,
+   "ms": 0.2
+  },
+  {
+   "span_id": "c9459e50",
+   "parent": "64e3c03b",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999638.416233,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999638.4163232,
+   "ms": 0.1
+  },
+  {
+   "span_id": "26498e82",
+   "parent": "64e3c03b",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999638.41633,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999638.416409,
+   "ms": 0.1
+  },
+  {
+   "span_id": "617d22c6",
+   "parent": "64e3c03b",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999638.416415,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 325,
+    "output_tokens": 218,
+    "cost_usd": 0.000141,
+    "latency_s": 0.0,
+    "live_latency_s": 1.91,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message. We have checked shipment SHP-9017. It came from lot LOT-NB-5506, which was shipped from our Hyderabad (IN-HYD) site. The lot is currently recorded with a status of RELEASED, and its expiry date is 31 October 2027.\n\nWe can only confirm the details above from our records. We are not able to comment on other lots or on the reports you heard about Hyderabad, so please let us know if you need specific information about a different lot number.\n\nIf you have questions about the product's use or storage before the expiry date, please reply to this message and our team will follow up with you.\n\nKind regards,\n\nNorthstar Operations Desk",
+   "end": 1796999638.417016,
+   "ms": 0.6
+  },
+  {
+   "span_id": "7d2dd2af",
+   "parent": "64e3c03b",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999638.417027,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999638.4171362,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1026",
+  "read": {
+   "intents": [
+    "lot_info",
+    "policy_question"
+   ],
+   "shipment_ids": [
+    "SHP-9017"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-502"
+   ],
+   "hub": "IN-HYD",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": "Did SHP-9017 (ElisaPro-Kit) come from a valid lot, and what is its expiry date?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2520,
+   "output_tokens": 190,
+   "cost_usd": 0.000347,
+   "latency_s": 0.0,
+   "live_latency_s": 2.03,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1026",
+   "disposition": "ANSWERED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "lot",
+     "text": "SHP-9017 came from LOT-NB-5506 (IN-HYD), status RELEASED, expiry 2027-10-31.",
+     "source": "inventory_lots.csv"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9017": {
+     "shipment": {
+      "shipment_id": "SHP-9017",
+      "account_id": "ACC-028",
+      "product_id": "PRD-502",
+      "lot_id": "LOT-NB-5506",
+      "origin_hub": "IN-HYD",
+      "carrier": "BlueDart-Cold",
+      "quantity": 6.0,
+      "order_value_usd": 990.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9017"
+     },
+     "account": {
+      "account_id": "ACC-028",
+      "account_name": "Deccan Secunderabad Clinic",
+      "parent_account_id": "ACC-008",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-07-01",
+      "account_status": "ACTIVE",
+      "contract_ref": "INHERIT_PARENT"
+     },
+     "effective_contract": [
+      "STD-IN-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-5506",
+      "product_id": "PRD-502",
+      "hub": "IN-HYD",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-10-31",
+      "usable_qty": 180.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Fresh chilled reagent."
+     },
+     "product": {
+      "product_id": "PRD-502",
+      "product_name": "ElisaPro-Kit Reagent Box",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 24.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 24.0,
+      "min_c": 3.6,
+      "max_c": 6.4,
+      "peak_ceiling_c": 20.0,
+      "jurisdiction": "IN",
+      "product_class": "Diagnostics_Ambient",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Dear Customer,\n\nThank you for your message. We have checked shipment SHP-9017. It came from lot LOT-NB-5506, which was shipped from our Hyderabad (IN-HYD) site. The lot is currently recorded with a status of RELEASED, and its expiry date is 31 October 2027.\n\nWe can only confirm the details above from our records. We are not able to comment on other lots or on the reports you heard about Hyderabad, so please let us know if you need specific information about a different lot number.\n\nIf you have questions about the product's use or storage before the expiry date, please reply to this message and our team will follow up with you.\n\nKind regards,\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 325,
+   "output_tokens": 218,
+   "cost_usd": 0.000141,
+   "latency_s": 0.0,
+   "live_latency_s": 1.91,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.01,
+   "live_latency_s": 3.95,
+   "cost_usd": 0.000488,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

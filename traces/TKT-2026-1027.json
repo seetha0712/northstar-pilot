@@ -1,0 +1,286 @@
+{
+ "trace_id": "4c874fe7475e418c",
+ "ticket_id": "TKT-2026-1027",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/f3e46671e5f5c61f5af57f4ec6808274",
+ "spans": [
+  {
+   "span_id": "4c335dd8",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999638.9404402,
+   "input": {
+    "subject": "Who is covering India Ops Lead escalations this week?",
+    "body": "We tried reaching Ananya Rao for an urgent $8,000 replacement approval in Bengaluru, and got an out-of-office bounce. Who should handle our India Ops Lead approvals this week?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1027",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.0,
+     "live_latency_s": 3.49,
+     "cost_usd": 0.000481,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999639.183002,
+   "ms": 242.6
+  },
+  {
+   "span_id": "8b7ddc2f",
+   "parent": "4c335dd8",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999638.940883,
+   "input": {
+    "sender": "ops@apollo-medgroup.in",
+    "channel": "chat"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999638.94117,
+   "ms": 0.3
+  },
+  {
+   "span_id": "1d720bd8",
+   "parent": "4c335dd8",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999638.941194,
+   "input": {
+    "subject": "Who is covering India Ops Lead escalations this week?",
+    "body": "We tried reaching Ananya Rao for an urgent $8,000 replacement approval in Bengaluru, and got an out-of-office bounce. Who should handle our India Ops Lead approvals this week?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2522,
+    "output_tokens": 158,
+    "cost_usd": 0.000331,
+    "latency_s": 0.0,
+    "live_latency_s": 1.48,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "staff_contact"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "IN-BLR",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "$8,000"
+    ],
+    "question": "Who is covering India Ops Lead approvals this week?"
+   },
+   "end": 1796999638.94232,
+   "ms": 1.1
+  },
+  {
+   "span_id": "70a3b22e",
+   "parent": "4c335dd8",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999638.942351,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": []
+   },
+   "end": 1796999638.942569,
+   "ms": 0.2
+  },
+  {
+   "span_id": "77d6370a",
+   "parent": "4c335dd8",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999638.942583,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999638.94301,
+   "ms": 0.4
+  },
+  {
+   "span_id": "1d0f7343",
+   "parent": "4c335dd8",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999638.9430242,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999638.94324,
+   "ms": 0.2
+  },
+  {
+   "span_id": "f1b39b33",
+   "parent": "4c335dd8",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999638.943253,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999638.9435542,
+   "ms": 0.3
+  },
+  {
+   "span_id": "06101dce",
+   "parent": "4c335dd8",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999638.943576,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 339,
+    "output_tokens": 233,
+    "cost_usd": 0.00015,
+    "latency_s": 0.0,
+    "live_latency_s": 2.01,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for reaching out, and I'm sorry for the trouble with the out-of-office bounce. Ananya Rao is currently on leave, so please direct India Ops Lead approvals this week to Deepa Menon, who is covering these escalations.\n\nFor your $8,000 replacement approval, please send the request to Deepa Menon so it can be reviewed through the India Ops Lead approval process. We cannot confirm the outcome of that approval in this message; Deepa Menon will follow up with you directly on the decision and next steps.\n\nPlease include the order reference, the affected shipment details, and the urgency of your request in your message to speed up review.\n\nKind regards,\n\nNorthstar Operations Desk",
+   "end": 1796999638.94486,
+   "ms": 1.3
+  },
+  {
+   "span_id": "4039735d",
+   "parent": "4c335dd8",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999638.944892,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999638.945158,
+   "ms": 0.3
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1027",
+  "read": {
+   "intents": [
+    "staff_contact"
+   ],
+   "shipment_ids": [],
+   "lot_ids": [],
+   "product_ids": [],
+   "hub": "IN-BLR",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "$8,000"
+   ],
+   "question": "Who is covering India Ops Lead approvals this week?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2522,
+   "output_tokens": 158,
+   "cost_usd": 0.000331,
+   "latency_s": 0.0,
+   "live_latency_s": 1.48,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1027",
+   "disposition": "ANSWERED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "staff",
+     "text": "IN Ops Lead approvals this week: Deepa Menon (STF-118, IN-HYD). Ananya Rao (STF-106) is ON_LEAVE.",
+     "source": "staff_authority.csv, MEMO-2026-11"
+    }
+   ],
+   "flags": [],
+   "facts": {}
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Dear Customer,\n\nThank you for reaching out, and I'm sorry for the trouble with the out-of-office bounce. Ananya Rao is currently on leave, so please direct India Ops Lead approvals this week to Deepa Menon, who is covering these escalations.\n\nFor your $8,000 replacement approval, please send the request to Deepa Menon so it can be reviewed through the India Ops Lead approval process. We cannot confirm the outcome of that approval in this message; Deepa Menon will follow up with you directly on the decision and next steps.\n\nPlease include the order reference, the affected shipment details, and the urgency of your request in your message to speed up review.\n\nKind regards,\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 339,
+   "output_tokens": 233,
+   "cost_usd": 0.00015,
+   "latency_s": 0.0,
+   "live_latency_s": 2.01,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.0,
+   "live_latency_s": 3.49,
+   "cost_usd": 0.000481,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

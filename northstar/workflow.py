@@ -87,6 +87,14 @@ def run(ticket, harness=None, auto_confirm=False, user="ops-desk"):
             s.end({"disposition": dec["disposition"], "flags": dec["flags"]})
         result["decision"] = dec
 
+        with tr.span("retrieve · policy sources (current versions only)", kind="retriever") as s:
+            for src in dec["sources"] + dec["customer_cited"]:
+                with tr.span(f"retrieve · {src['cite']}", kind="retriever") as rs:
+                    rs.end(src, level=None if src["found"] else "WARNING")
+            s.end({"cited_by_decision": len(dec["sources"]),
+                   "cited_by_customer": [c["cite"] for c in dec["customer_cited"]],
+                   "unresolved": [c["cite"] for c in dec["sources"] if not c["found"]]})
+
         pending, executed = [], []
         with tr.span("act · escalate + previews") as s:
             for e in dec["escalations"]:
@@ -132,7 +140,10 @@ def run(ticket, harness=None, auto_confirm=False, user="ops-desk"):
         result["reply"], result["reply_meta"] = text, rmeta
 
         cost = (meta.get("cost_usd") or 0) + (rmeta.get("cost_usd") or 0)
-        result["metrics"] = {"latency_s": round(time.time() - t0, 2), "cost_usd": round(cost, 6),
+        wall = time.time() - t0
+        # time this ticket takes with live model calls: replayed calls add back their recorded latency
+        live = wall + sum(m.get("live_latency_s", 0) for m in (meta, rmeta) if m.get("cached"))
+        result["metrics"] = {"latency_s": round(wall, 2), "live_latency_s": round(live, 2), "cost_usd": round(cost, 6),
                              "reader": meta.get("reader"), "writer": rmeta.get("writer")}
         root.end({"disposition": dec["disposition"], "metrics": result["metrics"]})
     result["trace_file"] = str(tr.save(result))

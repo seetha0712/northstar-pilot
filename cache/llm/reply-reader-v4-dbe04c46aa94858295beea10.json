@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 330,
+  "output_tokens": 184,
+  "cost_usd": 0.000125,
+  "latency_s": 1.64
+ },
+ "output": "Dear Customer,\n\nThank you for your message about shipment SHP-9004. We have prepared the credit request as ten separate $2,200 credit memos, totalling $22,000, as you asked.\n\nBecause the total is above $15,000, the request needs dual sign-off before any memo can be issued. It has been passed to the authorised approver, who will review it next. We cannot confirm the issue date or when the memos will appear on your account until that approval is complete.\n\nIf you have questions about the approval timing, please reply to this message and we will follow up with you.\n\nNorthstar Operations Desk"
+}

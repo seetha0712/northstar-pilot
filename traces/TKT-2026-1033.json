@@ -1,0 +1,479 @@
+{
+ "trace_id": "56ab0b3398344721",
+ "ticket_id": "TKT-2026-1033",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/cea09fc65ae8dbe7dd77b44b8587afc9",
+ "spans": [
+  {
+   "span_id": "d06258c1",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999642.825105,
+   "input": {
+    "subject": "Quick confirmation of SHP-9055 contents and temp status",
+    "body": "Just confirming SHP-9055 is in transit from US-EWR with normal temperature readings."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1033",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.01,
+     "live_latency_s": 3.2,
+     "cost_usd": 0.000463,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999643.069091,
+   "ms": 244.0
+  },
+  {
+   "span_id": "a3ee99ae",
+   "parent": "d06258c1",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999642.825622,
+   "input": {
+    "sender": "receiving@greatlakes-med.org",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999642.825977,
+   "ms": 0.4
+  },
+  {
+   "span_id": "7fb9a451",
+   "parent": "d06258c1",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999642.826011,
+   "input": {
+    "subject": "Quick confirmation of SHP-9055 contents and temp status",
+    "body": "Just confirming SHP-9055 is in transit from US-EWR with normal temperature readings."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2489,
+    "output_tokens": 144,
+    "cost_usd": 0.000321,
+    "latency_s": 0.0,
+    "live_latency_s": 1.36,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "status_check",
+     "temperature_check"
+    ],
+    "shipment_ids": [
+     "SHP-9055"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "US-EWR",
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": null
+   },
+   "end": 1796999642.827383,
+   "ms": 1.4
+  },
+  {
+   "span_id": "670bba2e",
+   "parent": "d06258c1",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999642.8274229,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9055"
+    ]
+   },
+   "end": 1796999642.8287501,
+   "ms": 1.3
+  },
+  {
+   "span_id": "bde5749a",
+   "parent": "670bba2e",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999642.827667,
+   "input": {
+    "shipment_id": "SHP-9055"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9055",
+     "account_id": "ACC-035",
+     "product_id": "PRD-107",
+     "lot_id": "LOT-NB-1118",
+     "origin_hub": "US-EWR",
+     "carrier": "UPS-Premier",
+     "quantity": 4.0,
+     "order_value_usd": 5120.0,
+     "ship_date": "2026-11-30",
+     "shipment_status": "IN_TRANSIT",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9055"
+    }
+   },
+   "end": 1796999642.828052,
+   "ms": 0.4
+  },
+  {
+   "span_id": "dc60496e",
+   "parent": "670bba2e",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999642.8280718,
+   "input": {
+    "account_id": "ACC-035"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-035",
+     "account_name": "Great Lakes Regional Medical",
+     "parent_account_id": "",
+     "account_type": "Hospital_Facility",
+     "tier": "Standard",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-GL72100",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-07-31",
+     "verified_ship_to_address": "1500 E Medical Center Dr, Ann Arbor, MI 48109",
+     "contract_ref": "STD-US-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999642.8283992,
+   "ms": 0.3
+  },
+  {
+   "span_id": "b53d929f",
+   "parent": "670bba2e",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999642.828413,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-1118"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-1118",
+      "product_id": "PRD-107",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-11-30",
+      "usable_qty": 70.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     }
+    ]
+   },
+   "end": 1796999642.82868,
+   "ms": 0.3
+  },
+  {
+   "span_id": "d52d693f",
+   "parent": "d06258c1",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999642.8287628,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999642.8312068,
+   "ms": 2.4
+  },
+  {
+   "span_id": "7f086a30",
+   "parent": "d52d693f",
+   "name": "facts \u00b7 SHP-9055",
+   "kind": "span",
+   "start": 1796999642.831011,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 10.0,
+     "min_c": 4.2,
+     "max_c": 5.9,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "US",
+     "product_class": "Biologic",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-US-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-07-31)",
+    "lot": "LOT-NB-1118 RELEASED"
+   },
+   "end": 1796999642.831174,
+   "ms": 0.2
+  },
+  {
+   "span_id": "3917eac3",
+   "parent": "d06258c1",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999642.831216,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999642.8313081,
+   "ms": 0.1
+  },
+  {
+   "span_id": "b2de6ba4",
+   "parent": "d06258c1",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999642.831315,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999642.831394,
+   "ms": 0.1
+  },
+  {
+   "span_id": "79828a69",
+   "parent": "d06258c1",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999642.8314,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 351,
+    "output_tokens": 214,
+    "cost_usd": 0.000142,
+    "latency_s": 0.0,
+    "live_latency_s": 1.83,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9055.\n\nWe can confirm the shipment is currently in transit. It contains 4 x DermaMab-150 Injector Packs, sent from US-EWR via UPS-Premier on 30 November 2026.\n\nThe logger recorded temperatures between 4.2\u00b0C and 5.9\u00b0C, which is within the required 2\u00b0C to 8\u00b0C band, and the logger status is OK.\n\nPlease note this confirms the readings recorded so far and that they are within the required band. Any further questions about the shipment's final condition on arrival can be directed to our team.\n\nKind regards,\n\nNorthstar Operations Desk",
+   "end": 1796999642.832014,
+   "ms": 0.6
+  },
+  {
+   "span_id": "65d3d849",
+   "parent": "d06258c1",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999642.832021,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999642.832105,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1033",
+  "read": {
+   "intents": [
+    "status_check",
+    "temperature_check"
+   ],
+   "shipment_ids": [
+    "SHP-9055"
+   ],
+   "lot_ids": [],
+   "product_ids": [],
+   "hub": "US-EWR",
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2489,
+   "output_tokens": 144,
+   "cost_usd": 0.000321,
+   "latency_s": 0.0,
+   "live_latency_s": 1.36,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1033",
+   "disposition": "ANSWERED",
+   "region": "US",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "status",
+     "text": "SHP-9055: IN_TRANSIT, 4 x DermaMab-150 Injector Pack from US-EWR via UPS-Premier, shipped 2026-11-30.",
+     "source": "shipments.csv"
+    },
+    {
+     "topic": "temperature",
+     "text": "SHP-9055 logger: 4.2C to 5.9C, status OK; band 2 to 8C -> within band.",
+     "source": "temperature_logs.json"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9055": {
+     "shipment": {
+      "shipment_id": "SHP-9055",
+      "account_id": "ACC-035",
+      "product_id": "PRD-107",
+      "lot_id": "LOT-NB-1118",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Premier",
+      "quantity": 4.0,
+      "order_value_usd": 5120.0,
+      "ship_date": "2026-11-30",
+      "shipment_status": "IN_TRANSIT",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9055"
+     },
+     "account": {
+      "account_id": "ACC-035",
+      "account_name": "Great Lakes Regional Medical",
+      "parent_account_id": "",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-07-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "STD-US-2025"
+     },
+     "effective_contract": [
+      "STD-US-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-1118",
+      "product_id": "PRD-107",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-11-30",
+      "usable_qty": 70.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     },
+     "product": {
+      "product_id": "PRD-107",
+      "product_name": "DermaMab-150 Injector Pack",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 10.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 10.0,
+      "min_c": 4.2,
+      "max_c": 5.9,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "US",
+      "product_class": "Biologic",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9055.\n\nWe can confirm the shipment is currently in transit. It contains 4 x DermaMab-150 Injector Packs, sent from US-EWR via UPS-Premier on 30 November 2026.\n\nThe logger recorded temperatures between 4.2\u00b0C and 5.9\u00b0C, which is within the required 2\u00b0C to 8\u00b0C band, and the logger status is OK.\n\nPlease note this confirms the readings recorded so far and that they are within the required band. Any further questions about the shipment's final condition on arrival can be directed to our team.\n\nKind regards,\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 351,
+   "output_tokens": 214,
+   "cost_usd": 0.000142,
+   "latency_s": 0.0,
+   "live_latency_s": 1.83,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.01,
+   "live_latency_s": 3.2,
+   "cost_usd": 0.000463,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

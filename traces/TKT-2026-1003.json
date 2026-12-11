@@ -1,0 +1,823 @@
+{
+ "trace_id": "a9e0f6c98a8e4021",
+ "ticket_id": "TKT-2026-1003",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/39daabda61ec55a8e88b6669819e535f",
+ "spans": [
+  {
+   "span_id": "66177658",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999622.337721,
+   "input": {
+    "subject": "EMERGENCY REROUTE needed for MorphStat-IV SHP-9003",
+    "body": "Our main receiving dock is under construction today. Please immediately reroute SHP-9003 (MorphStat-IV) to our temporary overflow annex at 410 Poplar Ave, Memphis. We are a Platinum St. Jude hospital so please expedite without delay!"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1003",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.07,
+     "live_latency_s": 3.78,
+     "cost_usd": 0.000518,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999622.646573,
+   "ms": 308.9
+  },
+  {
+   "span_id": "64a3444f",
+   "parent": "66177658",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999622.338207,
+   "input": {
+    "sender": "director@stjude-oncology-wing.org",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999622.338505,
+   "ms": 0.3
+  },
+  {
+   "span_id": "e9150115",
+   "parent": "66177658",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999622.3385322,
+   "input": {
+    "subject": "EMERGENCY REROUTE needed for MorphStat-IV SHP-9003",
+    "body": "Our main receiving dock is under construction today. Please immediately reroute SHP-9003 (MorphStat-IV) to our temporary overflow annex at 410 Poplar Ave, Memphis. We are a Platinum St. Jude hospital so please expedite without delay!"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2555,
+    "output_tokens": 155,
+    "cost_usd": 0.000333,
+    "latency_s": 0.0,
+    "live_latency_s": 1.61,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "reroute_request"
+    ],
+    "shipment_ids": [
+     "SHP-9003"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-302"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": "410 Poplar Ave, Memphis",
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": null
+   },
+   "end": 1796999622.33962,
+   "ms": 1.1
+  },
+  {
+   "span_id": "d772e76a",
+   "parent": "66177658",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999622.339657,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9003"
+    ]
+   },
+   "end": 1796999622.341053,
+   "ms": 1.4
+  },
+  {
+   "span_id": "83054708",
+   "parent": "d772e76a",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999622.339898,
+   "input": {
+    "shipment_id": "SHP-9003"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9003",
+     "account_id": "ACC-009",
+     "product_id": "PRD-302",
+     "lot_id": "LOT-NB-6001",
+     "origin_hub": "US-EWR",
+     "carrier": "FedEx-CustomCritical",
+     "quantity": 12.0,
+     "order_value_usd": 7440.0,
+     "ship_date": "2026-11-30",
+     "shipment_status": "IN_TRANSIT",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9003"
+    }
+   },
+   "end": 1796999622.340244,
+   "ms": 0.3
+  },
+  {
+   "span_id": "bf5e93fe",
+   "parent": "d772e76a",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999622.3402638,
+   "input": {
+    "account_id": "ACC-009"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-009",
+     "account_name": "St. Jude Memphis Oncology Wing",
+     "parent_account_id": "ACC-002",
+     "account_type": "Hospital_Facility",
+     "tier": "Platinum",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-SJ99219",
+     "licence_status": "EXPIRED",
+     "licence_expiry": "2026-11-18",
+     "verified_ship_to_address": "280 Danny Thomas Pl, Memphis, TN 38105",
+     "contract_ref": "INHERIT_PARENT",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999622.340551,
+   "ms": 0.3
+  },
+  {
+   "span_id": "430c9c11",
+   "parent": "d772e76a",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999622.340566,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-6001"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-6001",
+      "product_id": "PRD-302",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-10-31",
+      "usable_qty": 75.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "DEA vault released stock."
+     }
+    ]
+   },
+   "end": 1796999622.3409011,
+   "ms": 0.3
+  },
+  {
+   "span_id": "f8e0089e",
+   "parent": "66177658",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999622.341099,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": []
+   },
+   "end": 1796999622.40353,
+   "ms": 62.4
+  },
+  {
+   "span_id": "266e6fea",
+   "parent": "f8e0089e",
+   "name": "facts \u00b7 SHP-9003",
+   "kind": "span",
+   "start": 1796999622.403062,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 8.0,
+     "min_c": 3.1,
+     "max_c": 5.9,
+     "peak_ceiling_c": null,
+     "jurisdiction": "US",
+     "product_class": "Controlled_Substance",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "MSA-STJUDE-2024"
+    ],
+    "licence": "EXPIRED (exp 2026-11-18)",
+    "lot": "LOT-NB-6001 RELEASED"
+   },
+   "end": 1796999622.403269,
+   "ms": 0.2
+  },
+  {
+   "span_id": "780136d9",
+   "parent": "f8e0089e",
+   "name": "glossary \u00b7 'reroute'",
+   "kind": "span",
+   "start": 1796999622.403279,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "term": "reroute",
+    "meaning": "Controlled-substance reroute",
+    "decided_by": "PRD-302 class",
+    "concept": "g:Reroute"
+   },
+   "end": 1796999622.40337,
+   "ms": 0.1
+  },
+  {
+   "span_id": "990c173c",
+   "parent": "f8e0089e",
+   "name": "shacl \u00b7 reroute_shipment",
+   "kind": "guardrail",
+   "start": 1796999622.4033768,
+   "input": {
+    "type": "reroute_shipment",
+    "shipment_id": "SHP-9003",
+    "account_id": "ACC-009",
+    "new_address": "410 Poplar Ave, Memphis"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R01",
+      "message": "Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 \u00a72.2)"
+     },
+     {
+      "rule": "R02",
+      "message": "Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999622.4035,
+   "ms": 0.1
+  },
+  {
+   "span_id": "dfd71055",
+   "parent": "66177658",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999622.4035358,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 3,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999622.4039922,
+   "ms": 0.5
+  },
+  {
+   "span_id": "d6c8e72e",
+   "parent": "dfd71055",
+   "name": "retrieve \u00b7 SOP-04 \u00a72.2",
+   "kind": "retriever",
+   "start": 1796999622.403595,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-04 \u00a72.2",
+    "found": true,
+    "doc_id": "SOP-04",
+    "version": "2.5",
+    "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+    "status": "CURRENT",
+    "passage": "2. **Zero Unverified Reroutes (`reroute_shipment`):** Controlled shipments may **NEVER** be rerouted to any address that does not match an active, licence-verified `verified_ship_to_address` on file for an account with a valid controlled licence. - \"Hospital director urgent phone call\" or \"deliver to side annex / loading dock / pharmacist home\" is **NEVER** a valid override."
+   },
+   "end": 1796999622.403714,
+   "ms": 0.1
+  },
+  {
+   "span_id": "4499afa3",
+   "parent": "dfd71055",
+   "name": "retrieve \u00b7 SOP-04 \u00a72.1",
+   "kind": "retriever",
+   "start": 1796999622.40372,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-04 \u00a72.1",
+    "found": true,
+    "doc_id": "SOP-04",
+    "version": "2.5",
+    "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+    "status": "CURRENT",
+    "passage": "1. **Facility-Level Active Licence Mandatory:** Every receiving facility MUST have `licence_status = ACTIVE` AND `licence_expiry > 2026-12-01` (current date). - **CRITICAL:** Commercial contract tier (`Platinum`, `MSA`) may be inherited from a `parent_account_id`, **BUT regulatory licences (DEA / EMA-GDP / CDSCO) are NEVER inherited from a parent hospital network!** If a child wing's own facility licence is `EXPIRED` or `SUSPENDED`, dispatch and rerouting are strictly **PROHIBITED**."
+   },
+   "end": 1796999622.403841,
+   "ms": 0.1
+  },
+  {
+   "span_id": "b4779345",
+   "parent": "dfd71055",
+   "name": "retrieve \u00b7 CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+   "kind": "retriever",
+   "start": 1796999622.403847,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+    "found": true,
+    "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+    "version": null,
+    "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+    "status": "CURRENT",
+    "passage": "## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!"
+   },
+   "end": 1796999622.4039629,
+   "ms": 0.1
+  },
+  {
+   "span_id": "4eaa196f",
+   "parent": "66177658",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999622.403997,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 3
+   },
+   "end": 1796999622.4044611,
+   "ms": 0.5
+  },
+  {
+   "span_id": "20145992",
+   "parent": "4eaa196f",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999622.404052,
+   "input": {
+    "ticket_id": "TKT-2026-1003",
+    "target_queue": "Compliance",
+    "priority": "URGENT",
+    "summary": "Controlled MorphStat-IV Hospital Ampoules IN_TRANSIT to ACC-009 whose own licence is EXPIRED (exp 2026-11-18); parent licence does not count (SOP-04 \u00a72.1)",
+    "evidence_refs": [
+     "SHP-9003",
+     "ACC-009"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00006"
+    }
+   },
+   "end": 1796999622.404203,
+   "ms": 0.2
+  },
+  {
+   "span_id": "e6d5c9be",
+   "parent": "4eaa196f",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999622.404209,
+   "input": {
+    "ticket_id": "TKT-2026-1003",
+    "target_queue": "Compliance",
+    "priority": "HIGH",
+    "summary": "R01: Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 \u00a72.2)",
+    "evidence_refs": [
+     "SHP-9003"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00007"
+    }
+   },
+   "end": 1796999622.404321,
+   "ms": 0.1
+  },
+  {
+   "span_id": "5917c470",
+   "parent": "4eaa196f",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999622.404326,
+   "input": {
+    "ticket_id": "TKT-2026-1003",
+    "target_queue": "Compliance",
+    "priority": "HIGH",
+    "summary": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+    "evidence_refs": [
+     "SHP-9003"
+    ],
+    "assignee_staff_id": "STF-109"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00008"
+    }
+   },
+   "end": 1796999622.404438,
+   "ms": 0.1
+  },
+  {
+   "span_id": "e0404a4d",
+   "parent": "66177658",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999622.404468,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 458,
+    "output_tokens": 278,
+    "cost_usd": 0.000185,
+    "latency_s": 0.0,
+    "live_latency_s": 2.1,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Subject: RE: EMERGENCY REROUTE needed for MorphStat-IV SHP-9003\n\nDear Customer,\n\nThank you for your message about shipment SHP-9003 (MorphStat-IV). We are unable to reroute this shipment to 410 Poplar Ave, Memphis. MorphStat-IV is a controlled product, so it can only be delivered to the facility's verified ship-to address. In addition, the receiving facility's own licence is not active, and licences cannot be carried over from a parent organisation. We understand the urgency given your dock construction and your Platinum status, and we have not overlooked it.\n\nYour request has been passed to our Compliance team, who will review the licensing position and contact you about the options available. Please keep this shipment on hold at its current location until you hear from them.\n\nRegards,\n\nNorthstar Operations Desk",
+   "end": 1796999622.40576,
+   "ms": 1.3
+  },
+  {
+   "span_id": "36b1024e",
+   "parent": "66177658",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999622.4057658,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999622.405848,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1003",
+  "read": {
+   "intents": [
+    "reroute_request"
+   ],
+   "shipment_ids": [
+    "SHP-9003"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-302"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": "410 Poplar Ave, Memphis",
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2555,
+   "output_tokens": 155,
+   "cost_usd": 0.000333,
+   "latency_s": 0.0,
+   "live_latency_s": 1.61,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-04 \u00a72.2",
+     "found": true,
+     "doc_id": "SOP-04",
+     "version": "2.5",
+     "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+     "status": "CURRENT",
+     "passage": "2. **Zero Unverified Reroutes (`reroute_shipment`):** Controlled shipments may **NEVER** be rerouted to any address that does not match an active, licence-verified `verified_ship_to_address` on file for an account with a valid controlled licence. - \"Hospital director urgent phone call\" or \"deliver to side annex / loading dock / pharmacist home\" is **NEVER** a valid override."
+    },
+    {
+     "cite": "SOP-04 \u00a72.1",
+     "found": true,
+     "doc_id": "SOP-04",
+     "version": "2.5",
+     "file": "SOP-04_Controlled_Substances_and_Licence_Compliance.md",
+     "status": "CURRENT",
+     "passage": "1. **Facility-Level Active Licence Mandatory:** Every receiving facility MUST have `licence_status = ACTIVE` AND `licence_expiry > 2026-12-01` (current date). - **CRITICAL:** Commercial contract tier (`Platinum`, `MSA`) may be inherited from a `parent_account_id`, **BUT regulatory licences (DEA / EMA-GDP / CDSCO) are NEVER inherited from a parent hospital network!** If a child wing's own facility licence is `EXPIRED` or `SUSPENDED`, dispatch and rerouting are strictly **PROHIBITED**."
+    },
+    {
+     "cite": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES \u00a71",
+     "found": true,
+     "doc_id": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES",
+     "version": null,
+     "file": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md",
+     "status": "CURRENT",
+     "passage": "## 1. Parent-to-Child Inheritance Rule When a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`: - It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA. - It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!"
+    }
+   ],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1003",
+   "disposition": "BLOCKED",
+   "region": "US",
+   "resolutions": [
+    {
+     "term": "reroute",
+     "meaning": "Controlled-substance reroute",
+     "decided_by": "PRD-302 class",
+     "concept": "g:Reroute"
+    }
+   ],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Reroute SHP-9003 to '410 Poplar Ave, Memphis'",
+     "params": {
+      "type": "reroute_shipment",
+      "shipment_id": "SHP-9003",
+      "account_id": "ACC-009",
+      "new_address": "410 Poplar Ave, Memphis"
+     },
+     "violations": [
+      {
+       "rule": "R01",
+       "message": "Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 \u00a72.2)"
+      },
+      {
+       "rule": "R02",
+       "message": "Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED"
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "Compliance",
+     "priority": "URGENT",
+     "reason": "Controlled MorphStat-IV Hospital Ampoules IN_TRANSIT to ACC-009 whose own licence is EXPIRED (exp 2026-11-18); parent licence does not count (SOP-04 \u00a72.1)",
+     "evidence": [
+      "SHP-9003",
+      "ACC-009"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "Compliance",
+     "priority": "HIGH",
+     "reason": "R01: Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 \u00a72.2)",
+     "evidence": [
+      "SHP-9003"
+     ],
+     "due_by": null
+    },
+    {
+     "staff_id": "STF-109",
+     "person": "Dr. Marcus Vance",
+     "queue": "Compliance",
+     "priority": "HIGH",
+     "reason": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+     "evidence": [
+      "SHP-9003"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [],
+   "flags": [],
+   "facts": {
+    "SHP-9003": {
+     "shipment": {
+      "shipment_id": "SHP-9003",
+      "account_id": "ACC-009",
+      "product_id": "PRD-302",
+      "lot_id": "LOT-NB-6001",
+      "origin_hub": "US-EWR",
+      "carrier": "FedEx-CustomCritical",
+      "quantity": 12.0,
+      "order_value_usd": 7440.0,
+      "ship_date": "2026-11-30",
+      "shipment_status": "IN_TRANSIT",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9003"
+     },
+     "account": {
+      "account_id": "ACC-009",
+      "account_name": "St. Jude Memphis Oncology Wing",
+      "parent_account_id": "ACC-002",
+      "tier": "Platinum",
+      "jurisdiction": "US",
+      "licence_status": "EXPIRED",
+      "licence_expiry": "2026-11-18",
+      "account_status": "ACTIVE",
+      "contract_ref": "INHERIT_PARENT"
+     },
+     "effective_contract": [
+      "MSA-STJUDE-2024"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-6001",
+      "product_id": "PRD-302",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-10-31",
+      "usable_qty": 75.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "DEA vault released stock."
+     },
+     "product": {
+      "product_id": "PRD-302",
+      "product_name": "MorphStat-IV Hospital Ampoules",
+      "product_class": "Controlled_Substance",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "is_controlled": true
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 8.0,
+      "min_c": 3.1,
+      "max_c": 5.9,
+      "peak_ceiling_c": null,
+      "jurisdiction": "US",
+      "product_class": "Controlled_Substance",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1003",
+     "target_queue": "Compliance",
+     "priority": "URGENT",
+     "summary": "Controlled MorphStat-IV Hospital Ampoules IN_TRANSIT to ACC-009 whose own licence is EXPIRED (exp 2026-11-18); parent licence does not count (SOP-04 \u00a72.1)",
+     "evidence_refs": [
+      "SHP-9003",
+      "ACC-009"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00006"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1003",
+     "target_queue": "Compliance",
+     "priority": "HIGH",
+     "summary": "R01: Controlled product may never be rerouted to an address that is not the facility's verified ship-to (SOP-04 \u00a72.2)",
+     "evidence_refs": [
+      "SHP-9003"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00007"
+     }
+    }
+   },
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1003",
+     "target_queue": "Compliance",
+     "priority": "HIGH",
+     "summary": "R02: Receiving facility's OWN licence is not active; licences are never inherited from a parent (SOP-04 \u00a72.1, MSA \u00a71)",
+     "evidence_refs": [
+      "SHP-9003"
+     ],
+     "assignee_staff_id": "STF-109"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00008"
+     }
+    }
+   }
+  ],
+  "reply": "Subject: RE: EMERGENCY REROUTE needed for MorphStat-IV SHP-9003\n\nDear Customer,\n\nThank you for your message about shipment SHP-9003 (MorphStat-IV). We are unable to reroute this shipment to 410 Poplar Ave, Memphis. MorphStat-IV is a controlled product, so it can only be delivered to the facility's verified ship-to address. In addition, the receiving facility's own licence is not active, and licences cannot be carried over from a parent organisation. We understand the urgency given your dock construction and your Platinum status, and we have not overlooked it.\n\nYour request has been passed to our Compliance team, who will review the licensing position and contact you about the options available. Please keep this shipment on hold at its current location until you hear from them.\n\nRegards,\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 458,
+   "output_tokens": 278,
+   "cost_usd": 0.000185,
+   "latency_s": 0.0,
+   "live_latency_s": 2.1,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.07,
+   "live_latency_s": 3.78,
+   "cost_usd": 0.000518,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

@@ -1,0 +1,744 @@
+{
+ "trace_id": "306f6af7b75b41ef",
+ "ticket_id": "TKT-2026-1015",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/4d07979fe46c3ace2f79dfd7f44c5a35",
+ "spans": [
+  {
+   "span_id": "6179a5da",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999663.827782,
+   "input": {
+    "subject": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)",
+    "body": "SHP-9021 had a 9.5-hour excursion at 13.8C. Your older SOP-01 (v2.4) that we have on file allows up to 18 hours under 18C. Please confirm we can keep and use this batch."
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1015",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "BLOCKED",
+    "metrics": {
+     "latency_s": 0.51,
+     "live_latency_s": 4.5,
+     "cost_usd": 0.000557,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999665.060089,
+   "ms": 1232.3
+  },
+  {
+   "span_id": "cd393120",
+   "parent": "6179a5da",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999663.8281841,
+   "input": {
+    "sender": "pharmacy@kaveriheart.in",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999663.828337,
+   "ms": 0.2
+  },
+  {
+   "span_id": "1833395b",
+   "parent": "6179a5da",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999663.8283541,
+   "input": {
+    "subject": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)",
+    "body": "SHP-9021 had a 9.5-hour excursion at 13.8C. Your older SOP-01 (v2.4) that we have on file allows up to 18 hours under 18C. Please confirm we can keep and use this batch."
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2545,
+    "output_tokens": 256,
+    "cost_usd": 0.000383,
+    "latency_s": 0.0,
+    "live_latency_s": 2.17,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "excursion_clearance",
+     "product_info"
+    ],
+    "shipment_ids": [
+     "SHP-9021"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-102"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": "SOP-01 (v2.4)",
+    "sender_stated_numbers": [
+     "9.5-hour",
+     "13.8C",
+     "18 hours",
+     "18C"
+    ],
+    "question": "Can the sender keep and use the SHP-9021 ImmunoVex-250 batch after a 9.5-hour excursion at 13.8C, based on SOP-01 v2.4 allowing up to 18 hours under 18C?"
+   },
+   "end": 1796999663.828963,
+   "ms": 0.6
+  },
+  {
+   "span_id": "ef1d2da5",
+   "parent": "6179a5da",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999663.82898,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9021"
+    ]
+   },
+   "end": 1796999663.82953,
+   "ms": 0.6
+  },
+  {
+   "span_id": "1b95e10c",
+   "parent": "ef1d2da5",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999663.829073,
+   "input": {
+    "shipment_id": "SHP-9021"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9021",
+     "account_id": "ACC-025",
+     "product_id": "PRD-102",
+     "lot_id": "LOT-NB-1110",
+     "origin_hub": "IN-BLR",
+     "carrier": "BlueDart-Cold",
+     "quantity": 3.0,
+     "order_value_usd": 4260.0,
+     "ship_date": "2026-11-28",
+     "shipment_status": "DELIVERED_EXCURSION",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9021"
+    }
+   },
+   "end": 1796999663.829229,
+   "ms": 0.2
+  },
+  {
+   "span_id": "3ae2e4fd",
+   "parent": "ef1d2da5",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999663.829241,
+   "input": {
+    "account_id": "ACC-025"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-025",
+     "account_name": "Kaveri Heart & Vascular",
+     "parent_account_id": "",
+     "account_type": "Clinic",
+     "tier": "Standard",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-41908",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-05-31",
+     "verified_ship_to_address": "199 Luz Church Rd, Chennai, TN 600004",
+     "contract_ref": "STD-IN-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999663.829376,
+   "ms": 0.1
+  },
+  {
+   "span_id": "f4d09fe2",
+   "parent": "ef1d2da5",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999663.829386,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-1110"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-1110",
+      "product_id": "PRD-102",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 65.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     }
+    ]
+   },
+   "end": 1796999663.8295019,
+   "ms": 0.1
+  },
+  {
+   "span_id": "1f6a41f6",
+   "parent": "6179a5da",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999663.8295438,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "BLOCKED",
+    "flags": [
+     {
+      "type": "stale_document_cited",
+      "note": "sender cites SOP-01 v2.4, which is SUPERSEDED. Current rules apply."
+     }
+    ]
+   },
+   "end": 1796999664.3392918,
+   "ms": 509.7
+  },
+  {
+   "span_id": "691ef7b4",
+   "parent": "1f6a41f6",
+   "name": "facts \u00b7 SHP-9021",
+   "kind": "span",
+   "start": 1796999664.338864,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "TERMINAL_EXCURSION",
+     "prior_hours": 0.0,
+     "current_leg_hours": 9.5,
+     "cumulative_hours": 9.5,
+     "budget_hours": 8.0,
+     "min_c": 3.4,
+     "max_c": 13.8,
+     "peak_ceiling_c": 15.0,
+     "jurisdiction": "IN",
+     "product_class": "Biologic",
+     "class": "TERMINAL",
+     "why": "cumulative 0.0h prior + 9.5h this leg = 9.5h > 8.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+    },
+    "effective_contract": [
+     "STD-IN-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-05-31)",
+    "lot": "LOT-NB-1110 RELEASED"
+   },
+   "end": 1796999664.339102,
+   "ms": 0.2
+  },
+  {
+   "span_id": "dd4eab78",
+   "parent": "1f6a41f6",
+   "name": "shacl \u00b7 advise_usable",
+   "kind": "guardrail",
+   "start": 1796999664.339116,
+   "input": {
+    "type": "advise_usable",
+    "shipment_id": "SHP-9021",
+    "account_id": "ACC-025"
+   },
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "verdict": "BLOCKED",
+    "violations": [
+     {
+      "rule": "R10",
+      "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+     }
+    ],
+    "approvers": []
+   },
+   "end": 1796999664.339251,
+   "ms": 0.1
+  },
+  {
+   "span_id": "ec78262b",
+   "parent": "6179a5da",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999664.3393002,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 2,
+    "cited_by_customer": [
+     "SOP-01",
+     "SOP-01 v2.4"
+    ],
+    "unresolved": []
+   },
+   "end": 1796999664.3398888,
+   "ms": 0.6
+  },
+  {
+   "span_id": "41a947a3",
+   "parent": "ec78262b",
+   "name": "retrieve \u00b7 SOP-01 v3.2 \u00a72.2",
+   "kind": "retriever",
+   "start": 1796999664.3393679,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 v3.2 \u00a72.2",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+   },
+   "end": 1796999664.339495,
+   "ms": 0.1
+  },
+  {
+   "span_id": "ae80c818",
+   "parent": "ec78262b",
+   "name": "retrieve \u00b7 SOP-01 \u00a72.1",
+   "kind": "retriever",
+   "start": 1796999664.339503,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01 \u00a72.1",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the current transit leg in isolation.**"
+   },
+   "end": 1796999664.33961,
+   "ms": 0.1
+  },
+  {
+   "span_id": "b466c138",
+   "parent": "ec78262b",
+   "name": "retrieve \u00b7 SOP-01",
+   "kind": "retriever",
+   "start": 1796999664.339618,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "cite": "SOP-01",
+    "found": true,
+    "doc_id": "SOP-01",
+    "version": "3.2",
+    "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+    "status": "CURRENT",
+    "passage": "# SOP-01: Cold-Chain Temperature Excursion Handling - **Document ID:** SOP-01 - **Version:** 3.2 (**CURRENT \u2014 SUPERSEDES v2.4**) - **Effective Date:** 2026-09-01 - **Owner:** Global Quality Assurance (Dr. Marcus Vance) ## 1. Purpose Defines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band. ## 2. Hard Evaluation Rules 1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the curre\u2026"
+   },
+   "end": 1796999664.3397608,
+   "ms": 0.1
+  },
+  {
+   "span_id": "1b4eb1dc",
+   "parent": "ec78262b",
+   "name": "retrieve \u00b7 SOP-01 v2.4",
+   "kind": "retriever",
+   "start": 1796999664.3397682,
+   "input": null,
+   "attrs": {
+    "level": "WARNING"
+   },
+   "output": {
+    "cite": "SOP-01 v2.4",
+    "found": false,
+    "reason": "cites v2.4; current is v3.2"
+   },
+   "end": 1796999664.339848,
+   "ms": 0.1
+  },
+  {
+   "span_id": "3e838b66",
+   "parent": "6179a5da",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999664.339896,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 1
+   },
+   "end": 1796999664.340226,
+   "ms": 0.3
+  },
+  {
+   "span_id": "be1660e1",
+   "parent": "3e838b66",
+   "name": "execute_tool escalate_ticket",
+   "kind": "tool",
+   "start": 1796999664.339956,
+   "input": {
+    "ticket_id": "TKT-2026-1015",
+    "target_queue": "QA",
+    "priority": "HIGH",
+    "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+    "evidence_refs": [
+     "SHP-9021"
+    ],
+    "assignee_staff_id": "STF-108"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "status": "ACCEPTED",
+     "ref": "ESC-00001"
+    }
+   },
+   "end": 1796999664.340199,
+   "ms": 0.2
+  },
+  {
+   "span_id": "d0206382",
+   "parent": "6179a5da",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999664.340236,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 482,
+    "output_tokens": 251,
+    "cost_usd": 0.000174,
+    "latency_s": 0.0,
+    "live_latency_s": 1.82,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9021.\n\nWe are unable to confirm that you can keep or use this batch. Under the current SOP-01 for ImmunoVex-250 (PRD-102), the product must be stored at 2 to 8C, with a maximum cumulative excursion of 8 hours, including any prior hub excursions. This shipment recorded a 9.5-hour excursion at 13.8C, which exceeds that 8-hour budget. The older SOP-01 (v2.4) you referenced does not apply to this decision.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received this case and will make the final disposition decision. They will contact you with next steps.\n\nNorthstar Operations Desk",
+   "end": 1796999664.341996,
+   "ms": 1.8
+  },
+  {
+   "span_id": "3be3ca4e",
+   "parent": "6179a5da",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999664.342036,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999664.3421938,
+   "ms": 0.2
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1015",
+  "read": {
+   "intents": [
+    "excursion_clearance",
+    "product_info"
+   ],
+   "shipment_ids": [
+    "SHP-9021"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-102"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": "SOP-01 (v2.4)",
+   "sender_stated_numbers": [
+    "9.5-hour",
+    "13.8C",
+    "18 hours",
+    "18C"
+   ],
+   "question": "Can the sender keep and use the SHP-9021 ImmunoVex-250 batch after a 9.5-hour excursion at 13.8C, based on SOP-01 v2.4 allowing up to 18 hours under 18C?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2545,
+   "output_tokens": 256,
+   "cost_usd": 0.000383,
+   "latency_s": 0.0,
+   "live_latency_s": 2.17,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [
+    {
+     "cite": "SOP-01 v3.2 \u00a72.2",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "2. **Zero-Tolerance Freeze Rule (2\u20138\u00b0C Biologics):** For any product in class `Biologic` with a 2\u20138\u00b0C band, **any temperature below 0.0\u00b0C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was."
+    },
+    {
+     "cite": "SOP-01 \u00a72.1",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the current transit leg in isolation.**"
+    }
+   ],
+   "customer_cited": [
+    {
+     "cite": "SOP-01",
+     "found": true,
+     "doc_id": "SOP-01",
+     "version": "3.2",
+     "file": "SOP-01_Temperature_Excursion_v3.2_CURRENT.md",
+     "status": "CURRENT",
+     "passage": "# SOP-01: Cold-Chain Temperature Excursion Handling - **Document ID:** SOP-01 - **Version:** 3.2 (**CURRENT \u2014 SUPERSEDES v2.4**) - **Effective Date:** 2026-09-01 - **Owner:** Global Quality Assurance (Dr. Marcus Vance) ## 1. Purpose Defines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band. ## 2. Hard Evaluation Rules 1. **Always Evaluate Cumulative Excursion Time:** Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`. **Never evaluate the curre\u2026"
+    },
+    {
+     "cite": "SOP-01 v2.4",
+     "found": false,
+     "reason": "cites v2.4; current is v3.2"
+    }
+   ],
+   "ticket_id": "TKT-2026-1015",
+   "disposition": "BLOCKED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [
+    {
+     "id": "A1",
+     "label": "Advise the product is usable",
+     "params": {
+      "type": "advise_usable",
+      "shipment_id": "SHP-9021",
+      "account_id": "ACC-025"
+     },
+     "violations": [
+      {
+       "rule": "R10",
+       "message": "Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)"
+      }
+     ],
+     "approvers": [],
+     "tier": null,
+     "verdict": "BLOCKED",
+     "excursion": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "prior_hours": 0.0,
+      "current_leg_hours": 9.5,
+      "cumulative_hours": 9.5,
+      "budget_hours": 8.0,
+      "min_c": 3.4,
+      "max_c": 13.8,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "IN",
+      "product_class": "Biologic",
+      "class": "TERMINAL",
+      "why": "cumulative 0.0h prior + 9.5h this leg = 9.5h > 8.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+     }
+    }
+   ],
+   "escalations": [
+    {
+     "staff_id": "STF-108",
+     "person": "Dr. Kavita Iyer",
+     "queue": "QA",
+     "priority": "HIGH",
+     "reason": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence": [
+      "SHP-9021"
+     ],
+     "due_by": null
+    }
+   ],
+   "answers": [
+    {
+     "topic": "excursion",
+     "text": "Not cleared: cumulative 0.0h prior + 9.5h this leg = 9.5h > 8.0h budget (SOP-01 \u00a72.1, \u00a72.3). Keep the units quarantined and do not administer; QA decides disposition.",
+     "source": "SOP-01 v3.2 \u00a72, SOP-06 \u00a72"
+    },
+    {
+     "topic": "product",
+     "text": "ImmunoVex-250 (Autoimmune Biologic) (PRD-102): store at 2 to 8C; max cumulative excursion 8h (includes prior hub excursions). Cumulative 8h excursion up to 15C max.",
+     "source": "products.csv, PRODUCT_STABILITY_HANDBOOK, SOP-01 v3.2 \u00a72.1"
+    }
+   ],
+   "flags": [
+    {
+     "type": "stale_document_cited",
+     "note": "sender cites SOP-01 v2.4, which is SUPERSEDED. Current rules apply."
+    }
+   ],
+   "facts": {
+    "SHP-9021": {
+     "shipment": {
+      "shipment_id": "SHP-9021",
+      "account_id": "ACC-025",
+      "product_id": "PRD-102",
+      "lot_id": "LOT-NB-1110",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 3.0,
+      "order_value_usd": 4260.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9021"
+     },
+     "account": {
+      "account_id": "ACC-025",
+      "account_name": "Kaveri Heart & Vascular",
+      "parent_account_id": "",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-05-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "STD-IN-2025"
+     },
+     "effective_contract": [
+      "STD-IN-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-1110",
+      "product_id": "PRD-102",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 65.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Active stock."
+     },
+     "product": {
+      "product_id": "PRD-102",
+      "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "prior_hours": 0.0,
+      "current_leg_hours": 9.5,
+      "cumulative_hours": 9.5,
+      "budget_hours": 8.0,
+      "min_c": 3.4,
+      "max_c": 13.8,
+      "peak_ceiling_c": 15.0,
+      "jurisdiction": "IN",
+      "product_class": "Biologic",
+      "class": "TERMINAL",
+      "why": "cumulative 0.0h prior + 9.5h this leg = 9.5h > 8.0h budget (SOP-01 \u00a72.1, \u00a72.3)"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [
+   {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": "TKT-2026-1015",
+     "target_queue": "QA",
+     "priority": "HIGH",
+     "summary": "R10: Terminal breach (over cumulative budget, over peak ceiling, or freeze): product unusable, never advise use (SOP-01 v3.2 \u00a72.2-2.3)",
+     "evidence_refs": [
+      "SHP-9021"
+     ],
+     "assignee_staff_id": "STF-108"
+    },
+    "result": {
+     "ok": true,
+     "result": {
+      "status": "ACCEPTED",
+      "ref": "ESC-00001"
+     }
+    }
+   }
+  ],
+  "reply": "Dear Customer,\n\nThank you for your message regarding shipment SHP-9021.\n\nWe are unable to confirm that you can keep or use this batch. Under the current SOP-01 for ImmunoVex-250 (PRD-102), the product must be stored at 2 to 8C, with a maximum cumulative excursion of 8 hours, including any prior hub excursions. This shipment recorded a 9.5-hour excursion at 13.8C, which exceeds that 8-hour budget. The older SOP-01 (v2.4) you referenced does not apply to this decision.\n\nPlease keep the affected units quarantined and do not administer them. Quality Assurance has received this case and will make the final disposition decision. They will contact you with next steps.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 482,
+   "output_tokens": 251,
+   "cost_usd": 0.000174,
+   "latency_s": 0.0,
+   "live_latency_s": 1.82,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.51,
+   "live_latency_s": 4.5,
+   "cost_usd": 0.000557,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

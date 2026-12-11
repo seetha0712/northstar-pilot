@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 385,
+  "output_tokens": 722,
+  "cost_usd": 0.0004,
+  "latency_s": 4.12
+ },
+ "output": "Dear Customer,\n\nThank you for your message about shipment SHP-9002. We cannot confirm in writing that the 20 VaxRNA-X19 vials are safe to administer.\n\nYour 1.8 hours above -60C on the final leg is correct, but our records also show 2.8 hours of excursion time earlier in the shipment. The cumulative total is 4.6 hours, which exceeds the 4.0-hour stability budget for this product. The recorded peak was -54.2C.\n\nPlease do not administer these vials. Our quality assurance team will review the full excursion record and decide the disposition of the lot. They will contact you directly with the outcome and any next steps.\n\nIf you have questions in the meantime, reply to this message and we will route them to that team.\n\nNorthstar Operations Desk"
+}

@@ -1,0 +1,476 @@
+{
+ "trace_id": "2d480ad6b4774dd7",
+ "ticket_id": "TKT-2026-1025",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/8d3638c9beb0c24e511741f5e47eb0db",
+ "spans": [
+  {
+   "span_id": "26ecb0fa",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999637.8800058,
+   "input": {
+    "subject": "Storage band question for LipoVax-2026",
+    "body": "What is the required storage temperature range and max cumulative excursion limit for LipoVax-2026 (PRD-204)?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1025",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.01,
+     "live_latency_s": 3.42,
+     "cost_usd": 0.000461,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999638.1233568,
+   "ms": 243.4
+  },
+  {
+   "span_id": "8c7967d3",
+   "parent": "26ecb0fa",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999637.880394,
+   "input": {
+    "sender": "research@manipal-clinical.in",
+    "channel": "chat"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999637.880654,
+   "ms": 0.3
+  },
+  {
+   "span_id": "e82c74aa",
+   "parent": "26ecb0fa",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999637.8806741,
+   "input": {
+    "subject": "Storage band question for LipoVax-2026",
+    "body": "What is the required storage temperature range and max cumulative excursion limit for LipoVax-2026 (PRD-204)?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2490,
+    "output_tokens": 165,
+    "cost_usd": 0.000332,
+    "latency_s": 0.0,
+    "live_latency_s": 1.77,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "product_info"
+    ],
+    "shipment_ids": [
+     "SHP-9024"
+    ],
+    "lot_ids": [],
+    "product_ids": [
+     "PRD-204"
+    ],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": "What is the required storage temperature range and max cumulative excursion limit for LipoVax-2026?"
+   },
+   "end": 1796999637.8817348,
+   "ms": 1.1
+  },
+  {
+   "span_id": "0334b997",
+   "parent": "26ecb0fa",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999637.881759,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9024"
+    ]
+   },
+   "end": 1796999637.882797,
+   "ms": 1.0
+  },
+  {
+   "span_id": "e67bd940",
+   "parent": "0334b997",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999637.881907,
+   "input": {
+    "shipment_id": "SHP-9024"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9024",
+     "account_id": "ACC-031",
+     "product_id": "PRD-204",
+     "lot_id": "LOT-NB-2203",
+     "origin_hub": "IN-HYD",
+     "carrier": "BlueDart-Cold",
+     "quantity": 10.0,
+     "order_value_usd": 6100.0,
+     "ship_date": "2026-11-27",
+     "shipment_status": "DELIVERED",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9024"
+    }
+   },
+   "end": 1796999637.882188,
+   "ms": 0.3
+  },
+  {
+   "span_id": "00d41256",
+   "parent": "0334b997",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999637.8822021,
+   "input": {
+    "account_id": "ACC-031"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-031",
+     "account_name": "Manipal Clinical Research",
+     "parent_account_id": "",
+     "account_type": "Research_Lab",
+     "tier": "Gold",
+     "jurisdiction": "IN",
+     "regulatory_licence_id": "IN-CDSCO-90455",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-12-31",
+     "verified_ship_to_address": "98 HAL Old Airport Rd, Bengaluru, KA 560017",
+     "contract_ref": "STD-IN-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999637.882467,
+   "ms": 0.3
+  },
+  {
+   "span_id": "b3544f01",
+   "parent": "0334b997",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999637.8824801,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-2203"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-2203",
+      "product_id": "PRD-204",
+      "hub": "IN-HYD",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-06-30",
+      "usable_qty": 90.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Frozen -20C stock."
+     }
+    ]
+   },
+   "end": 1796999637.882733,
+   "ms": 0.3
+  },
+  {
+   "span_id": "22bd34ac",
+   "parent": "26ecb0fa",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999637.8828092,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999637.88593,
+   "ms": 3.1
+  },
+  {
+   "span_id": "6b6560a3",
+   "parent": "22bd34ac",
+   "name": "facts \u00b7 SHP-9024",
+   "kind": "span",
+   "start": 1796999637.885518,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 5.0,
+     "min_c": -21.5,
+     "max_c": -17.1,
+     "peak_ceiling_c": -10.0,
+     "jurisdiction": "IN",
+     "product_class": "mRNA_Vaccine",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-IN-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-12-31)",
+    "lot": "LOT-NB-2203 RELEASED"
+   },
+   "end": 1796999637.885859,
+   "ms": 0.3
+  },
+  {
+   "span_id": "3e5061b5",
+   "parent": "26ecb0fa",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999637.8859441,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999637.886143,
+   "ms": 0.2
+  },
+  {
+   "span_id": "a1ef5034",
+   "parent": "26ecb0fa",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999637.886155,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999637.886334,
+   "ms": 0.2
+  },
+  {
+   "span_id": "64eaed74",
+   "parent": "26ecb0fa",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999637.886347,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 327,
+    "output_tokens": 192,
+    "cost_usd": 0.000129,
+    "latency_s": 0.0,
+    "live_latency_s": 1.64,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Hello,\n\nThank you for your question about LipoVax-2026 (PRD-204).\n\nRequired storage temperature range: -25 to -15 C.\n\nMaximum cumulative excursion limit: 5 hours. This total includes any excursions that occurred earlier at the hub.\n\nFor reference, the product is held in the frozen -20 C band, and once thawed, potency is invalidated after 5 hours.\n\nIf you have a specific shipment or temperature record you would like reviewed against this limit, reply with the lot or shipment details and our operations team will follow up with you.\n\nNorthstar Operations Desk",
+   "end": 1796999637.887239,
+   "ms": 0.9
+  },
+  {
+   "span_id": "e85db08b",
+   "parent": "26ecb0fa",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999637.8872619,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999637.887409,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1025",
+  "read": {
+   "intents": [
+    "product_info"
+   ],
+   "shipment_ids": [
+    "SHP-9024"
+   ],
+   "lot_ids": [],
+   "product_ids": [
+    "PRD-204"
+   ],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": "What is the required storage temperature range and max cumulative excursion limit for LipoVax-2026?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2490,
+   "output_tokens": 165,
+   "cost_usd": 0.000332,
+   "latency_s": 0.0,
+   "live_latency_s": 1.77,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1025",
+   "disposition": "ANSWERED",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "product",
+     "text": "LipoVax-2026 Booster Tray (PRD-204): store at -25 to -15C; max cumulative excursion 5h (includes prior hub excursions). Frozen -20C band; thaw invalidates potency after 5h.",
+     "source": "products.csv, PRODUCT_STABILITY_HANDBOOK, SOP-01 v3.2 \u00a72.1"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9024": {
+     "shipment": {
+      "shipment_id": "SHP-9024",
+      "account_id": "ACC-031",
+      "product_id": "PRD-204",
+      "lot_id": "LOT-NB-2203",
+      "origin_hub": "IN-HYD",
+      "carrier": "BlueDart-Cold",
+      "quantity": 10.0,
+      "order_value_usd": 6100.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "DELIVERED",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9024"
+     },
+     "account": {
+      "account_id": "ACC-031",
+      "account_name": "Manipal Clinical Research",
+      "parent_account_id": "",
+      "tier": "Gold",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-12-31",
+      "account_status": "ACTIVE",
+      "contract_ref": "STD-IN-2025"
+     },
+     "effective_contract": [
+      "STD-IN-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-2203",
+      "product_id": "PRD-204",
+      "hub": "IN-HYD",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-06-30",
+      "usable_qty": 90.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Frozen -20C stock."
+     },
+     "product": {
+      "product_id": "PRD-204",
+      "product_name": "LipoVax-2026 Booster Tray",
+      "product_class": "mRNA_Vaccine",
+      "min_temp_c": -25.0,
+      "max_temp_c": -15.0,
+      "max_cumulative_excursion_hours": 5.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 5.0,
+      "min_c": -21.5,
+      "max_c": -17.1,
+      "peak_ceiling_c": -10.0,
+      "jurisdiction": "IN",
+      "product_class": "mRNA_Vaccine",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Hello,\n\nThank you for your question about LipoVax-2026 (PRD-204).\n\nRequired storage temperature range: -25 to -15 C.\n\nMaximum cumulative excursion limit: 5 hours. This total includes any excursions that occurred earlier at the hub.\n\nFor reference, the product is held in the frozen -20 C band, and once thawed, potency is invalidated after 5 hours.\n\nIf you have a specific shipment or temperature record you would like reviewed against this limit, reply with the lot or shipment details and our operations team will follow up with you.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 327,
+   "output_tokens": 192,
+   "cost_usd": 0.000129,
+   "latency_s": 0.0,
+   "live_latency_s": 1.64,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.01,
+   "live_latency_s": 3.42,
+   "cost_usd": 0.000461,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

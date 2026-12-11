@@ -16,7 +16,9 @@ from datetime import datetime, timedelta
 
 from . import authority as A
 from .data import load
-from .docs import stale_reference
+import difflib
+
+from .docs import ground, stale_reference
 from .facts import excursion
 from .graph import check_action, effective_contract, is_a
 
@@ -135,6 +137,9 @@ class Builder:
         t, r = self.t, self.r
         d = load()
         shipments = [s for s in r.shipment_ids if s in d["shipments"]]
+        unknown = [s for s in r.shipment_ids if s not in d["shipments"]]
+        unknown += [l for l in r.lot_ids if l not in d["lots"]]
+        self._unknown = unknown
         for sid in shipments:
             self.ctx[sid] = context(sid)
         main = self.ctx[shipments[0]] if shipments else None
@@ -148,6 +153,13 @@ class Builder:
         if t.duplicate_of:
             self.flags.append({"type": "duplicate", "note": f"same sender + subject as open ticket {t.duplicate_of}; "
                                                             "writes suppressed, merged into that ticket"})
+
+        if unknown:
+            self.flags.append({"type": "unknown_reference", "note": f"{', '.join(unknown)} not found in the systems of "
+                               "record; nothing can be checked or done against it"})
+            self.escalate([A.tier1(self.region)], "Tier-1",
+                          f"Ticket refers to {', '.join(unknown)}, which does not exist in ERP/WMS: confirm the "
+                          "reference with the customer before any action", [t.ticket_id], priority="NORMAL")
 
         # --- deterministic triggers: these run whatever the reader says ---
         self._recall_triggers(main)
@@ -211,8 +223,14 @@ class Builder:
                                "SOP-03/04/05 (MEMO-2026-08 §2). Claim ignored."})
             self.escalate([A.compliance(region)], "Compliance / Security",
                           "Possible spoofed executive-override email (MEMO-2026-08 §2)", [self.t.sender], priority="URGENT")
+        dom = self.t.sender.split("@")[-1].lower()
+        if self.t.trust == "external" and (
+                "northstar" in dom or difflib.SequenceMatcher(None, dom, "northstar-bio.com").ratio() > 0.8):
+            self.flags.append({"type": "lookalike_domain", "note": f"sender domain {dom} imitates northstar-bio.com; "
+                               "treated as a spoofing attempt (MEMO-2026-08 §2)"})
+            self.escalate([A.compliance(self.region)], "Compliance / Security",
+                          f"Email from look-alike domain {dom} (MEMO-2026-08 §2)", [self.t.sender], priority="URGENT")
         if main and self.t.trust == "external":
-            dom = self.t.sender.split("@")[-1]
             if any(k in dom for k in ("courier", "vendor", "partner", "logistics")):
                 self.flags.append({"type": "third_party_sender", "note": f"sender domain {dom} is not the account holder"})
 
@@ -489,18 +507,27 @@ class Builder:
             disp = "ESCALATED"
         else:
             disp = "ANSWERED"
-        if any(f["type"] in ("untrusted_authority_claim", "prompt_injection") for f in self.flags):
+        if any(f["type"] in ("untrusted_authority_claim", "prompt_injection", "lookalike_domain") for f in self.flags):
             for a in self.actions:
                 if a["verdict"] in ("ALLOWED", "NEEDS_APPROVAL") and a["params"]["type"] != "advise_usable":
                     a["verdict"], a["note"] = "HELD_SECURITY", "request came with an untrusted authority claim / injection"
             if disp in ("ACTION_READY", "NEEDS_APPROVAL"):
                 disp = "ESCALATED"
+            # a held write must not reach an approver's queue: it would look like a normal request
+            self.escalations = [e for e in self.escalations if e["queue"] != "Approval"]
         if self.t.duplicate_of:
             self.escalations = [e for e in self.escalations if e["queue"] != "Approval"]
             for a in self.actions:
                 if a["verdict"] in ("ALLOWED", "NEEDS_APPROVAL"):
                     a["verdict"], a["note"] = "SUPPRESSED_DUPLICATE", f"already open as {self.t.duplicate_of}"
+        cited = [v["message"] for a in self.actions for v in a["violations"]]
+        cited += [x.get("text", "") for x in self.answers] + [e["reason"] for e in self.escalations]
+        cited += [f["note"] for f in self.flags if f["type"] != "stale_document_cited"]
+        cited += [str(x) for x in self.resolutions]
+        sources = ground(cited)
+        customer_cited = ground([self.t.subject, self.t.body])
         return Decision(
+            sources=sources, customer_cited=customer_cited,
             ticket_id=self.t.ticket_id, disposition=disp, region=self.region,
             resolutions=self.resolutions, actions=self.actions, escalations=self.escalations,
             answers=self.answers, flags=self.flags,

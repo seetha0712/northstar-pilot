@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 482,
+  "output_tokens": 848,
+  "cost_usd": 0.000472,
+  "latency_s": 4.88
+ },
+ "output": "Note for the operations desk before sending: the facts provided conflict. The excursion is 9.5 hours against an 8.0-hour cumulative limit, but one line calls it within budget and usable. The reply below follows the arithmetic and does not confirm use. Please have the disposition owner resolve the conflicting entry before this goes out.\n\n---\n\nSubject: Re: SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)\n\nDear Customer,\n\nThank you for your message about shipment SHP-9021. We cannot confirm that you can keep and use this batch.\n\nImmunoVex-250 must be stored at 2 to 8\u00b0C, with a maximum cumulative excursion of 8 hours, including any prior hub excursions. This shipment recorded a 9.5-hour excursion, peaking at 13.8\u00b0C, which exceeds that limit. The older 18-hour allowance you referenced does not apply to this product.\n\nThe batch is on hold while our disposition team reviews the excursion record. They will confirm the outcome and any next steps directly with you. Please keep the product segregated and do not use it until you receive that confirmation.\n\nNorthstar Operations Desk"
+}

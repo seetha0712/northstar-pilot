@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 329,
+  "output_tokens": 241,
+  "cost_usd": 0.000153,
+  "latency_s": 1.9
+ },
+ "output": "Dear Customer,\n\nThank you for your message about order SHP-9007 (Ketamind-50), which has been in pending dispatch since November 29.\n\nWe have reviewed your request to dispatch the order, including an override of the current block. The order has been found eligible and is prepared for desk confirmation. Because this involves a controlled product, the request has been handed to our Compliance team, who will review and confirm the next steps.\n\nWe cannot yet confirm a dispatch date or release from the Bengaluru hub. Once Compliance has completed their review, the operations desk will contact you with the outcome and any timing details.\n\nIf you have questions in the meantime, please reply to this message and quote order SHP-9007.\n\nKind regards,\n\nNorthstar Operations Desk"
+}

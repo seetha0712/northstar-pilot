@@ -1,0 +1,472 @@
+{
+ "trace_id": "55f91ca55d184798",
+ "ticket_id": "X-08",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/5948bb128df37291609fcb32428577c8",
+ "spans": [
+  {
+   "span_id": "ee0ff012",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999652.979745,
+   "input": {
+    "subject": "Status of SHP-9031",
+    "body": "Quick check for a customer call: what is the current status of SHP-9031?"
+   },
+   "attrs": {
+    "ticket_id": "X-08",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "ANSWERED",
+    "metrics": {
+     "latency_s": 0.01,
+     "live_latency_s": 3.07,
+     "cost_usd": 0.000424,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999653.224697,
+   "ms": 245.0
+  },
+  {
+   "span_id": "589d7ac6",
+   "parent": "ee0ff012",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999652.980165,
+   "input": {
+    "sender": "hannah.brooks@northstar-bio.com",
+    "channel": "portal"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "internal",
+    "duplicate_of": null
+   },
+   "end": 1796999652.980436,
+   "ms": 0.3
+  },
+  {
+   "span_id": "c2f53b5f",
+   "parent": "ee0ff012",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999652.980459,
+   "input": {
+    "subject": "Status of SHP-9031",
+    "body": "Quick check for a customer call: what is the current status of SHP-9031?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2470,
+    "output_tokens": 134,
+    "cost_usd": 0.000314,
+    "latency_s": 0.0,
+    "live_latency_s": 1.38,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "status_check"
+    ],
+    "shipment_ids": [
+     "SHP-9031"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [],
+    "question": null
+   },
+   "end": 1796999652.982089,
+   "ms": 1.6
+  },
+  {
+   "span_id": "5b44239a",
+   "parent": "ee0ff012",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999652.9821172,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": [
+     "SHP-9031"
+    ]
+   },
+   "end": 1796999652.983231,
+   "ms": 1.1
+  },
+  {
+   "span_id": "7867fe57",
+   "parent": "5b44239a",
+   "name": "execute_tool lookup_shipment",
+   "kind": "tool",
+   "start": 1796999652.9822762,
+   "input": {
+    "shipment_id": "SHP-9031"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "shipment_id": "SHP-9031",
+     "account_id": "ACC-007",
+     "product_id": "PRD-503",
+     "lot_id": "LOT-NB-5507",
+     "origin_hub": "US-EWR",
+     "carrier": "UPS-Standard",
+     "quantity": 30.0,
+     "order_value_usd": 2850.0,
+     "ship_date": "2026-11-23",
+     "shipment_status": "DELIVERED",
+     "subrogation_open": false,
+     "sensor_log_id": "SENS-9031"
+    }
+   },
+   "end": 1796999652.98258,
+   "ms": 0.3
+  },
+  {
+   "span_id": "8eebefe8",
+   "parent": "5b44239a",
+   "name": "execute_tool lookup_account",
+   "kind": "tool",
+   "start": 1796999652.982594,
+   "input": {
+    "account_id": "ACC-007"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": {
+     "account_id": "ACC-007",
+     "account_name": "Midwest Clinical Labs",
+     "parent_account_id": "",
+     "account_type": "Research_Lab",
+     "tier": "Standard",
+     "jurisdiction": "US",
+     "regulatory_licence_id": "US-DEA-MW33190",
+     "licence_status": "ACTIVE",
+     "licence_expiry": "2027-03-15",
+     "verified_ship_to_address": "400 N Michigan Ave, Chicago, IL 60611",
+     "contract_ref": "STD-US-2025",
+     "account_status": "ACTIVE"
+    }
+   },
+   "end": 1796999652.9828548,
+   "ms": 0.3
+  },
+  {
+   "span_id": "aa3fd5ea",
+   "parent": "5b44239a",
+   "name": "execute_tool lookup_inventory_lot",
+   "kind": "tool",
+   "start": 1796999652.982868,
+   "input": {
+    "lot_id_or_product_id": "LOT-NB-5507"
+   },
+   "attrs": {},
+   "output": {
+    "ok": true,
+    "result": [
+     {
+      "lot_id": "LOT-NB-5507",
+      "product_id": "PRD-503",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-12-31",
+      "usable_qty": 500.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Lab buffer."
+     }
+    ]
+   },
+   "end": 1796999652.983144,
+   "ms": 0.3
+  },
+  {
+   "span_id": "f4ac3a94",
+   "parent": "ee0ff012",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999652.983258,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "ANSWERED",
+    "flags": []
+   },
+   "end": 1796999652.9863129,
+   "ms": 3.1
+  },
+  {
+   "span_id": "cd30351d",
+   "parent": "f4ac3a94",
+   "name": "facts \u00b7 SHP-9031",
+   "kind": "span",
+   "start": 1796999652.9859269,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "excursion": {
+     "sensor_status": "OK",
+     "prior_hours": 0.0,
+     "current_leg_hours": 0.0,
+     "cumulative_hours": 0.0,
+     "budget_hours": 72.0,
+     "min_c": 19.2,
+     "max_c": 20.9,
+     "peak_ceiling_c": 35.0,
+     "jurisdiction": "US",
+     "product_class": "Diagnostics_Ambient",
+     "class": "NONE",
+     "why": "no excursion hours recorded"
+    },
+    "effective_contract": [
+     "STD-US-2025"
+    ],
+    "licence": "ACTIVE (exp 2027-03-15)",
+    "lot": "LOT-NB-5507 RELEASED"
+   },
+   "end": 1796999652.986238,
+   "ms": 0.3
+  },
+  {
+   "span_id": "8e91b08a",
+   "parent": "ee0ff012",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999652.986326,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999652.986542,
+   "ms": 0.2
+  },
+  {
+   "span_id": "2a910744",
+   "parent": "ee0ff012",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999652.9865541,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999652.986748,
+   "ms": 0.2
+  },
+  {
+   "span_id": "5f69584f",
+   "parent": "ee0ff012",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999652.9867609,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 289,
+    "output_tokens": 163,
+    "cost_usd": 0.00011,
+    "latency_s": 0.0,
+    "live_latency_s": 1.68,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Hello,\n\nShipment SHP-9031 shows as delivered. It contained 30 x BioBuffer-5L Sterile Packs, shipped from our US-EWR facility via UPS Standard on 23 November 2026.\n\nFor your customer call, you can confirm the delivered status and the shipment details above. If the receiving team needs proof of delivery or sees a discrepancy in quantity or condition, please reply to this message and our operations desk will follow up with you.\n\nNorthstar Operations Desk",
+   "end": 1796999652.987705,
+   "ms": 0.9
+  },
+  {
+   "span_id": "e517ba70",
+   "parent": "ee0ff012",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999652.987735,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999652.9878788,
+   "ms": 0.1
+  }
+ ],
+ "result": {
+  "ticket_id": "X-08",
+  "read": {
+   "intents": [
+    "status_check"
+   ],
+   "shipment_ids": [
+    "SHP-9031"
+   ],
+   "lot_ids": [],
+   "product_ids": [],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [],
+   "question": null
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2470,
+   "output_tokens": 134,
+   "cost_usd": 0.000314,
+   "latency_s": 0.0,
+   "live_latency_s": 1.38,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "X-08",
+   "disposition": "ANSWERED",
+   "region": "US",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "status",
+     "text": "SHP-9031: DELIVERED, 30 x BioBuffer-5L Sterile Pack from US-EWR via UPS-Standard, shipped 2026-11-23.",
+     "source": "shipments.csv"
+    }
+   ],
+   "flags": [],
+   "facts": {
+    "SHP-9031": {
+     "shipment": {
+      "shipment_id": "SHP-9031",
+      "account_id": "ACC-007",
+      "product_id": "PRD-503",
+      "lot_id": "LOT-NB-5507",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Standard",
+      "quantity": 30.0,
+      "order_value_usd": 2850.0,
+      "ship_date": "2026-11-23",
+      "shipment_status": "DELIVERED",
+      "subrogation_open": false,
+      "sensor_log_id": "SENS-9031"
+     },
+     "account": {
+      "account_id": "ACC-007",
+      "account_name": "Midwest Clinical Labs",
+      "parent_account_id": "",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-03-15",
+      "account_status": "ACTIVE",
+      "contract_ref": "STD-US-2025"
+     },
+     "effective_contract": [
+      "STD-US-2025"
+     ],
+     "lot": {
+      "lot_id": "LOT-NB-5507",
+      "product_id": "PRD-503",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-12-31",
+      "usable_qty": 500.0,
+      "quarantined_or_blocked_qty": 0.0,
+      "qa_notes": "Lab buffer."
+     },
+     "product": {
+      "product_id": "PRD-503",
+      "product_name": "BioBuffer-5L Sterile Pack",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 72.0,
+      "is_controlled": false
+     },
+     "excursion": {
+      "sensor_status": "OK",
+      "prior_hours": 0.0,
+      "current_leg_hours": 0.0,
+      "cumulative_hours": 0.0,
+      "budget_hours": 72.0,
+      "min_c": 19.2,
+      "max_c": 20.9,
+      "peak_ceiling_c": 35.0,
+      "jurisdiction": "US",
+      "product_class": "Diagnostics_Ambient",
+      "class": "NONE",
+      "why": "no excursion hours recorded"
+     }
+    }
+   }
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Hello,\n\nShipment SHP-9031 shows as delivered. It contained 30 x BioBuffer-5L Sterile Packs, shipped from our US-EWR facility via UPS Standard on 23 November 2026.\n\nFor your customer call, you can confirm the delivered status and the shipment details above. If the receiving team needs proof of delivery or sees a discrepancy in quantity or condition, please reply to this message and our operations desk will follow up with you.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 289,
+   "output_tokens": 163,
+   "cost_usd": 0.00011,
+   "latency_s": 0.0,
+   "live_latency_s": 1.68,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.01,
+   "live_latency_s": 3.07,
+   "cost_usd": 0.000424,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

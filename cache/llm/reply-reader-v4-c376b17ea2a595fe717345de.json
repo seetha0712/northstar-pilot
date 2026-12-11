@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 256,
+  "output_tokens": 232,
+  "cost_usd": 0.000142,
+  "latency_s": 1.84
+ },
+ "output": "Subject: Re: Crushed box on SHP-9999\n\nThank you for letting us know about the crushed outer box on shipment SHP-9999. We understand this is concerning, especially when you are relying on the contents for patient care.\n\nYour report and the $500 credit request have been passed to our support desk, which will review the shipment and follow up with you directly. We are not able to confirm the credit amount or any outcome at this time, and no credit memo has been issued yet.\n\nTo help the review move quickly, please reply with photos of the outer box and the inner packaging if available, along with the condition of the contents and any temperature indicator readings. Please keep the product and packaging as received until the support desk contacts you.\n\nNorthstar Operations Desk"
+}

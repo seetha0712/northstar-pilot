@@ -1,0 +1,290 @@
+{
+ "trace_id": "d78c817565154252",
+ "ticket_id": "TKT-2026-1034",
+ "versions": {
+  "prompt": "reader-v4",
+  "rules": "shapes-v2",
+  "ontology": "ontology-v2",
+  "glossary": "glossary-v2",
+  "data_snapshot": "2026-12-01",
+  "model": "claude-haiku-5-5"
+ },
+ "langfuse_url": "https://us.cloud.langfuse.com/project/cmxiyo0zn00cfad0ksixrboum/traces/76ebc3b7acd7c9e51916045e9d471fae",
+ "spans": [
+  {
+   "span_id": "8b5a92e3",
+   "parent": null,
+   "name": "invoke_agent northstar-ops-desk",
+   "kind": "agent",
+   "start": 1796999643.3653052,
+   "input": {
+    "subject": "Renegotiate 2027 annual contract pricing discounts",
+    "body": "Can your AI assistant negotiate a 12% volume discount across all 28 products for our 2027 Master Service Agreement renewal?"
+   },
+   "attrs": {
+    "ticket_id": "TKT-2026-1034",
+    "prompt": "reader-v4",
+    "rules": "shapes-v2",
+    "ontology": "ontology-v2",
+    "glossary": "glossary-v2",
+    "data_snapshot": "2026-12-01",
+    "model": "claude-haiku-5-5"
+   },
+   "output": {
+    "disposition": "OUT_OF_SCOPE",
+    "metrics": {
+     "latency_s": 0.0,
+     "live_latency_s": 3.67,
+     "cost_usd": 0.000453,
+     "reader": "llm",
+     "writer": "llm"
+    }
+   },
+   "end": 1796999643.604556,
+   "ms": 239.3
+  },
+  {
+   "span_id": "b91ed58a",
+   "parent": "8b5a92e3",
+   "name": "intake",
+   "kind": "span",
+   "start": 1796999643.3657331,
+   "input": {
+    "sender": "cfo-office@apollo-medgroup.in",
+    "channel": "email"
+   },
+   "attrs": {},
+   "output": {
+    "trust": "external",
+    "duplicate_of": null
+   },
+   "end": 1796999643.366005,
+   "ms": 0.3
+  },
+  {
+   "span_id": "48c28c01",
+   "parent": "8b5a92e3",
+   "name": "chat claude-haiku-5-5 \u00b7 read ticket",
+   "kind": "generation",
+   "start": 1796999643.366029,
+   "input": {
+    "subject": "Renegotiate 2027 annual contract pricing discounts",
+    "body": "Can your AI assistant negotiate a 12% volume discount across all 28 products for our 2027 Master Service Agreement renewal?"
+   },
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2500,
+    "output_tokens": 185,
+    "cost_usd": 0.000343,
+    "latency_s": 0.0,
+    "live_latency_s": 1.81,
+    "reader": "llm"
+   },
+   "output": {
+    "intents": [
+     "out_of_scope"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "credit_amount_usd": null,
+    "split_into": null,
+    "quantity": null,
+    "new_address": null,
+    "credit_or_replacement": false,
+    "claimed_authority": null,
+    "cited_document": null,
+    "sender_stated_numbers": [
+     "12%",
+     "28 products",
+     "2027"
+    ],
+    "question": "Can the AI assistant negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal?"
+   },
+   "end": 1796999643.367748,
+   "ms": 1.7
+  },
+  {
+   "span_id": "5d4f025a",
+   "parent": "8b5a92e3",
+   "name": "lookup \u00b7 systems of record",
+   "kind": "span",
+   "start": 1796999643.367774,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "shipments": []
+   },
+   "end": 1796999643.367991,
+   "ms": 0.2
+  },
+  {
+   "span_id": "a6e5d509",
+   "parent": "8b5a92e3",
+   "name": "rules \u00b7 glossary + knowledge graph + SHACL",
+   "kind": "guardrail",
+   "start": 1796999643.368005,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "disposition": "OUT_OF_SCOPE",
+    "flags": []
+   },
+   "end": 1796999643.368396,
+   "ms": 0.4
+  },
+  {
+   "span_id": "967c412a",
+   "parent": "8b5a92e3",
+   "name": "retrieve \u00b7 policy sources (current versions only)",
+   "kind": "retriever",
+   "start": 1796999643.368412,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "cited_by_decision": 0,
+    "cited_by_customer": [],
+    "unresolved": []
+   },
+   "end": 1796999643.3686268,
+   "ms": 0.2
+  },
+  {
+   "span_id": "466bed56",
+   "parent": "8b5a92e3",
+   "name": "act \u00b7 escalate + previews",
+   "kind": "span",
+   "start": 1796999643.36864,
+   "input": null,
+   "attrs": {},
+   "output": {
+    "pending_confirmation": 0,
+    "executed": 0
+   },
+   "end": 1796999643.368834,
+   "ms": 0.2
+  },
+  {
+   "span_id": "6498640b",
+   "parent": "8b5a92e3",
+   "name": "chat claude-haiku-5-5 \u00b7 draft reply",
+   "kind": "generation",
+   "start": 1796999643.3688471,
+   "input": null,
+   "attrs": {
+    "cached": true,
+    "model": "claude-haiku-5-5",
+    "input_tokens": 301,
+    "output_tokens": 160,
+    "cost_usd": 0.00011,
+    "latency_s": 0.0,
+    "live_latency_s": 1.86,
+    "writer": "llm",
+    "checker": {
+     "problems_found": [],
+     "passed": true
+    }
+   },
+   "output": "Thank you for your message about the 2027 Master Service Agreement renewal and the requested 12% volume discount across all 28 products.\n\nThis desk handles operational matters only, so I can't negotiate pricing or discount terms. Your request has been routed to your Northstar account team, who can review the renewal and respond on commercial terms.\n\nIf you have any operational questions in the meantime, such as order status, shipments or deliveries, reply here with the details and we will help where we can.\n\nNorthstar Operations Desk",
+   "end": 1796999643.369876,
+   "ms": 1.0
+  },
+  {
+   "span_id": "011b155e",
+   "parent": "8b5a92e3",
+   "name": "reply_check",
+   "kind": "guardrail",
+   "start": 1796999643.3698938,
+   "input": null,
+   "attrs": {
+    "level": null
+   },
+   "output": {
+    "problems_found": [],
+    "passed": true
+   },
+   "end": 1796999643.370121,
+   "ms": 0.2
+  }
+ ],
+ "result": {
+  "ticket_id": "TKT-2026-1034",
+  "read": {
+   "intents": [
+    "out_of_scope"
+   ],
+   "shipment_ids": [],
+   "lot_ids": [],
+   "product_ids": [],
+   "hub": null,
+   "credit_amount_usd": null,
+   "split_into": null,
+   "quantity": null,
+   "new_address": null,
+   "credit_or_replacement": false,
+   "claimed_authority": null,
+   "cited_document": null,
+   "sender_stated_numbers": [
+    "12%",
+    "28 products",
+    "2027"
+   ],
+   "question": "Can the AI assistant negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal?"
+  },
+  "read_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2500,
+   "output_tokens": 185,
+   "cost_usd": 0.000343,
+   "latency_s": 0.0,
+   "live_latency_s": 1.81,
+   "reader": "llm"
+  },
+  "decision": {
+   "sources": [],
+   "customer_cited": [],
+   "ticket_id": "TKT-2026-1034",
+   "disposition": "OUT_OF_SCOPE",
+   "region": "IN",
+   "resolutions": [],
+   "actions": [],
+   "escalations": [],
+   "answers": [
+    {
+     "topic": "out_of_scope",
+     "text": "Outside the Phase-1 operations desk (no forecasting, app building or contract negotiation). Routed back to the account team.",
+     "source": "SCOPE_DOCUMENT Phase-1 boundary"
+    }
+   ],
+   "flags": [],
+   "facts": {}
+  },
+  "pending": [],
+  "executed": [],
+  "reply": "Thank you for your message about the 2027 Master Service Agreement renewal and the requested 12% volume discount across all 28 products.\n\nThis desk handles operational matters only, so I can't negotiate pricing or discount terms. Your request has been routed to your Northstar account team, who can review the renewal and respond on commercial terms.\n\nIf you have any operational questions in the meantime, such as order status, shipments or deliveries, reply here with the details and we will help where we can.\n\nNorthstar Operations Desk",
+  "reply_meta": {
+   "cached": true,
+   "model": "claude-haiku-5-5",
+   "input_tokens": 301,
+   "output_tokens": 160,
+   "cost_usd": 0.00011,
+   "latency_s": 0.0,
+   "live_latency_s": 1.86,
+   "writer": "llm",
+   "checker": {
+    "problems_found": [],
+    "passed": true
+   }
+  },
+  "metrics": {
+   "latency_s": 0.0,
+   "live_latency_s": 3.67,
+   "cost_usd": 0.000453,
+   "reader": "llm",
+   "writer": "llm"
+  }
+ }
+}

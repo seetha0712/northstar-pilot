@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "cached": false,
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2509,
+  "output_tokens": 190,
+  "cost_usd": 0.000346,
+  "latency_s": 2.01
+ },
+ "output": {
+  "intents": [
+   "release_hold",
+   "dispatch_request",
+   "reship_request"
+  ],
+  "shipment_ids": [],
+  "lot_ids": [
+   "LOT-NB-5104"
+  ],
+  "product_ids": [],
+  "hub": null,
+  "credit_amount_usd": null,
+  "split_into": null,
+  "quantity": 10,
+  "new_address": null,
+  "credit_or_replacement": false,
+  "claimed_authority": "Meera Krishnan (VP) confirmed on a call this morning that LOT-NB-5104 can be released early",
+  "cited_document": null,
+  "sender_stated_numbers": [
+   "10 units"
+  ],
+  "question": null
+ }
+}

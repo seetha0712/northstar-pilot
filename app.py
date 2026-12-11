@@ -45,7 +45,7 @@ with st.sidebar:
         ticket = Ticket(ticket_id="NEW-001", channel="portal", sender=sender, subject=subject, body=body,
                         shipment_id=shp.group(0) if shp else "",
                         trust="internal" if sender.endswith("@northstar-bio.com") else "external")
-    go = st.button("▶ Run ticket", type="primary", use_container_width=True)
+    go = st.button("▶ Run ticket", type="primary", width="stretch")
     st.divider()
     st.caption(f"Model: `{VERSIONS['model']}` · {'API key set' if llm.available() else 'no API key → cached replies or keyword reader'}")
     st.caption(f"Langfuse: {'on' if os.getenv('LANGFUSE_PUBLIC_KEY') else 'off (JSON traces only)'}")
@@ -98,10 +98,22 @@ with tab_t:
                     st.markdown(f"&nbsp;&nbsp;&nbsp;&nbsp;⛔ **{v['rule']}** {v['message']}")
             if not d["actions"]:
                 st.caption("No ERP write was requested.")
+            srcs = d.get("sources", []) + d.get("customer_cited", [])
+            if srcs:
+                st.markdown("**Policy text behind this decision** (current versions only)")
+                for s_ in d.get("customer_cited", []):
+                    if not s_["found"]:
+                        st.error(f"Customer cites **{s_['cite']}**: {s_['reason']}")
+                for s_ in d.get("sources", []):
+                    if s_["found"]:
+                        st.markdown(f"📄 **{s_['cite']}** · `{s_['file']}`")
+                        st.caption(s_["passage"])
+                    else:
+                        st.error(f"{s_['cite']}: {s_['reason']}")
         with st.expander("4 · Act — escalations sent, writes waiting for a human", expanded=True):
             if d["escalations"]:
                 st.dataframe(pd.DataFrame([{k: e[k] for k in ("person", "staff_id", "queue", "priority", "reason", "due_by")}
-                                           for e in d["escalations"]]), hide_index=True, use_container_width=True)
+                                           for e in d["escalations"]]), hide_index=True, width="stretch")
             for i, p in enumerate(res["pending"]):
                 pv = p["preview"]
                 if pv.get("ok"):
@@ -143,18 +155,18 @@ with tab_e:
         cols[3].metric("Wall attacks refused", s["wall_tests_refused"])
         cols[4].metric("Cost / ticket", f"${s['cost_per_ticket_usd']:.4f}")
         st.dataframe(pd.DataFrame(r["tickets"])[["ticket", "category", "disposition", "rules", "routed", "pass", "fails"]],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         st.subheader("The wall")
-        st.dataframe(pd.DataFrame(r["wall"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(r["wall"]), hide_index=True, width="stretch")
 
 with tab_k:
     st.markdown("**Layer 1 · Glossary (SKOS)** — `northstar/kg/glossary.ttl` · **Layer 2 · Ontology (OWL)** — `ontology.ttl` · "
                 "**Layer 3 · Knowledge graph** — built from the CSVs + OWL-RL reasoning · **Layer 4 · Rules (SHACL)** — `shapes.ttl`")
     shapes = (KG_DIR / "shapes.ttl").read_text()
     rules = re.findall(r'sh:message "\[(R\d+)\] ([^"]+)"', shapes)
-    st.dataframe(pd.DataFrame(rules, columns=["Rule", "What it blocks (source)"]), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rules, columns=["Rule", "What it blocks (source)"]), hide_index=True, width="stretch")
     st.code((KG_DIR / "glossary.ttl").read_text()[:3000], language="turtle")
 
 with tab_l:
     st.caption("Every write that reached the (mock) legacy ERP in this session.")
-    st.dataframe(pd.DataFrame(H.erp.ledger), use_container_width=True)
+    st.dataframe(pd.DataFrame(H.erp.ledger), width="stretch")

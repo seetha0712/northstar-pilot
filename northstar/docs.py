@@ -66,3 +66,67 @@ def stale_reference(text):
         if d["doc_id"].lower().startswith("memo") and d["doc_id"].lower() in t:
             return d
     return None
+
+
+# ---- Retrieval: citation -> the exact current paragraph ----------------------------------------
+# Rules and answers cite their source ("SOP-03 §3.2", "SOP-01 v3.2 §2.4", "MSA §1"). Retrieval
+# resolves each citation against CURRENT documents only, so a superseded version can never be quoted.
+
+ALIASES = {"MSA": "CUSTOMER_CONTRACT_SPECIAL_CLAUSES", "HANDBOOK": "PRODUCT_STABILITY_HANDBOOK"}
+CITE = re.compile(r"\b(SOP-\d{2}|MEMO-\d{4}-\d{2}|MSA|HANDBOOK)(?:\s*\(?\s*v(?:ersion)?\s*([\d]+\.[\d]+))?(?:\s+§\s*([\d.]+)(?:-[\d.]+)?)?")
+
+
+def _item(section_text, k):
+    """The k-th numbered item ("k. ...") inside a section, with its indented lines."""
+    lines, out, on = section_text.splitlines(), [], False
+    for ln in lines:
+        m = re.match(r"^(\d+)\.\s", ln)
+        if m:
+            on = m.group(1) == str(k)
+        elif ln.startswith("## "):
+            on = False
+        if on:
+            out.append(ln)
+    return "\n".join(out).strip()
+
+
+def citations(text):
+    """All citations in a piece of text, as (doc_id, version, section) tuples, in order, deduplicated."""
+    seen, out = set(), []
+    for m in CITE.finditer(text or ""):
+        key = (ALIASES.get(m.group(1), m.group(1)), m.group(2), m.group(3))
+        if key not in seen:
+            seen.add(key)
+            out.append(key)
+    return out
+
+
+def retrieve(doc_id, version=None, sec=None):
+    """Resolve one citation. Returns the passage from the CURRENT document, or a miss with the reason."""
+    cite = f"{doc_id}{' v' + version if version else ''}{' §' + sec if sec else ''}"
+    current = [d for d in current_docs() if d["doc_id"] == doc_id]
+    if not current:
+        stale = [d for d in stale_docs() if d["doc_id"] == doc_id]
+        return {"cite": cite, "found": False,
+                "reason": "document is superseded/archived; not usable" if stale else "no such document"}
+    d = current[0]
+    if version and d["version"] and version != d["version"]:
+        return {"cite": cite, "found": False, "reason": f"cites v{version}; current is v{d['version']}"}
+    text = d["text"]
+    if sec:
+        top, _, sub = sec.partition(".")
+        body = d["sections"].get(top, "")
+        text = (_item(body, sub) if sub else "") or body or d["sections"].get("0", "")
+        if not sub and not d["sections"].get(top) and top.isdigit():
+            text = _item(d["sections"].get("0", ""), top) or d["sections"].get("0", "")
+    passage = re.sub(r"\s+", " ", text).strip()
+    return {"cite": cite, "found": True, "doc_id": d["doc_id"], "version": d["version"], "file": d["file"],
+            "status": d["status"], "passage": passage[:600] + ("…" if len(passage) > 600 else "")}
+
+
+def ground(texts):
+    """Retrieve every passage cited anywhere in the given texts."""
+    out = []
+    for doc_id, ver, sec in citations("\n".join(t for t in texts if t)):
+        out.append(retrieve(doc_id, ver, sec))
+    return out
