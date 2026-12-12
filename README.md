@@ -49,6 +49,7 @@ northstar/
   facts.py              cumulative excursion classification (SOP-01 v3.2, SOP-06)
   docs.py               policy library: freshness gate + retrieval of the exact cited paragraph
   graph.py kg/*.ttl     glossary, ontology, knowledge graph, SHACL bouncer
+  kgviews.py            read-only pictures and tables of the four layers for the demo
   authority.py          approval tiers + ACTIVE-staff routing
   decide.py             facts + rules -> verdict per action, escalations, grounded answers
   erp_mock.py           local sandbox of the 8 legacy endpoints (validates nothing, like prod)
@@ -91,6 +92,8 @@ Start the demo:
 ```bash
 streamlit run app.py
 ```
+
+The **Knowledge & rules** tab shows the four layers: the SKOS glossary, an OWL class diagram with its property chains, the RDF graph around any shipment (what the reasoner inferred is drawn dashed), and the SHACL bouncer with each rule's SPARQL and a "try the bouncer" panel. On the Ticket tab, step 3 draws the graph for that ticket's shipment and shows the exact triples each proposed action was checked as.
 
 Without an API key, the pilot replays cached model replies from `cache/llm/`, and for uncached tickets it falls back to the keyword reader and template replies. The trace always records which path was used.
 

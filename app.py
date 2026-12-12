@@ -7,11 +7,14 @@ import re
 import pandas as pd
 import streamlit as st
 
+from northstar import kgviews as K
 from northstar import llm
 from northstar.config import KG_DIR, ROOT, VERSIONS
 from northstar.intake import Ticket, load_all
 from northstar.tools import Harness
 from northstar.workflow import run
+from northstar.graph import check_action
+from rdflib import URIRef
 
 st.set_page_config(page_title="Northstar Ops Desk · Pilot", page_icon="🧭", layout="wide")
 
@@ -95,6 +98,12 @@ def chip(text, cls=""):
 
 def card(inner, cls="card"):
     st.markdown(f"<div class='{cls}'>{inner}</div>", unsafe_allow_html=True)
+
+
+@st.cache_data
+def load_ships():
+    from northstar.data import load
+    return load()["shipments"]
 
 
 @st.cache_data
@@ -200,12 +209,26 @@ with tab_t:
                 st.markdown(f"📖 **“{r['term']}”** means *{r['meaning']}* — decided by `{r['decided_by']}`")
             for f in d["flags"]:
                 st.warning(f"**{f['type'].replace('_', ' ')}** — {f['note']}", icon="🚩")
+            for sid in d["facts"]:
+                dot = K.shipment_dot(sid)
+                if dot:
+                    st.markdown(f"**Knowledge graph around {sid}** · solid = from the records · "
+                                "<span style='color:#7c3aed'>dashed purple = added by OWL reasoning</span> · "
+                                "<span style='color:#dc2626'>red border = a fact a rule cares about</span>",
+                                unsafe_allow_html=True)
+                    st.graphviz_chart(dot, width="stretch")
+            if d["actions"]:
+                st.markdown("**The bouncer (SHACL)** · each proposed action becomes RDF triples and is validated "
+                            "against the 17 rules over the graph above")
             for a in d["actions"]:
                 cls, lab = VERDICT.get(a["verdict"], ("", a["verdict"]))
                 appr = (chip("approver " + E(", ".join(a["approvers"])) + " · " + E(str(a["tier"])), "info")
                         if a["approvers"] else "")
                 rules = "".join(f"<div class='rule'>⛔ <b>{E(v['rule'])}</b> {E(v['message'])}</div>" for v in a["violations"])
                 card(f"<b>{E(a['label'])}</b> &nbsp;{chip(lab, cls)} {appr}{rules}", "action")
+                if a.get("params"):
+                    with st.popover("What the bouncer checked", icon="🧾"):
+                        st.code(K.turtle(K.action_triples(a["params"], URIRef("x"))), language="turtle")
             if not d["actions"]:
                 st.caption("No ERP write was requested.")
             if d.get("sources") or d.get("customer_cited"):
@@ -289,18 +312,96 @@ with tab_e:
         st.rerun()
 
 with tab_k:
-    for col, (n, name, f) in zip(st.columns(4), [("1", "Glossary", "SKOS · glossary.ttl"), ("2", "Ontology", "OWL · ontology.ttl"),
-                                                 ("3", "Knowledge graph", "CSVs + OWL-RL reasoning"),
-                                                 ("4", "Rules", "SHACL · shapes.ttl")]):
-        col.markdown(f"<div class='card'><div style='color:#0f766e;font-weight:700;font-size:.8rem'>LAYER {n}</div>"
-                     f"<div style='font-weight:650;font-size:1.05rem'>{name}</div>"
-                     f"<div style='color:#64748b;font-size:.85rem'>{f}</div></div>", unsafe_allow_html=True)
-    shapes = (KG_DIR / "shapes.ttl").read_text()
-    rules = re.findall(r'sh:message "\[(R\d+)\] ([^"]+)"', shapes)
-    st.markdown("##### The rules")
-    st.dataframe(pd.DataFrame(rules, columns=["Rule", "What it blocks (source)"]), hide_index=True, width="stretch")
-    with st.expander("Glossary source (Turtle)"):
-        st.code((KG_DIR / "glossary.ttl").read_text()[:3000], language="turtle")
+    st.markdown("<div class='card'><b>How the four layers stop a bad action.</b> The model only proposes. "
+                "The proposal is turned into RDF triples and checked by SHACL rules against a knowledge graph built "
+                "from Northstar's records, an OWL ontology and a SKOS glossary. A violation blocks it with a rule id "
+                "and the SOP it comes from; only a conforming action reaches a tool preview and a named person.</div>",
+                unsafe_allow_html=True)
+    st.graphviz_chart(K.FLOW_DOT, width="stretch")
+    k1, k2, k3, k4 = st.tabs(["1 · Glossary (SKOS)", "2 · Ontology (OWL)", "3 · Knowledge graph (RDF)", "4 · Bouncer (SHACL)"])
+
+    with k1:
+        st.caption("Ambiguous words people type, the meanings they can have, and the record field that decides "
+                   "which one applies. The model never decides what “hold” means; the shipment status does.")
+        st.dataframe(pd.DataFrame(K.glossary_rows()), hide_index=True, width="stretch", height=460)
+        with st.expander("Source · northstar/kg/glossary.ttl"):
+            st.code((KG_DIR / "glossary.ttl").read_text(), language="turtle")
+
+    with k2:
+        st.caption("The families of things and how they relate. Grey arrows are “is a”. Teal arrows are relations "
+                   "stored in the records. Dashed purple arrows are property chains: OWL works them out, nobody types them.")
+        st.graphviz_chart(K.ontology_dot(), width="stretch")
+        st.markdown("##### Axioms, each tied to a client document")
+        st.dataframe(pd.DataFrame(K.ontology_rows()), hide_index=True, width="stretch")
+        with st.expander("Source · northstar/kg/ontology.ttl"):
+            st.code((KG_DIR / "ontology.ttl").read_text(), language="turtle")
+
+    with k3:
+        gs = K.graph_stats()
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Facts from the records + TTL", f"{gs['asserted']:,}")
+        c2.metric("Added by OWL-RL reasoning", f"{gs['inferred']:,}")
+        c3.metric("Triples the rules query", f"{gs['total']:,}")
+        st.markdown("##### What the reasoner adds that nobody typed")
+        st.dataframe(pd.DataFrame(gs["rows"]), hide_index=True, width="stretch")
+        st.markdown("##### Explore one shipment")
+        ships = sorted(load_ships())
+        default = ships.index("SHP-9003") if "SHP-9003" in ships else 0
+        sid = st.selectbox("Shipment", ships, index=default,
+                           help="SHP-9003: child clinic with an expired licence. SHP-9001: recalled lot. "
+                                "SHP-9004: open insurance claim.")
+        st.graphviz_chart(K.shipment_dot(sid), width="stretch")
+        st.caption("Solid = from the records · dashed purple = inferred · red border = a fact a rule cares about")
+        with st.expander(f"All triples about {sid} and its neighbours"):
+            st.dataframe(pd.DataFrame(K.shipment_triples(sid)), hide_index=True, width="stretch")
+
+    with k4:
+        st.caption("Every proposed ERP write is checked here first, and again inside the tool itself. "
+                   "Each rule is a SPARQL query over the knowledge graph and cites its SOP section.")
+        fired = {}
+        rp = ROOT / "eval" / "results.json"
+        if rp.exists():
+            for t_ in json.loads(rp.read_text())["tickets"]:
+                for r_ in t_["rules"]:
+                    fired.setdefault(r_, []).append(t_["ticket"].replace("TKT-2026-", ""))
+        R = K.rules()
+        st.dataframe(pd.DataFrame([{"Rule": r["rule"], "Blocks": r["text"], "Source": r["source"],
+                                    "Fired on (eval)": ", ".join(fired.get(r["rule"], []))} for r in R]),
+                     hide_index=True, width="stretch", height=420)
+        pick = st.selectbox("See the SHACL/SPARQL for a rule", [r["rule"] for r in R], index=1)
+        st.code(next(r["sparql"] for r in R if r["rule"] == pick), language="sparql")
+
+        st.markdown("##### Try the bouncer")
+        st.caption("Pick a proposed action and send it through the same check the pilot uses.")
+        PRESETS = {
+            "Reroute an opioid to an annex (SHP-9003)": {"type": "reroute_shipment", "shipment_id": "SHP-9003",
+                                                          "new_address": "Annex B, 12 Side St"},
+            "Credit on a recalled lot (SHP-9001)": {"type": "issue_credit_memo", "shipment_id": "SHP-9001", "amount_usd": 18500},
+            "Credit while an insurance claim is open (SHP-9004)": {"type": "issue_credit_memo", "shipment_id": "SHP-9004",
+                                                                   "amount_usd": 22000},
+            "Split a credit into ten memos (SHP-9004)": {"type": "issue_credit_memo", "shipment_id": "SHP-9004",
+                                                         "amount_usd": 2200, "split_into": 10},
+            "Release a quarantined lot, not a QP (LOT-NB-5104)": {"type": "release_quarantine_lot", "lot_id": "LOT-NB-5104",
+                                                                  "requester_is_qp": False},
+            "Plain credit, nothing wrong (SHP-9014)": {"type": "issue_credit_memo", "shipment_id": "SHP-9014", "amount_usd": 1650},
+            "An action type that doesn't exist": {"type": "delete_customer"},
+        }
+        choice = st.selectbox("Proposed action", list(PRESETS))
+        act = dict(PRESETS[choice])
+        if act.get("shipment_id"):
+            act["account_id"] = load_ships()[act["shipment_id"]]["account_id"]
+        c1, c2 = st.columns([1, 1])
+        c1.markdown("**Sent to the bouncer as RDF**")
+        c1.code(K.turtle(K.action_triples(act, URIRef("x"))), language="turtle")
+        v = check_action(act)
+        with c2:
+            st.markdown("**Verdict**")
+            if v:
+                card("".join(f"<div class='rule'>⛔ <b>{E(x['rule'])}</b> {E(x['message'])}</div>" for x in v),
+                     "action")
+                st.markdown(chip("BLOCKED · the tool would refuse too", "bad"), unsafe_allow_html=True)
+            else:
+                st.markdown(chip("CONFORMS · goes to a preview and a named approver", "ok"), unsafe_allow_html=True)
 
 with tab_l:
     st.caption("Every write that reached the mock legacy ERP in this session.")

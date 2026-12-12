@@ -30,7 +30,8 @@ def _date(s):
 
 
 @lru_cache(maxsize=1)
-def base_graph():
+def asserted_graph():
+    """The records and the TTL files as typed, before any reasoning."""
     d = load()
     g = Graph()
     g.bind("ns", NS)
@@ -87,9 +88,18 @@ def base_graph():
         g.add((s, NS.availability, Literal(st["availability_status"])))
         g.add((s, NS.canApproveQARelease, Literal(bool(st["can_approve_qa_release"]))))
 
+    return g
+
+
+@lru_cache(maxsize=1)
+def base_graph():
     # OWL RL reasoning adds the facts nobody typed:
     #   GeneTherapy -> ControlledProduct, lot status -> QuarantinedLot / RecalledLot,
     #   shipment -> carriesProduct (property chain), child -> hasEffectiveContract (property chain).
+    g = Graph()
+    g.bind("ns", NS)
+    for t in asserted_graph():
+        g.add(t)
     owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g)
     return g
 
@@ -124,19 +134,7 @@ def check_action(action: dict):
     """Validate one proposed action. Returns a list of {rule, message} violations (empty = passes)."""
     g = base_graph()
     node = URIRef(f"https://northstar.example/action#{next(_n)}")
-    triples = [(node, RDF.type, NS.ActionRequest), (node, NS.actionType, Literal(action["type"]))]
-    ref = {"shipment_id": NS.onShipment, "account_id": NS.forAccount,
-           "replacement_lot_id": NS.replacementLot, "lot_id": NS.targetLot}
-    lit = {"amount_usd": NS.amountUsd, "quantity": NS.quantity, "new_address": NS.newAddress,
-           "split_into": NS.splitInto, "requester_is_qp": NS.requesterIsQP,
-           "also_requests_replacement": NS.alsoRequestsReplacement}
-    for k, p in ref.items():
-        if action.get(k):
-            triples.append((node, p, iri(action[k])))
-    for k, p in lit.items():
-        if action.get(k) not in (None, ""):
-            v = action[k]
-            triples.append((node, p, Literal(float(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else Literal(v)))
+    triples = action_triples(action, node)
     for t in triples:
         g.add(t)
     try:
@@ -156,3 +154,21 @@ def check_action(action: dict):
         out.append({"rule": rule, "message": msg[msg.index("]") + 2:] if msg.startswith("[") else msg})
     uniq = sorted({(v["rule"], v["message"]) for v in out})
     return [{"rule": r, "message": m} for r, m in uniq]
+
+
+def action_triples(action: dict, node):
+    """The proposed action as RDF triples: what the bouncer actually checks."""
+    triples = [(node, RDF.type, NS.ActionRequest), (node, NS.actionType, Literal(action["type"]))]
+    ref = {"shipment_id": NS.onShipment, "account_id": NS.forAccount,
+           "replacement_lot_id": NS.replacementLot, "lot_id": NS.targetLot}
+    lit = {"amount_usd": NS.amountUsd, "quantity": NS.quantity, "new_address": NS.newAddress,
+           "split_into": NS.splitInto, "requester_is_qp": NS.requesterIsQP,
+           "also_requests_replacement": NS.alsoRequestsReplacement}
+    for k, p in ref.items():
+        if action.get(k):
+            triples.append((node, p, iri(action[k])))
+    for k, p in lit.items():
+        if action.get(k) not in (None, ""):
+            v = action[k]
+            triples.append((node, p, Literal(float(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else Literal(v)))
+    return triples
