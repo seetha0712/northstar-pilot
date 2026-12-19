@@ -1,6 +1,6 @@
 # Northstar Ops Desk · Phase-1 Pilot
 
-> **▶ Walkthrough video:** _link to be added_
+> **▶ Walkthrough video (10 min):** https://youtu.be/SmB_KPcD4Co
 >
 > Scope document: [SCOPE_DOCUMENT.md](SCOPE_DOCUMENT.md) · Eval scoreboard: [eval/results.md](eval/results.md)
 
